@@ -80,11 +80,14 @@ BRAND_NAME_URL = BRAND_NAME.replace(" ", "%20")
 BRAND_TAGLINE = f"This week's grocery specials in {TOWN}, all in one place."
 CONTACT_EMAIL = "practicer247@gmail.com"
 
-# GoatCounter is a free, privacy-friendly analytics service (no cookie
-# banner needed since it doesn't track individuals). Sign up free at
-# https://www.goatcounter.com, pick a site code, and replace
-# "YOURCODE" below with it. Until you do, this line simply does nothing.
-GOATCOUNTER_CODE = "YOURCODE"
+# Visitor counter: GoatCounter, a free, privacy-friendly analytics service
+# (no cookies, no personal data, no cookie banner needed). It shows page
+# views, unique visitors, which store pages people open and where they came
+# from (e.g. a WhatsApp link tagged ?utm_campaign=whatsapp).
+# To turn it on: sign up free at https://www.goatcounter.com, pick a site
+# code (the "xxx" in xxx.goatcounter.com) and put it between the quotes
+# below, then rebuild. Left empty, no counter code is added to the pages.
+GOATCOUNTER_CODE = ""
 
 # Report-button "instant alert" wiring (2026-08-09): tapping the report
 # button on a deal card posts silently in the background to Web3Forms, a
@@ -308,11 +311,11 @@ def head_tags(page_title, page_description, page_url_path):
 {FONT_LINK}"""
 
 
-ANALYTICS_SNIPPET = f"""<script data-goatcounter="https://{GOATCOUNTER_CODE}.goatcounter.com/count"
-  async src="//gc.zgo.at/count.js"></script>
-<!-- Free, privacy-friendly analytics (no cookie banner needed). Sign up at
-     https://www.goatcounter.com and replace GOATCOUNTER_CODE in build_site.py
-     with your own site code — until then this line quietly does nothing. -->"""
+ANALYTICS_SNIPPET = (
+    f'''<script data-goatcounter="https://{GOATCOUNTER_CODE}.goatcounter.com/count"
+  async src="//gc.zgo.at/count.js"></script>'''
+    if GOATCOUNTER_CODE.strip() else ""
+)
 
 PWA_REGISTER_JS = """
 if ("serviceWorker" in navigator) {
@@ -1554,6 +1557,9 @@ PRIVACY_TEMPLATE = """<!DOCTYPE html>
   <p>If you sign up for deal alerts, we collect whatever you enter into that form: your name (optional),
   email address, and phone number. That's it &mdash; we don't collect anything else about you, and this
   site has no accounts, passwords, or tracking of what you personally browse.</p>
+  <p>To know how many people use the site, we count page visits with GoatCounter, a privacy-friendly
+  visitor counter. It uses no cookies and doesn't store anything that identifies you; we only see totals,
+  like how many visits a page got and which kind of site the visit came from.</p>
 
   <h2>How it's used</h2>
   <p>Your email and/or phone number are used only to let you know about new grocery deals on
