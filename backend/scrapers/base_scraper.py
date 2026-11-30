@@ -736,6 +736,250 @@ BRAND_OVERRIDES = {
 }
 
 
+# 2026-11-30 audit (full rebuild of every store's real Nov 29 specials):
+# the tiered keyword guesser was putting a lot of clearly-wrong items in
+# the wrong aisle, some of them misleading for a kosher shopper (candy,
+# cereal and canned tomatoes showing up under "Meat & Deli" because of
+# words like "roasted"/"ribbed"; gum and lollipops under "Produce"
+# because of a fruit flavor; Chanukah candles and menorahs in "Pantry").
+# These are product-TYPE phrases that settle the aisle on their own, so
+# they're checked right after BRAND_OVERRIDES and before the tiered
+# keywords. ORDER MATTERS: more specific phrases come first (e.g.
+# "menorah bites" the candy before "menorah" the candle holder,
+# "granola bar" before "granola" the cereal, "dipsy doodles" before
+# " dip"). This list deliberately does NOT feed CATEGORY_KEYWORDS, so
+# the Aldi/ShopRite meat safety nets are unchanged.
+PRODUCT_TYPE_OVERRIDES = [
+    # --- 2026-11-30 spot-check audit (Aisle 9 full specials list + all
+    # stores). Each line fixes a real item that was landing in the wrong
+    # aisle; kept specific so nothing else gets pulled along.
+    ("whipped topping spray", "Dairy"),
+    ("whip topping", "Frozen"),
+    ("whipped topping", "Frozen"),
+    ("cutlery", "Household"),            # "Ribbed" was matching "rib" (meat)
+    ("gloves", "Household"),
+    ("knives", "Household"),
+    ("muffin pan", "Household"),
+    ("deli combo", "Household"),
+    ("paper goods", "Household"),
+    ("similac", "Health & Beauty"),      # baby formula, like "infant formula"
+    ("secret spray", "Health & Beauty"),
+    ("kalechal", "Meat & Deli"),
+    ("sandwich club", "Meat & Deli"),
+    ("eggplant salad", "Meat & Deli"),
+    ("macaroni salad", "Meat & Deli"),
+    ("pasta salad", "Meat & Deli"),
+    ("quinoa salad", "Meat & Deli"),
+    ("slaw", "Meat & Deli"),
+    ("kani roll", "Fish"),               # Aisle 9 sushi counter
+    ("crunch roll", "Fish"),
+    ("baguet", "Bakery"),
+    ("baguette", "Bakery"),
+    ("kirbies", "Produce"),              # Kirby / Persian cucumbers
+    ("fruit stiks", "Candy & Snacks"),
+    ("drizzilicious", "Candy & Snacks"),
+    ("yummy bites", "Candy & Snacks"),
+    ("dainties", "Candy & Snacks"),
+    ("paskesz", "Candy & Snacks"),
+    ("pull 'n peel", "Candy & Snacks"),
+    ("pull & peel", "Candy & Snacks"),
+    ("alfredo sauce", "Pantry"),
+    ("chocolate sauce", "Pantry"),
+    ("black pepper spice", "Pantry"),
+    ("cheerios", "Pantry"),
+    # --- Dairy first: yogurt cups with candy/cereal toppings in the name
+    ("yogurt", "Dairy"),
+    ("menorah chocolate", "Candy & Snacks"),
+    ("extra virgin olive oil", "Pantry"),
+    # --- Candy & Snacks (fruit-flavor / "milk" / "cheese" / "roasted" traps)
+    ("fruit pops", "Frozen"),
+    # Baking supplies and cereal that read like candy go to Pantry
+    ("chocolate chips", "Pantry"),
+    ("baking chocolate", "Pantry"),
+    ("baking bar", "Pantry"),
+    ("chocolate balls", "Pantry"),
+    ("chocolate crisps", "Pantry"),
+    ("sprinkles", "Pantry"),
+    ("chocolate syrup", "Pantry"),
+    ("marshmallow creme", "Pantry"),
+    ("chex", "Pantry"),
+    ("menorah bites", "Candy & Snacks"),
+    ("chocolate coins", "Candy & Snacks"),
+    ("milk sticks", "Candy & Snacks"),
+    ("harmony sticks", "Candy & Snacks"),
+    ("twiggs", "Candy & Snacks"),
+    ("dipsy doodles", "Candy & Snacks"),
+    ("dunkees", "Candy & Snacks"),
+    ("pretzel nugget", "Candy & Snacks"),
+    ("potato chips", "Candy & Snacks"),
+    ("tortilla chips", "Candy & Snacks"),
+    ("tacoroos", "Candy & Snacks"),
+    ("haribo", "Candy & Snacks"),
+    ("gushers", "Candy & Snacks"),
+    ("jewel pops", "Candy & Snacks"),
+    ("dreidel", "Candy & Snacks"),
+    ("chanukah bit", "Candy & Snacks"),
+    ("pop art", "Candy & Snacks"),
+    ("3 n go", "Candy & Snacks"),
+    ("spin pop", "Candy & Snacks"),
+    ("twisty", "Candy & Snacks"),
+    ("lollipop", "Candy & Snacks"),
+    ("oodles", "Candy & Snacks"),
+    ("sour worms", "Candy & Snacks"),
+    ("sour strikes", "Candy & Snacks"),
+    ("sour belt", "Candy & Snacks"),
+    ("sour candies", "Candy & Snacks"),
+    ("froozies", "Candy & Snacks"),
+    ("smirk", "Candy & Snacks"),
+    ("kif kef", "Candy & Snacks"),
+    ("bloch", "Candy & Snacks"),
+    ("ragusa", "Candy & Snacks"),
+    ("peanut chew", "Candy & Snacks"),
+    ("mini bars", "Candy & Snacks"),
+    ("pistachio bars", "Candy & Snacks"),
+    ("granola bar", "Candy & Snacks"),
+    ("protein bar", "Candy & Snacks"),
+    ("cereal bars", "Candy & Snacks"),
+    ("kind bar", "Candy & Snacks"),
+    ("kind breakfast", "Candy & Snacks"),
+    ("kind protein", "Candy & Snacks"),
+    ("klein's naturals", "Candy & Snacks"),
+    ("peanuts", "Candy & Snacks"),
+    ("corn puffs", "Candy & Snacks"),
+    ("corn pops", "Candy & Snacks"),
+    ("ridgies", "Candy & Snacks"),
+    ("wise onion rings", "Candy & Snacks"),
+    ("veggie sticks", "Candy & Snacks"),
+    ("veggie straws", "Candy & Snacks"),
+    ("pizza snaps", "Candy & Snacks"),
+    ("flat crax", "Candy & Snacks"),
+    (" gum", "Candy & Snacks"),
+    # --- Frozen (things that look like Bakery/Produce/Dairy by name)
+    ("ice cream", "Frozen"),
+    ("jonnypops", "Frozen"),
+    ("fruit pops", "Frozen"),
+    ("pizza bagel", "Frozen"),
+    ("bagel pizza", "Frozen"),
+    ("puff pastry", "Frozen"),
+    ("hash brown", "Frozen"),
+    ("potato puff", "Frozen"),
+    ("potato patties", "Frozen"),
+    ("blintzes", "Frozen"),
+    ("breaded eggplant", "Frozen"),
+    ("breaded cauliflower", "Frozen"),
+    ("cauliflower florets", "Frozen"),
+    ("beleaves onion rings", "Frozen"),
+    ("diced mango", "Frozen"),
+    ("acai", "Frozen"),
+    ("kosher taste", "Frozen"),
+    ("mount ridge", "Frozen"),
+    ("mozzarella sticks", "Frozen"),
+    ("malawach", "Frozen"),
+    ("shlishkes", "Frozen"),
+    ("slice pizza", "Frozen"),
+    ("amnon's pizza", "Frozen"),
+    ("9x13 pasta", "Frozen"),
+    # --- Household (Chanukah lights, menorahs, party goods)
+    ("ner mitzvah", "Household"),
+    ("menorah", "Household"),
+    ("ez light", "Household"),
+    ("e-z lite", "Household"),
+    ("ez lite", "Household"),
+    ("liquid ez", "Household"),
+    ("oil cups", "Household"),
+    ("gluzz", "Household"),
+    ("lhava", "Household"),
+    ("ohr pomace", "Household"),
+    ("flatware", "Household"),
+    ("tumblers", "Household"),
+    ("party set", "Household"),
+    ("party goods", "Household"),
+    ("chair cover", "Household"),
+    ("table cover", "Household"),
+    ("pan lids", "Household"),
+    ("bowls", "Household"),
+    ("drawstring bags", "Household"),
+    ("vinyl gloves", "Household"),
+    ("chargers", "Household"),
+    ("bleach", "Household"),
+    ("comic cards", "Household"),
+    # --- Health & Beauty
+    ("throat drop", "Health & Beauty"),
+    ("infant formula", "Health & Beauty"),
+    # --- Beverages
+    ("protein shake", "Beverages"),
+    ("iced cappuccino", "Beverages"),
+    ("sparkling", "Beverages"),
+    ("aranciata", "Beverages"),
+    ("nescafe", "Beverages"),
+    ("crystal geyser", "Beverages"),
+    # --- Dairy / Bakery
+    ("yummy kids pouch", "Dairy"),
+    ("whipped cream", "Dairy"),
+    ("croissant", "Bakery"),
+    ("rugelach", "Bakery"),
+    ("doughnuts", "Bakery"),
+    ("(bakery)", "Bakery"),
+    ("lady fingers", "Bakery"),
+    ("pie shell", "Bakery"),
+    ("tart shell", "Bakery"),
+    # --- Meat & Deli (real meat that has no meat word the keywords know)
+    ("jerky", "Meat & Deli"),
+    ("facon", "Meat & Deli"),
+    ("sliders", "Meat & Deli"),
+    # --- Produce (fresh fruit names the keywords miss)
+    ("mandarins", "Produce"),
+    ("persimmon", "Produce"),
+    # --- Pantry (shelf-stable items whose names carry a produce, meat or
+    # bakery word: canned tomatoes, sauces, spices, cereal, crumbs...)
+    ("bread crumb", "Pantry"),
+    ("crumbs", "Pantry"),
+    ("applesauce", "Pantry"),
+    ("diced tomatoes", "Pantry"),
+    ("stewed tomatoes", "Pantry"),
+    ("whole tomatoes", "Pantry"),
+    ("tomato sauce", "Pantry"),
+    ("pasta sauce", "Pantry"),
+    ("wine sauce", "Pantry"),
+    ("pepper sauce", "Pantry"),
+    ("premium sauce", "Pantry"),
+    ("dessert sauce", "Pantry"),
+    ("fruit spread", "Pantry"),
+    ("hot peppers", "Pantry"),
+    ("stems & pieces", "Pantry"),
+    ("sauteed onions", "Pantry"),
+    ("horseradish", "Pantry"),
+    ("garlic powder", "Pantry"),
+    ("onion powder", "Pantry"),
+    ("spices", "Pantry"),
+    ("black pepper,", "Pantry"),
+    ("gnocchi", "Pantry"),
+    ("ramen", "Pantry"),
+    ("broth", "Pantry"),
+    ("soup mix", "Pantry"),
+    ("honey bunches", "Pantry"),
+    ("granola", "Pantry"),
+    ("cereal", "Pantry"),
+    # --- Ready-made deli-counter foods go with Meat & Deli (sushi with Fish)
+    ("sushi roll", "Fish"),
+    ("potato salad", "Meat & Deli"),
+    ("kugel", "Meat & Deli"),
+    ("sauteed broccoli", "Meat & Deli"),
+    ("cole slaw", "Meat & Deli"),
+    ("health salad", "Meat & Deli"),
+    ("dip", "Meat & Deli"),
+]
+
+
+def _product_type_match(phrase: str, name_lower: str) -> bool:
+    """Whole-word match (an "s"/"es" plural is allowed), so "gum" doesn't
+    hit "gummy" and "dip" doesn't hit "dipped" or "dipsy"."""
+    core = phrase.strip()
+    return re.search(
+        r"(?<![a-z])" + re.escape(core) + r"(?:e?s)?(?![a-z])", name_lower
+    ) is not None
+
+
 def _keyword_matches(name_lower: str, kw: str) -> bool:
     guarded_phrases = _KEYWORD_COLLISION_GUARDS.get(kw)
     if guarded_phrases:
@@ -751,8 +995,19 @@ def guess_category(item_name: str) -> str:
     back to 'Pantry' (the catch-all for shelf-stable grocery/pantry
     staples) when nothing matches."""
     name_lower = item_name.lower()
+    # 2026-11-30 test run: Bodek also sells fresh, checked bagged
+    # vegetables (red cabbage, coleslaw mix, lettuce) in the produce
+    # fridge. Those are fresh produce, not frozen, so they're caught here
+    # before the "bodek": "Frozen" brand rule below.
+    if "bodek" in name_lower and "frozen" not in name_lower and any(
+        w in name_lower for w in ("cabbage", "coleslaw", "lettuce", "romaine", "kale", "spinach leaves")
+    ):
+        return "Produce"
     for brand, category in BRAND_OVERRIDES.items():
         if brand in name_lower:
+            return category
+    for phrase, category in PRODUCT_TYPE_OVERRIDES:
+        if _product_type_match(phrase, name_lower):
             return category
     for category, keywords in STRONG_CATEGORY_KEYWORDS.items():
         if any(_keyword_matches(name_lower, kw) for kw in keywords):
@@ -768,7 +1023,7 @@ def guess_category(item_name: str) -> str:
 # "$11.99 / lb", "3 for $3.00" — unlike the flyer-PDF stores, these
 # already have a decimal point so no "squashing" correction is needed.
 
-STANDARD_MULTI_BUY_RE = re.compile(r"(\d{1,2})\s*for\s*\$(\d+(?:\.\d{2})?)", re.I)
+STANDARD_MULTI_BUY_RE = re.compile(r"\b(\d{1,3})\s*for\s*\$(\d+(?:\.\d{2})?)", re.I)
 STANDARD_PRICE_RE = re.compile(r"\$(\d+(?:\.\d{2})?)")
 STANDARD_UNIT_RE = re.compile(r"/\s*(lb|each|ea)\b", re.I)
 

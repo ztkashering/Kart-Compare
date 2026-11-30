@@ -103,6 +103,13 @@ date overrides were needed this time, just one CONFIRMED_DATES tuple
 for the whole file (the per-item mechanism from the last two updates is
 still there in grocery_platform_scraper.py for whenever the next flyer
 needs it again).
+UPDATE (2026-11-30): re-read live from the store's own Specials page
+(nutmegkoshermarket.com/Lakewood-NJ/category/specials, all 4 pages, 216
+items) into sample_data/nutmeg_2026-11-29_specials.txt. The online page
+shows sale and regular prices but no printed date range, so
+CONFIRMED_DATES is back to None and the deals use the estimated
+Wednesday-to-Tuesday window (shown on the site as estimated, not
+confirmed).
 """
 
 import sys
@@ -119,7 +126,7 @@ STORE_SLUG = "nutmeg"
 # directly from the store's own printed flyer, the same single range
 # printed on every page this time. Set to None to go back to the
 # estimated Wednesday-to-Tuesday window.
-CONFIRMED_DATES = ("2026-10-07", "2026-10-13")
+CONFIRMED_DATES = None
 
 if __name__ == "__main__":
     run(DOMAIN, LOCATION_SLUG, STORE_SLUG, confirmed_dates=CONFIRMED_DATES)

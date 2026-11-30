@@ -1,7 +1,7 @@
 {
-  "name": "Kart Compare",
-  "short_name": "Kart Compare",
-  "description": "Compare grocery deals across Lakewood \u2014 all in one cart.",
+  "name": "The Weekly Specials",
+  "short_name": "The Weekly Specials",
+  "description": "This week's grocery specials in Lakewood, all in one place.",
   "start_url": "index.html",
   "scope": ".",
   "display": "standalone",

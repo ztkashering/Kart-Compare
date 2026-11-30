@@ -1,0 +1,49 @@
+# Items seen on Aldi's own "Kosher" list (aldi.us > Shop By Diet > Kosher,
+# Toms River store), read 2026-11-30. Only an item whose name matches a line
+# here is shown on the site. Aldi tags far fewer items than really carry a
+# kosher symbol, so this list is strict on purpose: when in doubt, leave it out.
+# One product name per line, as Aldi writes it (size after " - " is ignored).
+Arizona Green Tea with Ginseng and Honey - 12 Pack, 11.5 fl oz Cans
+Arizona Green Tea with Ginseng and Honey
+Arizona Arnold Palmer Lite Half & Half Iced Tea Lemonade - 12 Pack, 11.5 fl oz Cans
+General Mills Cinnamon Toast Crunch
+Nature's Nectar Pulp Free Orange Juice
+Nature's Nectar Strawberry Lemonade Not From Concentrate
+Nature's Nectar Raspberry Lemonade Not From Concentrate
+Nature's Nectar Orange Juice with Pineapple
+Nature's Nectar Orange Juice with Mango
+Nature's Nectar Orange Juice with Pulp
+Nature's Nectar Orange Juice Not From Concentrate
+Nature's Nectar Orange Juice From Concentrate, 1 gal
+Nature's Nectar Homestyle Lemonade
+Nature's Nectar Light Orange Juice No Pulp
+Nature's Nectar Light Orange Juice Calcium & Vitamin D
+Happy Harvest Tomato Paste
+Happy Harvest Diced Tomatoes
+Happy Harvest Mixed Vegetables
+Happy Harvest Tomato Sauce
+Casa Mamita Canned Diced Tomatoes with Green Chilies
+Millville Fruit Rounds Cereal
+Burman's Yellow Mustard
+Poppi Lemon Lime Prebiotic Soda, 4 Pack
+Puraqua Raspberry Lemon Drink Mix - 10 count
+Puraqua Lemonade Drink Mix 6 count
+Puraqua Fruit Punch Drink Mix 6 count
+Puraqua Peach Iced Tea Drink Mix 6 count
+Puraqua Peach Mango Energy Sticks - 10 count
+Puraqua Strawberry Energy Sticks - 10 count
+Puraqua Grape Energy Sticks - 10 count
+Puraqua Citrus Energy Sticks - 10 count
+Gatorade Lemon Lime Zero Sugar Sports Drink
+Gatorade Glacier Freeze Zero Sugar Sports Drink
+Specially Selected Organic Bronze Cut Cavatappi Pasta
+Simply Nature Organic Wildflower Honey
+Stonemill Himalayan Pink Salt Grinder
+Stonemill Spicy Chili Powder
+Stonemill Minced Garlic in Extra Virgin Olive Oil
+Southern Grove Shelled Pistachios Roasted with Sea Salt
+Barissimo Caramel Macchiato Iced Coffee
+Barissimo Mocha Iced Coffee
+Beaumont 100% Colombian Medium Dark Ground Coffee
+# Flyer wording for the Arnold Palmer 12-pack above (same item, same $5.29 price):
+Arizona Arnold Palmer Lite Iced Tea Lemonade

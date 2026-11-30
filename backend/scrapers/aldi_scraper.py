@@ -83,6 +83,7 @@ Never pad it with regular-price items to make it look fuller.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -137,6 +138,34 @@ def _is_meat_or_deli(item_name_lower: str) -> bool:
     return any(_keyword_matches(item_name_lower, kw) for kw in _MEAT_DELI_KEYWORDS)
 
 
+# KOSHER-ONLY RULE (2026-11-30, per the founder: "I only want you to keep
+# kosher items"). An Aldi deal is shown ONLY if its name matches an item on
+# Aldi's own "Kosher" list (Shop By Diet > Kosher on aldi.us), saved in
+# sample_data/aldi_kosher_list_*.txt. Aldi tags far fewer items than really
+# carry a hechsher, so this drops many items that are probably fine; that is
+# on purpose. The site promises kosher, so anything we can't back up with a
+# reliable marking stays off.
+def _norm_base(name: str) -> str:
+    base = re.split(r"\s+-\s+|,", name, maxsplit=1)[0]
+    return re.sub(r"[^a-z0-9]+", " ", base.lower()).strip()
+
+
+def _load_kosher_names() -> set[str]:
+    files = sorted(SAMPLE_DIR.glob("aldi_kosher_list_*.txt"))
+    if not files:
+        return set()
+    names = set()
+    for line in files[-1].read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            names.add(_norm_base(line))
+    return names
+
+
+def is_on_kosher_list(item_name: str, kosher_names: set[str]) -> bool:
+    return _norm_base(item_name) in kosher_names
+
+
 def _find_latest_sample_path() -> Path | None:
     """Use whichever aldi_*_flipp.json snapshot in sample_data/ is newest
     by filename (they're named aldi_YYYY-MM-DD_flipp.json, so a plain sort
@@ -148,6 +177,7 @@ def _find_latest_sample_path() -> Path | None:
 def parse_deals(flipp_items: list[dict]) -> list[dict]:
     deals = []
     seen_names = set()
+    kosher_names = _load_kosher_names()
 
     for item in flipp_items:
         name = item.get("name")
@@ -174,6 +204,10 @@ def parse_deals(flipp_items: list[dict]) -> list[dict]:
         # Hard safety net — overrides everything else, even a category
         # Aldi itself tagged as allowed. See comment above _is_meat_or_deli.
         if _is_meat_or_deli(name_lower):
+            continue
+
+        # Kosher-only rule — see _load_kosher_names above.
+        if not is_on_kosher_list(item_name, kosher_names):
             continue
 
         price_text = item.get("price_text")
