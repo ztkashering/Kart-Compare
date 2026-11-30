@@ -171,6 +171,11 @@ def parse_deals(raw_text: str) -> list[dict]:
 
         unit = unit_text.strip() or None
         kosher_flag = kosher_flag_text.strip() or None
+        if kosher_flag:
+            # 2026-11-30 kosher-only rule: an item the founder marked as
+            # "not confirmed" kosher is no longer shown at all. Only
+            # produce, plain water, toiletries and confirmed brands stay.
+            continue
 
         deals.append(
             {

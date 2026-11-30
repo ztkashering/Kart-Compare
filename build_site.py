@@ -184,26 +184,16 @@ STORE_META = {
     "aldi": {
         "dates_confirmed": True,
         "note": (
-            "An earlier pass showed items here that turned out to just be "
-            "Aldi's regular everyday prices, not real markdowns — that's "
-            "been caught and fixed (2026-08-07). This page is now built "
-            "directly from Aldi's own official weekly flyer, using its "
-            "\"Price Drops\" tag as the only signal for a genuine sale — "
-            "if the flyer doesn't mark it as a Price Drop, it isn't shown "
-            "here, even if it appears elsewhere on Aldi's site. If a "
-            "category has no genuine Price Drops this week, it's shown "
-            "empty rather than padded with regular-price items."
+            "Built from Aldi's own weekly flyer, using its \"Price Drops\" "
+            "tag as the only sign of a real sale."
         ),
         "kosher_note": (
-            "Aldi is a general supermarket, not a dedicated kosher grocer. "
-            "This page only shows Produce, Eggs, Pantry (including canned "
-            "goods), and Beverages — meat, deli, seafood, dairy, bakery, "
-            "frozen, and snack items are left off entirely, no exceptions. "
-            "Please still check the package's own kosher certification "
-            "(hechsher) before buying — Aldi does tag a small number of "
-            "items \"Kosher\" on their own site, but far fewer than what "
-            "actually carries a hechsher in store, so this site can't rely "
-            "on that tag and can't verify certification automatically."
+            "Aldi is a regular supermarket, not a kosher store. To keep this "
+            "page kosher-only, it shows an item only if it is also on Aldi's "
+            "own Kosher list on its website. That is strict on purpose: many "
+            "other Aldi items carry a hechsher on the package, but Aldi's "
+            "site doesn't say so, so they're left off. Always check the "
+            "package before buying."
         ),
     },
     "shoprite": {
@@ -230,11 +220,8 @@ STORE_META = {
             "hand-picked list of packaged drinks/snacks/cereal the "
             "founder personally confirmed are kosher-certified brands — "
             "nothing is added automatically just because it's popular or "
-            "on sale. A couple of items are marked with an on-card "
-            "\"⚠️ Might be OU — not confirmed\" badge instead of being "
-            "left off entirely — that means it's probably kosher-"
-            "certified but hasn't been personally confirmed, so check "
-            "the actual package before buying. Meat, dairy, fish/"
+            "on sale. Items that are only probably kosher are left off. "
+            "Meat, dairy, fish/"
             "seafood, bakery, frozen, deli, and household items are "
             "never included here, no exceptions. This site still can't "
             "verify any kosher certification automatically — please use "
@@ -244,11 +231,20 @@ STORE_META = {
     "aisle-9": {
         "dates_confirmed": False,
         "note": (
-            "Aisle 9 (951 Madison Ave) keeps its full specials list behind "
-            "an account login, so this page only shows the items Aisle 9 "
-            "marks as on special on its public homepage. It isn't the "
-            "whole weekly list yet. Aisle 9 doesn't publish an end date, "
-            "so the dates shown are an estimated sale week."
+            "Copied from Aisle 9's own public Specials page (951 Madison "
+            "Ave). Aisle 9 doesn't publish an end date, so the dates shown "
+            "are the usual Wednesday-to-Tuesday sale week, an estimate."
+        ),
+    },
+    "moishas": {
+        "dates_confirmed": True,
+        "note": (
+            "Moisha's Supermarket in Howell (4861 US-9, Lanes Mill "
+            "Marketplace), the Howell store only. Prices and dates are read "
+            "straight off the store's own weekly flyer. The flyer shows "
+            "sale prices only, not regular prices. Meat department prices "
+            "run Wednesday to Tuesday; everything else Thursday to "
+            "Wednesday. The whole store is under the KCL."
         ),
     },
 }

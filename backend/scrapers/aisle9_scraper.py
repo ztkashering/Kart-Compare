@@ -185,11 +185,8 @@ def run(save_to_db: bool = True, limit_preview: int = 8) -> list[dict]:
 
     print(f"[{STORE_SLUG}] Source mode: CACHED SNAPSHOT ({sample_path.name})")
     print(
-        f"[{STORE_SLUG}] NOTE: this is a small, partial sample from Aisle 9's "
-        f"homepage 'Special' badges, not their full weekly specials — the "
-        f"complete specials category page is gated behind a delivery/pickup "
-        f"selection step that hasn't been solved yet. See this file's "
-        f"docstring for details."
+        f"[{STORE_SLUG}] NOTE: copied from Aisle 9's public Specials page "
+        f"(aisle9market.com/lakewood/category/specials, all pages)."
     )
 
     deals = parse_deals(sample_path.read_text())

@@ -750,6 +750,43 @@ BRAND_OVERRIDES = {
 # " dip"). This list deliberately does NOT feed CATEGORY_KEYWORDS, so
 # the Aldi/ShopRite meat safety nets are unchanged.
 PRODUCT_TYPE_OVERRIDES = [
+    # --- 2026-11-30 spot-check audit (Aisle 9 full specials list + all
+    # stores). Each line fixes a real item that was landing in the wrong
+    # aisle; kept specific so nothing else gets pulled along.
+    ("whipped topping spray", "Dairy"),
+    ("whip topping", "Frozen"),
+    ("whipped topping", "Frozen"),
+    ("cutlery", "Household"),            # "Ribbed" was matching "rib" (meat)
+    ("gloves", "Household"),
+    ("knives", "Household"),
+    ("muffin pan", "Household"),
+    ("deli combo", "Household"),
+    ("paper goods", "Household"),
+    ("similac", "Health & Beauty"),      # baby formula, like "infant formula"
+    ("secret spray", "Health & Beauty"),
+    ("kalechal", "Meat & Deli"),
+    ("sandwich club", "Meat & Deli"),
+    ("eggplant salad", "Meat & Deli"),
+    ("macaroni salad", "Meat & Deli"),
+    ("pasta salad", "Meat & Deli"),
+    ("quinoa salad", "Meat & Deli"),
+    ("slaw", "Meat & Deli"),
+    ("kani roll", "Fish"),               # Aisle 9 sushi counter
+    ("crunch roll", "Fish"),
+    ("baguet", "Bakery"),
+    ("baguette", "Bakery"),
+    ("kirbies", "Produce"),              # Kirby / Persian cucumbers
+    ("fruit stiks", "Candy & Snacks"),
+    ("drizzilicious", "Candy & Snacks"),
+    ("yummy bites", "Candy & Snacks"),
+    ("dainties", "Candy & Snacks"),
+    ("paskesz", "Candy & Snacks"),
+    ("pull 'n peel", "Candy & Snacks"),
+    ("pull & peel", "Candy & Snacks"),
+    ("alfredo sauce", "Pantry"),
+    ("chocolate sauce", "Pantry"),
+    ("black pepper spice", "Pantry"),
+    ("cheerios", "Pantry"),
     # --- Dairy first: yogurt cups with candy/cereal toppings in the name
     ("yogurt", "Dairy"),
     ("menorah chocolate", "Candy & Snacks"),
@@ -958,6 +995,14 @@ def guess_category(item_name: str) -> str:
     back to 'Pantry' (the catch-all for shelf-stable grocery/pantry
     staples) when nothing matches."""
     name_lower = item_name.lower()
+    # 2026-11-30 test run: Bodek also sells fresh, checked bagged
+    # vegetables (red cabbage, coleslaw mix, lettuce) in the produce
+    # fridge. Those are fresh produce, not frozen, so they're caught here
+    # before the "bodek": "Frozen" brand rule below.
+    if "bodek" in name_lower and "frozen" not in name_lower and any(
+        w in name_lower for w in ("cabbage", "coleslaw", "lettuce", "romaine", "kale", "spinach leaves")
+    ):
+        return "Produce"
     for brand, category in BRAND_OVERRIDES.items():
         if brand in name_lower:
             return category
@@ -978,7 +1023,7 @@ def guess_category(item_name: str) -> str:
 # "$11.99 / lb", "3 for $3.00" — unlike the flyer-PDF stores, these
 # already have a decimal point so no "squashing" correction is needed.
 
-STANDARD_MULTI_BUY_RE = re.compile(r"(\d{1,2})\s*for\s*\$(\d+(?:\.\d{2})?)", re.I)
+STANDARD_MULTI_BUY_RE = re.compile(r"\b(\d{1,3})\s*for\s*\$(\d+(?:\.\d{2})?)", re.I)
 STANDARD_PRICE_RE = re.compile(r"\$(\d+(?:\.\d{2})?)")
 STANDARD_UNIT_RE = re.compile(r"/\s*(lb|each|ea)\b", re.I)
 
