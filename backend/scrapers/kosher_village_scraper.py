@@ -32,7 +32,10 @@ from db.database import get_connection, init_db, insert_deal
 
 STORE_SLUG = "kosher-village"
 SPECIALS_URL = "https://www.koshervillage.com/products/store-specials"
-SAMPLE_PATH = Path(__file__).parent / "sample_data" / "kosher_village_2026-08-20_specials.txt"
+# Newest saved copy of the specials page (used when the live fetch fails).
+# Picks the latest kosher_village_YYYY-MM-DD_specials.txt automatically, so
+# a new weekly snapshot just needs to be dropped into sample_data/.
+SAMPLE_PATH = sorted((Path(__file__).parent / "sample_data").glob("kosher_village_*_specials.txt"))[-1]
 
 # Matches: <name/size blob> $<original> $<sale> Add to cart
 ITEM_RE = re.compile(

@@ -1,6 +1,6 @@
-# Kart Compare
+# The Weekly Specials (repo: kart-compare)
 
-*Compare grocery deals across Lakewood — all in one cart.*
+*This week's grocery specials in Lakewood, all in one place. "The Weekly Specials" is a working name; set it in `build_site.py`.*
 
 ## For Dummies: what to actually do with these files
 
@@ -14,6 +14,15 @@
 Everything else (`backend/`, `build_site.py`, `.json` files) is the engine room that produced `docs/`. You won't need to touch it — the data now refreshes itself automatically (see "Automatic updates are now on" below).
 
 **Note on the folder name:** the built website lives in a folder called `docs` (not `site`). That's not a typo — GitHub's free hosting (Pages) only knows how to serve a website from the repo's root folder or a folder specifically named `docs`, so naming it that now means turning on hosting later is a two-click process instead of a restructure.
+
+## Update 2026-11-30: fresh deals, new working name, Google basics
+
+- **Fresh deals for the week of Nov 29.** The live site had been showing 0 deals since late October because every deal had expired. All stores were re-checked on their own sites: Seasons 139, Kosher West 223, Gourmet Glatt 222, Nutmeg 216, Kosher Village 166, Aldi 70, Aisle 9 12. Bingo's flyer ended Nov 28 with no new one posted, and ShopRite wasn't refreshed, so both show no deals.
+- **Aisles fixed.** A new `PRODUCT_TYPE_OVERRIDES` list in `backend/scrapers/base_scraper.py` fixes items that were in the wrong aisle (candy and gum under Produce because of a fruit flavor, canned tomatoes and sauces under Produce, Chanukah candles and menorahs under Pantry, frozen items under Bakery, and so on). It is separate from the keyword lists, so the Aldi/ShopRite meat checks didn't change.
+- **Working name: "The Weekly Specials".** Not final. The name, the web address and the town all live in one block at the top of `build_site.py` (`BRAND_NAME`, `SITE_URL`, `TOWN`). Change them there and every page, the share image and the sitemap follow. The repo name stays the same.
+- **Ready for Google.** Every page now has a real title and description that mention Lakewood grocery specials, a canonical address (it used to point at example.com, which tells Google the page lives somewhere else), plus `docs/sitemap.xml` and `docs/robots.txt`.
+- **Display fixes.** Deals now sort by biggest savings first (with "Lowest price" and "A to Z" choices). Before, ALL-CAPS names and names starting with a number jumped to the top. ALL-CAPS names are shown in normal capitals, and item names can no longer break the page's layout.
+- **Heads up:** stores without a published end date (Nutmeg, Kosher West, Kosher Village, Aisle 9) use the usual Wednesday-to-Tuesday week, so their deals drop off after Tuesday Dec 1 unless the site is refreshed.
 
 ## What's new in this pass (launch-readiness audit fixes)
 

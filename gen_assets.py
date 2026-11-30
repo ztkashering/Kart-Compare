@@ -14,6 +14,10 @@ dropping in replacements with the same names is a complete swap.
 from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
 
+# Name and town come from build_site.py's one config block, so renaming
+# the site there updates the share-preview image too.
+from build_site import BRAND_NAME, TOWN
+
 OUT = Path(__file__).parent / "docs"
 OUT.mkdir(exist_ok=True)
 
@@ -105,7 +109,7 @@ make_icon(180, OUT / "apple-touch-icon.png")
 make_favicon_ico(OUT / "favicon.ico")
 make_og_image(
     OUT / "og-image.png",
-    "Kart Compare",
-    "Compare grocery deals across Lakewood.",
-    "437 real deals  ·  6 stores  ·  updated regularly",
+    BRAND_NAME,
+    f"This week's grocery specials in {TOWN}.",
+    "Real store prices  ·  updated every week",
 )

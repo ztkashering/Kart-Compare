@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ztkashering.github.io/Kart-Compare/sitemap.xml

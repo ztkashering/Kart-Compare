@@ -114,6 +114,11 @@ sample_data/seasons_2026-10-18_specials.txt. Flyer prints "PRICES VALID
 week — "Shabbos Specials: Thursday & Friday" (4 items, tagged
 2026-10-22/2026-10-23). The flyer's listed butcher contact changed from
 "Avrumi" to "Shia" (store staffing detail, not transcribed as a product).
+
+UPDATE (2026-11-30): new flyer read live from seasonskosher.com (Lakewood
+circular, dated 11/29/26 - 12/11/26) plus the online Specials grid.
+Where the flyer and the online grid disagreed on an item, the printed
+flyer price was used. 139 items in sample_data/seasons_2026-11-29_specials.txt.
 """
 
 import sys
@@ -131,7 +136,7 @@ STORE_SLUG = "seasons"
 # default for any sample-file line without its own per-item date
 # override (the one day-specific sub-box overrides it individually).
 # Set to None to go back to the estimated Wednesday-to-Tuesday window.
-CONFIRMED_DATES = ("2026-10-18", "2026-10-23")
+CONFIRMED_DATES = ("2026-11-29", "2026-12-11")
 
 if __name__ == "__main__":
     run(DOMAIN, LOCATION_SLUG, STORE_SLUG, confirmed_dates=CONFIRMED_DATES)

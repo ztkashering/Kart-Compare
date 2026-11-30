@@ -1,5 +1,5 @@
 """
-build_site.py — generates the "Kart Compare" website from all_deals_export.json.
+build_site.py — generates the site (name set in BRAND_NAME below) from all_deals_export.json.
 
 Reads:  all_deals_export.json  (produced by export_deals.py from deals.db)
 Writes: site/index.html, site/<store-slug>.html for every store, site/about.html,
@@ -7,7 +7,7 @@ Writes: site/index.html, site/<store-slug>.html for every store, site/about.html
         (site/favicon.ico, icon-192.png, icon-512.png, apple-touch-icon.png,
         og-image.png are produced separately by gen_assets.py)
 
-Brand: Kart Compare — "Compare grocery deals across Lakewood, all in one cart."
+Brand: see BRAND_NAME / BRAND_TAGLINE below (working name "The Weekly Specials").
 
 CHANGES IN THIS PASS (mobile/launch-readiness audit fixes):
   - Mobile viewport tag + responsive CSS — the site was unreadable on a
@@ -60,9 +60,24 @@ BASE_DIR = Path(__file__).parent
 DATA_PATH = BASE_DIR / "all_deals_export.json"
 SITE_DIR = BASE_DIR / "docs"
 
-BRAND_NAME = "Kart Compare"
-BRAND_TAGLINE = "Compare grocery deals across Lakewood — all in one cart."
-SITE_URL_PLACEHOLDER = "https://example.com"  # swap for the real domain once you have one
+# ---------------------------------------------------------------------
+# SITE NAME + ADDRESS: change them HERE and nowhere else. Every page
+# title, heading, footer, share preview, email subject, sitemap and the
+# app icon text (gen_assets.py imports these) reads from this block.
+# "The Weekly Specials" is a working name (2026-11-30), not final, and
+# no domain has been bought yet — when one is, set SITE_URL to it.
+# ---------------------------------------------------------------------
+BRAND_NAME = "The Weekly Specials"
+SITE_URL = "https://ztkashering.github.io/Kart-Compare"  # no trailing slash
+
+# The site is built town by town. Lakewood is the first (and for now the
+# only) town; the store list below is Lakewood's. Town words used in
+# headings and Google descriptions come from here.
+TOWN = "Lakewood"
+STATE = "NJ"
+TOWN_FULL = f"{TOWN}, {STATE}"
+BRAND_NAME_URL = BRAND_NAME.replace(" ", "%20")
+BRAND_TAGLINE = f"This week's grocery specials in {TOWN}, all in one place."
 CONTACT_EMAIL = "practicer247@gmail.com"
 
 # GoatCounter is a free, privacy-friendly analytics service (no cookie
@@ -126,31 +141,17 @@ STORE_META = {
     "seasons": {
         "dates_confirmed": True,
         "note": (
-            "Confirmed directly from this week's real flyer, which the "
-            "founder shared as images and were read by hand — this store's "
-            "flyer is a designed image this site can't OCR on its own. "
-            "This week's flyer is a genuinely new item list under a new "
-            "10/18-10/23 date banner. It has one day-specific section "
-            "layered on top of that main window — \"Shabbos Specials: "
-            "Thursday & Friday\" (valid only 10/22-10/23) — tagged with "
-            "its own real dates behind the scenes and marked in its own "
-            "item names too. This "
-            "confirmed date is tied to that specific flyer (2026-10-18); "
-            "once a newer one replaces it, check that these dates were "
-            "refreshed too rather than left stale."
+            "Dates come straight from the sale banner on Seasons' own "
+            "weekly specials. When a new flyer comes out, these dates "
+            "have to be refreshed along with the prices."
         ),
     },
     "nutmeg": {
-        "dates_confirmed": True,
+        "dates_confirmed": False,
         "note": (
-            "Confirmed directly from this week's real flyer, which the "
-            "founder shared as images. Unlike some other stores' flyers, "
-            "Nutmeg's doesn't print a \"was\" price next to any item — just "
-            "the sale price — so no comparison price is shown here either, "
-            "rather than guessing one. This confirmed date is tied to that "
-            "specific flyer (2026-10-07); once a newer one replaces it, "
-            "check that these dates were refreshed too rather than left "
-            "stale."
+            "Nutmeg's online specials page doesn't print an end date. The "
+            "dates shown are the usual Wednesday-to-Tuesday sale week, so "
+            "they're an estimate, not a date the store published."
         ),
     },
     "kosher-west": {
@@ -240,20 +241,11 @@ STORE_META = {
     "aisle-9": {
         "dates_confirmed": False,
         "note": (
-            "Aisle 9 (951 Madison Ave, Lakewood) runs its own online-ordering "
-            "site, and unlike the other stores here, its product pages are "
-            "locked behind a real account login, with no way to just "
-            "browse by zip code like the other stores here allow. These "
-            "prices are real, genuinely marked-down items — some pulled "
-            "from their public homepage carousel, the rest confirmed "
-            "directly off their Specials page (Meat, Dairy, Grocery, "
-            "Household & Beyond, Produce, and Sushi departments) — but it "
-            "still isn't their complete weekly specials list, since a few "
-            "departments (Bakery, Deli, Fresh Fish, and Frozen) aren't "
-            "covered yet. This list will keep growing as more of it gets "
-            "checked. Aisle 9 doesn't publish a sale end date anywhere on "
-            "their site, so the dates shown are an estimated weekly sale "
-            "window, not a store-confirmed date."
+            "Aisle 9 (951 Madison Ave) keeps its full specials list behind "
+            "an account login, so this page only shows the items Aisle 9 "
+            "marks as on special on its public homepage. It isn't the "
+            "whole weekly list yet. Aisle 9 doesn't publish an end date, "
+            "so the dates shown are an estimated sale week."
         ),
     },
 }
@@ -292,12 +284,14 @@ FONT_LINK = (
 
 # --- Shared <head> tags: favicon, mobile viewport, SEO + share previews, PWA ---
 def head_tags(page_title, page_description, page_url_path):
-    og_image = "og-image.png"
-    canonical = f"{SITE_URL_PLACEHOLDER}/{page_url_path}"
+    og_image = f"{SITE_URL}/og-image.png"
+    canonical = f"{SITE_URL}/" if page_url_path == "index.html" else f"{SITE_URL}/{page_url_path}"
     return f"""<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{page_title}</title>
 <meta name="description" content="{page_description}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:site_name" content="{BRAND_NAME}">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -919,7 +913,7 @@ function renderShoppingListPanel() {
   } else {
     body.innerHTML = list.map(item => `
       <div class="sl-item">
-        <span>${item.item_name} <strong>$${item.sale_price.toFixed(2)}</strong> <em style="color:#999">(${item.store})</em></span>
+        <span>${escapeHtml(niceName(item.item_name))} <strong>$${item.sale_price.toFixed(2)}</strong> <em style="color:#999">(${item.store})</em></span>
         <button class="sl-remove" data-id="${item.id}">remove</button>
       </div>
     `).join("");
@@ -986,7 +980,7 @@ def footer_html(stores, current_slug=None, about_current=False):
       {nav_block(stores, current_slug=current_slug, about_current=about_current)}
       <a href="privacy.html">Privacy policy</a>
       <a href="terms.html">SMS terms</a>
-      <a href="mailto:{CONTACT_EMAIL}?subject=Wrong%20price%20on%20Kart%20Compare">Report a wrong price</a>
+      <a href="mailto:{CONTACT_EMAIL}?subject=Wrong%20price%20on%20{BRAND_NAME_URL}">Report a wrong price</a>
     </div>
     <div class="fine-print">Prices and sale dates are pulled from each store's own site and updated regularly; they may change without notice. Always confirm at checkout. {BRAND_NAME} is an independent, unofficial project and is not affiliated with the stores listed.</div>
   </div>
@@ -1025,6 +1019,11 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 <div class="toolbar">
   <div class="toolbar-inner">
     {store_filter}
+    <select id="sortBy" aria-label="Sort deals">
+      <option value="savings">Biggest savings first</option>
+      <option value="price">Lowest price first</option>
+      <option value="az">A to Z</option>
+    </select>
     <div class="pill-row" id="categoryPills"></div>
   </div>
   <div class="count" id="count"></div>
@@ -1050,6 +1049,43 @@ const storeSelect = document.getElementById("storeFilter");
 const countEl = document.getElementById("count");
 const emptyEl = document.getElementById("empty");
 let activeCategory = "";
+const sortSelect = document.getElementById("sortBy");
+
+// Item names are shown exactly as the store wrote them, with two display-
+// only fixes: (1) escape <, > and & so a name can never break the card's
+// HTML; (2) some stores (Kosher Village) type every name in ALL CAPS,
+// which is hard to read next to the others, so all-caps words of 3+
+// letters become Title Case on screen ("DICED TOMATOES" -> "Diced
+// Tomatoes"). Short all-caps words like "BBQ" or "OU" stay as they are.
+function escapeHtml(t) {{
+  return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}}
+function niceName(n) {{
+  const letters = n.replace(/[^A-Za-z]/g, "");
+  const upper = letters.replace(/[^A-Z]/g, "").length;
+  if (!letters.length || upper / letters.length < 0.6) return n;
+  const keepCaps = ["BBQ", "USA", "XXL", "PKG"];
+  return n.replace(/[A-Z][A-Z'\\u2019]{{2,}}/g, w => keepCaps.includes(w) ? w : w[0] + w.slice(1).toLowerCase())
+          .replace(/(['\\u2019])S\\b/g, "$1s");
+}}
+
+// Sorting (2026-11-30 fix): deals used to come out in raw A-to-Z order of
+// the stores' own spelling, so every ALL-CAPS name and anything starting
+// with a number or quote mark jumped ahead of everything else. Now the
+// default is biggest % off first (deals with no "was" price go after
+// those, cheapest first), with lowest price and a real A-to-Z as choices.
+function pctOffOf(d) {{
+  return d.original_price && d.original_price > d.sale_price ? (1 - d.sale_price / d.original_price) : -1;
+}}
+function sortDeals(list) {{
+  const mode = sortSelect ? sortSelect.value : "savings";
+  const byName = (a, b) => niceName(a.item_name).localeCompare(niceName(b.item_name), "en", {{ sensitivity: "base", numeric: true }});
+  const out = list.slice();
+  if (mode === "price") out.sort((a, b) => (a.sale_price - b.sale_price) || byName(a, b));
+  else if (mode === "az") out.sort(byName);
+  else out.sort((a, b) => (pctOffOf(b) - pctOffOf(a)) || (a.sale_price - b.sale_price) || byName(a, b));
+  return out;
+}}
 
 {smart_search_js}
 
@@ -1101,7 +1137,7 @@ function reportProblem(deal, btn, reason) {{
   btn.classList.remove("confirming");
   btn.textContent = "\\u2026";
 
-  const subject = (isPrice ? "Wrong PRICE on Kart Compare: " : "Wrong CATEGORY on Kart Compare: ") + deal.item_name;
+  const subject = (isPrice ? "Wrong PRICE on {brand_name}: " : "Wrong CATEGORY on {brand_name}: ") + deal.item_name;
   const message = "Report type: " + (isPrice ? "Price" : "Category") +
     "\\nStore: " + deal.store + "\\nItem: " + deal.item_name +
     "\\nPrice shown: $" + deal.sale_price.toFixed(2) +
@@ -1175,7 +1211,7 @@ if (signupForm) {{
     btn.disabled = true;
     btn.textContent = "Signing up\\u2026";
 
-    const subject = "New Kart Compare deal-alert signup";
+    const subject = "New {brand_name} deal-alert signup";
     const message = "Name: " + name + "\\nEmail: " + (email || "(not given)") +
       "\\nPhone: " + (phone || "(not given)") + "\\nEmail opt-in: " + emailOptin +
       "\\nSMS opt-in: " + smsOptin + "\\nSigned up: " + new Date().toISOString();
@@ -1241,7 +1277,7 @@ if (communityForm) {{
     btn.disabled = true;
     btn.textContent = "Sending\\u2026";
 
-    const subject = "Kart Compare community request: " + community;
+    const subject = "{brand_name} community request: " + community;
     const message = "Community: " + community + "\\nZip: " + (zip || "(not given)") +
       "\\nEmail: " + (email || "(not given)") + "\\nRequested: " + new Date().toISOString();
 
@@ -1315,12 +1351,12 @@ function render() {{
   const q = searchInput.value.trim().toLowerCase();
   const store = storeSelect ? storeSelect.value : "";
   const category = activeCategory;
-  const filtered = DEALS.filter(d => {{
+  const filtered = sortDeals(DEALS.filter(d => {{
     if (store && d.store !== store) return false;
     if (category && d.category !== category) return false;
     if (q && !fuzzyMatchesQuery(d.item_name, q)) return false;
     return true;
-  }});
+  }}));
   grid.innerHTML = "";
   countEl.textContent = filtered.length + " of " + DEALS.length + " deals";
   emptyEl.style.display = filtered.length ? "none" : "block";
@@ -1329,13 +1365,13 @@ function render() {{
     card.className = "card";
     const style = CATEGORY_STYLES[d.category] || {{ bg: "#F1EFE8", text: "#444441" }};
     card.style.background = style.bg;
-    const unitNote = d.unit ? `<div class="unit-note">${{d.unit}}</div>` : "";
+    const unitNote = d.unit ? `<div class="unit-note">${{escapeHtml(d.unit)}}</div>` : "";
     const oldPrice = d.original_price ? `<span class="old-price">$${{d.original_price.toFixed(2)}}</span>` : "";
     const pctOff = d.original_price && d.original_price > d.sale_price
       ? Math.round((1 - d.sale_price / d.original_price) * 100) : null;
     const savingsBadge = pctOff ? `<span class="savings-badge">-${{pctOff}}%</span>` : "";
     const storeTag = {show_store_js} ? `<div class="store-tag">${{d.store}}</div>` : "";
-    const kosherFlag = d.kosher_flag ? `<div class="kosher-flag">⚠️ ${{d.kosher_flag}}</div>` : "";
+    const kosherFlag = d.kosher_flag ? `<div class="kosher-flag">⚠️ ${{escapeHtml(d.kosher_flag)}}</div>` : "";
     const already = isInList(d.id);
     card.innerHTML = `
       <div class="icon-row">
@@ -1343,7 +1379,7 @@ function render() {{
         ${{savingsBadge}}
       </div>
       <span class="cat-tag" style="color:${{style.text}}">${{d.category}}</span>
-      <div class="name">${{d.item_name}}</div>
+      <div class="name">${{escapeHtml(niceName(d.item_name))}}</div>
       ${{storeTag}}
       ${{kosherFlag}}
       <div class="price-row">
@@ -1423,6 +1459,7 @@ fetch("deals.json")
 
 searchInput.addEventListener("input", render);
 if (storeSelect) storeSelect.addEventListener("change", render);
+if (sortSelect) sortSelect.addEventListener("change", render);
 {pwa_register_js}
 </script>
 </body>
@@ -1475,7 +1512,7 @@ ABOUT_TEMPLATE = """<!DOCTYPE html>
   <h2>Something look wrong?</h2>
   <p>If a price looks off, or a store's page seems out of date, please let us know &mdash; it helps keep
   this useful for everyone.</p>
-  <a class="btn" href="mailto:{contact_email}?subject=Wrong%20price%20on%20Kart%20Compare">Report a wrong price</a>
+  <a class="btn" href="mailto:{contact_email}?subject=Wrong%20price%20on%20{brand_name_url}">Report a wrong price</a>
 
   <h2>Where this is headed</h2>
   <p>Wine store deals alongside groceries, a smarter search that understands what you mean rather than just
@@ -1530,7 +1567,7 @@ PRIVACY_TEMPLATE = """<!DOCTYPE html>
   <h2>How to opt out or ask us to delete your info</h2>
   <p>Reply STOP to any text, use the unsubscribe link in any email, or email us directly and we'll take
   care of it right away.</p>
-  <a class="btn" href="mailto:{contact_email}?subject=Unsubscribe%20from%20Kart%20Compare">Contact us</a>
+  <a class="btn" href="mailto:{contact_email}?subject=Unsubscribe%20from%20{brand_name_url}">Contact us</a>
 
   <h2>Questions</h2>
   <p>This is a small, independent project &mdash; if anything here is unclear, just ask.</p>
@@ -1590,7 +1627,7 @@ TERMS_TEMPLATE = """<!DOCTYPE html>
 
   <h2>Help</h2>
   <p>Reply <strong>HELP</strong> to any message for assistance, or contact us directly.</p>
-  <a class="btn" href="mailto:{contact_email}?subject=Help%20with%20Kart%20Compare%20texts">Contact us</a>
+  <a class="btn" href="mailto:{contact_email}?subject=Help%20with%20{brand_name_url}%20texts">Contact us</a>
 
   <h2>Carrier liability</h2>
   <p>Carriers are not liable for delayed or undelivered messages.</p>
@@ -1612,6 +1649,7 @@ def build_privacy_page(stores):
         css=BASE_CSS,
         logo=LOGO_SVG,
         brand_name=BRAND_NAME,
+        brand_name_url=BRAND_NAME_URL,
         nav=nav_block(stores, current_slug=None),
         footer=footer_html(stores, current_slug=None),
         analytics=ANALYTICS_SNIPPET,
@@ -1627,6 +1665,7 @@ def build_terms_page(stores):
         css=BASE_CSS,
         logo=LOGO_SVG,
         brand_name=BRAND_NAME,
+        brand_name_url=BRAND_NAME_URL,
         nav=nav_block(stores, current_slug=None),
         footer=footer_html(stores, current_slug=None),
         analytics=ANALYTICS_SNIPPET,
@@ -1710,16 +1749,21 @@ def build_store_page(store_slug, store_name, deals, stores):
     page_header = f"""
     <div class="page-header">
       <div class="wrap">
-        <h1>{store_name} deals</h1>
-        <div class="sub">{len(deals)} current specials &middot; {date_note} &middot; <span class="muted-part">updated {friendly_date(date.today())}</span></div>
+        <h1>{store_name} weekly specials</h1>
+        <div class="sub">{TOWN_FULL} &middot; {len(deals)} current specials &middot; {date_note} &middot; <span class="muted-part">updated {friendly_date(date.today())}</span></div>
       </div>
     </div>"""
-    description = f"{len(deals)} current sale prices at {store_name} in Lakewood, NJ, compared side by side on {BRAND_NAME}."
+    description = (
+        f"This week's specials at {store_name} in {TOWN_FULL}: "
+        + (f"{len(deals)} sale prices, " if deals else "")
+        + f"updated every week on {BRAND_NAME}."
+    )
     html = PAGE_TEMPLATE.format(
-        head_tags=head_tags(f"{store_name} Deals — {BRAND_NAME}", description, f"{store_slug}.html"),
+        head_tags=head_tags(f"{store_name} Weekly Specials in {TOWN}, {STATE} | {BRAND_NAME}", description, f"{store_slug}.html"),
         css=BASE_CSS,
         logo=LOGO_SVG,
         brand_name=BRAND_NAME,
+        brand_name_url=BRAND_NAME_URL,
         nav=nav_block(stores, current_slug=store_slug),
         nav_right=f"{len(deals)} deals at {store_name}",
         hero_section=page_header,
@@ -1767,12 +1811,12 @@ def build_homepage(all_deals, stores):
     <div class="hero">
       <div class="wrap">
         <div class="hero-logo">{HERO_LOGO_SVG}</div>
-        <span class="serving-badge"><span class="dot"></span>Now serving Lakewood, NJ</span>
+        <span class="serving-badge"><span class="dot"></span>Now serving {TOWN_FULL}</span>
         <h1>{BRAND_NAME}</h1>
         <p class="sub">{BRAND_TAGLINE}</p>
         <div class="stat-row">
           <span class="stat-chip"><strong>{len(all_deals)}</strong> deals tracked</span>
-          <span class="stat-chip"><strong>{len(stores)}</strong> Lakewood stores</span>
+          <span class="stat-chip"><strong>{len(stores)}</strong> {TOWN} stores</span>
           <span class="stat-chip fresh">Updated <strong>{friendly_date(date.today())}</strong></span>
         </div>
       </div>
@@ -1830,13 +1874,13 @@ def build_homepage(all_deals, stores):
 
     extra_body = f"""
     {mission}
-    <div class="section-title">Browse by store</div>
+    <h2 class="section-title">Browse {TOWN} grocery stores</h2>
     <div class="section-sub">Jump straight to a store's full list of specials.</div>
     <div class="store-grid">{''.join(store_cards)}</div>
     {ROADMAP_HTML}
     <div class="community-card">
       <h2>Bring {BRAND_NAME} to your town</h2>
-      <p>Right now {BRAND_NAME} only tracks real, verified deals for Lakewood, NJ — we don't
+      <p>Right now {BRAND_NAME} only tracks real, verified deals for {TOWN_FULL} — we don't
       guess or show placeholder data for anywhere else. Want your community added next? Tell us
       where and we'll look into it.</p>
       <form id="communityForm">
@@ -1851,15 +1895,28 @@ def build_homepage(all_deals, stores):
         <div id="communityResult" class="signup-result"></div>
       </form>
     </div>
-    <div class="section-title">All deals</div>
+    <h2 class="section-title">All {TOWN} grocery specials this week</h2>
     <div class="section-sub">Search, filter by store or category, or build a shopping list below.</div>
     """
 
+    # Name the stores with the most deals this week in the Google blurb.
+    busiest_store_names = [
+        st["name"] for st in sorted(
+            stores, key=lambda st: -sum(1 for d in all_deals if d["store_slug"] == st["slug"])
+        )
+    ]
     html = PAGE_TEMPLATE.format(
-        head_tags=head_tags(f"{BRAND_NAME} — {BRAND_TAGLINE}", BRAND_TAGLINE, "index.html"),
+        head_tags=head_tags(
+            f"{TOWN} Grocery Specials This Week | {BRAND_NAME}",
+            f"This week's sale prices from {len(stores)} {TOWN_FULL} grocery stores, "
+            f"including {', '.join(busiest_store_names[:4])} and more, all in one place. "
+            "Search, compare and build a shopping list.",
+            "index.html",
+        ),
         css=BASE_CSS,
         logo=LOGO_SVG,
         brand_name=BRAND_NAME,
+        brand_name_url=BRAND_NAME_URL,
         nav=nav_block(stores, current_slug=None),
         nav_right="Home",
         hero_section=hero,
@@ -1889,6 +1946,7 @@ def build_about_page(stores):
         css=BASE_CSS,
         logo=LOGO_SVG,
         brand_name=BRAND_NAME,
+        brand_name_url=BRAND_NAME_URL,
         tagline=BRAND_TAGLINE,
         nav=nav_block(stores, current_slug=None, about_current=True),
         footer=footer_html(stores, current_slug=None, about_current=True),
@@ -2056,6 +2114,30 @@ def main():
     terms_html = build_terms_page(stores)
     (SITE_DIR / "terms.html").write_text(terms_html)
     print("Built site/terms.html")
+
+    write_google_files(stores)
+
+
+def write_google_files(stores):
+    """sitemap.xml lists every page so Google can find them all;
+    robots.txt says crawlers are welcome and points to the sitemap.
+    Both use SITE_URL, so they follow the site to a new domain."""
+    today = date.today().isoformat()
+    pages = [("", "daily", "1.0")]
+    pages += [(f"{s['slug']}.html", "daily", "0.8") for s in stores]
+    pages += [("about.html", "monthly", "0.4"), ("privacy.html", "yearly", "0.1"), ("terms.html", "yearly", "0.1")]
+    urls = "".join(
+        f"  <url><loc>{SITE_URL}/{path}</loc><lastmod>{today}</lastmod>"
+        f"<changefreq>{freq}</changefreq><priority>{prio}</priority></url>\n"
+        for path, freq, prio in pages
+    )
+    (SITE_DIR / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}</urlset>\n"
+    )
+    (SITE_DIR / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    print(f"Built site/sitemap.xml ({len(pages)} pages) and site/robots.txt")
 
 
 if __name__ == "__main__":
