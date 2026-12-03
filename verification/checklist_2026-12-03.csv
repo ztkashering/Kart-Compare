@@ -1,0 +1,31 @@
+store_slug,deal_id,item_name,sale_price,original_price,unit,category,date_valid_from,date_valid_to,check_against,result,note
+aisle-9,12121,"Gevina Farms Blended Greek Yogurt Peach, 5.3 Oz",1.5,1.65,4 for $6.00,Dairy,2026-12-02,2026-12-08,aisle9market.com/lakewood/category/specials (all pages),pass,"Aisle 9 site search Dec 3: 4 for $6.00, reg $1.65"
+aisle-9,12152,"Olive Tapenade, 8 Oz",3.99,4.99,,Pantry,2026-12-02,2026-12-08,aisle9market.com/lakewood/category/specials (all pages),pass,"Aisle 9 site search Dec 3: $3.99, reg $4.99"
+aisle-9,12072,"Quaker Instant Oatmeal Original, 10 Pk, 0.98 Oz",4.49,5.49,,Pantry,2026-12-02,2026-12-08,aisle9market.com/lakewood/category/specials (all pages),pass,"Aisle 9 site search Dec 3: $4.49, reg $5.49"
+aisle-9,12123,"Gevina Farms Greek Blended Yogurt Plain, 5.3 Oz",1.5,1.65,4 for $6.00,Dairy,2026-12-02,2026-12-08,aisle9market.com/lakewood/category/specials (all pages),pass,"Aisle 9 site search Dec 3: 4 for $6.00, reg $1.65"
+aisle-9,12120,"Klein's Real Kosher Classic Cookie Dough Ice Cream, 56 Oz",9.99,10.79,,Frozen,2026-12-02,2026-12-08,aisle9market.com/lakewood/category/specials (all pages),pass,"Aisle 9 site search Dec 3: $9.99, reg $10.79"
+gourmet-glatt,11144,"Paskesz Twisty Pop Dreidels, Assorted or Rainbow, 24 Pack",6.79,,,Candy & Snacks,2026-11-29,2026-12-04,gourmetglatt.com/lakewood-njersey/specials (flyer),,Could not confirm: not in the 2-page Lakewood flyer online (banner says 5-page ad); online store behind a human check
+gourmet-glatt,11036,"Shneider's Delinut Spread, All Varieties, 12.3 Oz",6.49,,,Pantry,2026-11-29,2026-12-04,gourmetglatt.com/lakewood-njersey/specials (flyer),,Could not confirm: not in the 2-page Lakewood flyer online; online store behind a human check
+gourmet-glatt,11070,"Lundberg Organic Sushi Rice, 32 Oz",6.99,,,Pantry,2026-11-29,2026-12-04,gourmetglatt.com/lakewood-njersey/specials (flyer),pass,Gourmet Glatt Lakewood flyer 11/29-12/4 page 1: $6.99
+gourmet-glatt,11180,American Beef Shoulder London Broil,13.99,,lb,Meat & Deli,2026-11-29,2026-12-04,gourmetglatt.com/lakewood-njersey/specials (flyer),pass,"Gourmet Glatt flyer page 2, American Beef: Shoulder London Broil $13.99/lb"
+gourmet-glatt,11041,"Cuisine 9 Inch Plastic Plates, 100 Pack",2.79,,,Household,2026-11-29,2026-12-04,gourmetglatt.com/lakewood-njersey/specials (flyer),,Could not confirm: not in the 2-page Lakewood flyer online; online store behind a human check
+kosher-village,11853,CARAMEL DESSERT SAUCE 14.1 oz Dee Best,3.99,6.19,,Pantry,2026-12-02,2026-12-08,Kosher Village's online Specials page,pass,"Kosher Village specials Dec 3: $3.99, reg $6.19"
+kosher-village,11948,GEFEN DILL GHERKINS Gefen,3.49,4.49,,Pantry,2026-12-02,2026-12-08,Kosher Village's online Specials page,pass,"Kosher Village search Dec 3: $3.49, reg $4.49"
+kosher-village,11987,SWISS MILK 3.5 OZ. Camille Bloch,3.99,6.09,,Candy & Snacks,2026-12-02,2026-12-08,Kosher Village's online Specials page,pass,"Kosher Village search Dec 3: $3.99, reg $6.09"
+kosher-village,11934,Frozen Broccoli Florets 24 oz Beleaves,5.99,7.59,,Frozen,2026-12-02,2026-12-08,Kosher Village's online Specials page,pass,"Kosher Village search Dec 3: $5.99, reg $7.59"
+kosher-village,11902,DARK BROWN SUGAR Domino,1.49,2.09,,Pantry,2026-12-02,2026-12-08,Kosher Village's online Specials page,pass,"Kosher Village search Dec 3: $1.49, reg $2.09"
+kosher-west,11724,"Klein's Naturals Original Crunch Granola, 12 Oz",4.99,5.75,,Candy & Snacks,2026-12-02,2026-12-08,Kosher West's online Specials page,pass,"Kosher West Lakewood search Dec 3: $4.99, reg $5.75"
+kosher-west,11719,"Mucci Farms Cute Cucumber Poppers, 16 Oz",2.0,2.39,2 for $4.00,Produce,2026-12-02,2026-12-08,Kosher West's online Specials page,pass,"Kosher West search Dec 3: 2 for $4.00, reg $2.39"
+kosher-west,11817,"Snapple Mini Peach Tea, 8 Ct, 64 Fl Oz",4.99,8.99,,Beverages,2026-12-02,2026-12-08,Kosher West's online Specials page,pass,"Kosher West search Dec 3: $4.99, reg $8.99"
+kosher-west,11821,"Aufschnitt Teriyaki Flavored Jerky Bits, 2.5 Oz",5.99,8.49,,Meat & Deli,2026-12-02,2026-12-08,Kosher West's online Specials page,pass,"Kosher West search Dec 3: $5.99, reg $8.49"
+kosher-west,11594,Green Giant Idaho Potatoes 5Lb Bag,2.99,3.99,each,Produce,2026-12-02,2026-12-08,Kosher West's online Specials page,pass,"Kosher West search Dec 3: $2.99 each, reg $3.99"
+nutmeg,11475,"Meal Mart Glatt Kosher Kishka, 16 Oz",3.99,5.99,,Meat & Deli,2026-12-02,2026-12-08,Nutmeg's online Specials page,pass,"Nutmeg Lakewood search Dec 3: $3.99, reg $5.99"
+nutmeg,11415,4 Pack Cheese Blintzes,7.99,8.99,,Frozen,2026-12-02,2026-12-08,Nutmeg's online Specials page,pass,"Nutmeg search Dec 3: $7.99, reg $8.99"
+nutmeg,11429,"Paskesz Multicolored Medallion Premium Belgian Milk Chocolate 0.75 Oz, 24 Pcs",1.59,1.99,,Candy & Snacks,2026-12-02,2026-12-08,Nutmeg's online Specials page,pass,"Nutmeg search Dec 3: $1.59, reg $1.99"
+nutmeg,11500,"Schtark Oven-Smoked Sliced Gouda Cheese, 5 Oz",3.49,3.99,,Dairy,2026-12-02,2026-12-08,Nutmeg's online Specials page,pass,"Nutmeg search Dec 3: $3.49, reg $3.99"
+nutmeg,11545,"Klein's Real Kosher Classic Treat Cookie Dough Ice Cream, 56 Oz",7.99,10.89,,Frozen,2026-12-02,2026-12-08,Nutmeg's online Specials page,pass,"Nutmeg search Dec 3: $7.99, reg $10.89"
+seasons,11242,"Raskin's Scottish Dill Herring, 8 Oz",3.49,4.49,,Fish,2026-11-29,2026-12-11,Seasons' weekly specials page on its own site,pass,"Seasons Lakewood circular 11/29-12/11: $3.49, save $1"
+seasons,11238,Stuffed Chicken Capon,7.99,9.99,lb,Meat & Deli,2026-11-29,2026-12-11,Seasons' weekly specials page on its own site,pass,"Seasons circular: Stuffed Chicken Capon $7.99/lb, save $2; online grid $7.99 reg $9.99"
+seasons,11357,"Aufschnitt Teriyaki Beef Jerky, 2 Oz",5.49,8.99,,Meat & Deli,2026-11-29,2026-12-11,Seasons' weekly specials page on its own site,pass,"Seasons online Specials grid Dec 3: $5.49, reg $8.99"
+seasons,11269,"Mehadrin Sour Cream, 16 Oz",5.79,6.49,,Dairy,2026-11-29,2026-12-11,Seasons' weekly specials page on its own site,pass,"Seasons circular page 2: Mehadrin Sour Cream 16 oz $5.79, save $0.70"
+seasons,11229,Imported Rib Steak,16.99,19.99,lb,Meat & Deli,2026-11-29,2026-12-11,Seasons' weekly specials page on its own site,pass,"Seasons circular: Imported Rib Steak $16.99/lb, save $3"
