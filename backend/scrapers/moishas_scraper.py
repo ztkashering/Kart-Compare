@@ -41,6 +41,7 @@ SAMPLE_DATA_DIR = Path(__file__).parent / "sample_data"
 VALID_CATEGORIES = {
     "Meat & Deli", "Fish", "Dairy", "Bakery", "Beverages", "Frozen",
     "Candy & Snacks", "Household", "Health & Beauty", "Produce", "Pantry",
+    "Dips, Salads & Sides",
 }
 _MULTI_RE = re.compile(r"^(\d{1,3})\s*/\s*\$(\d+(?:\.\d{1,2})?)$")
 _SINGLE_RE = re.compile(r"^\$(\d+(?:\.\d{1,2})?)\s*(/\s*lb)?$", re.I)
