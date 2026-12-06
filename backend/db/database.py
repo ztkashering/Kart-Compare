@@ -64,6 +64,43 @@ def get_category_id(conn: sqlite3.Connection, category_name: str) -> int:
     return row["id"]
 
 
+# --- Hand-checked categories ----------------------------------------------
+# The owner asked (Dec 5, 2026) that every item's category be checked by
+# hand, not left to the keyword guess in base_scraper.guess_category().
+# backend/category_overrides.json holds the hand-checked answer for each
+# item whose guessed category was wrong: {"<store_slug>|<item name>": "<Category>"}.
+# Matching ignores case and extra spaces. A line here always wins over the
+# guess, so a fix made once stays fixed every week the item comes back.
+import json as _json
+from pathlib import Path as _Path
+
+_OVERRIDES_PATH = _Path(__file__).resolve().parents[1] / "category_overrides.json"
+
+
+def _norm_key(store_slug: str, item_name: str) -> str:
+    return f"{store_slug}|{' '.join(item_name.lower().split())}"
+
+
+def _load_overrides() -> dict:
+    if not _OVERRIDES_PATH.exists():
+        return {}
+    raw = _json.loads(_OVERRIDES_PATH.read_text())
+    out = {}
+    for key, cat in raw.items():
+        if key.startswith("_"):
+            continue
+        slug, _, name = key.partition("|")
+        out[_norm_key(slug, name)] = cat
+    return out
+
+
+_OVERRIDES = _load_overrides()
+
+
+def hand_checked_category(store_slug: str, item_name: str, guessed: str | None) -> str | None:
+    return _OVERRIDES.get(_norm_key(store_slug, item_name), guessed)
+
+
 def insert_deal(conn: sqlite3.Connection, deal: dict) -> int:
     """Insert one deal row. `deal` must have keys:
     store_slug, item_name, sale_price, date_valid_from, date_valid_to
@@ -71,8 +108,9 @@ def insert_deal(conn: sqlite3.Connection, deal: dict) -> int:
     Returns the new row's id.
     """
     store_id = get_store_id(conn, deal["store_slug"])
+    category = hand_checked_category(deal["store_slug"], deal["item_name"], deal.get("category"))
     category_id = (
-        get_category_id(conn, deal["category"]) if deal.get("category") else None
+        get_category_id(conn, category) if category else None
     )
     cur = conn.execute(
         """

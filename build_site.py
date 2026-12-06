@@ -103,6 +103,7 @@ WEB3FORMS_ACCESS_KEY = "ee7324f0-5531-4d90-a85d-e1f2a4d10e44"
 ICONS = {
     "Produce": "\U0001F34E",
     "Meat & Deli": "\U0001F357",
+    "Dips, Salads & Sides": "\U0001F959",
     "Fish": "\U0001F41F",
     "Dairy": "\U0001F9C0",
     "Bakery": "\U0001F950",
@@ -125,6 +126,7 @@ ICONS = {
 CATEGORY_STYLES = {
     "Produce": {"bg": "#EAF3DE", "text": "#27500A"},
     "Meat & Deli": {"bg": "#FCEBEB", "text": "#791F1F"},
+    "Dips, Salads & Sides": {"bg": "#F3F7E4", "text": "#4A5A12"},
     "Fish": {"bg": "#D6F5F5", "text": "#0E5A5A"},
     "Dairy": {"bg": "#E6F1FB", "text": "#0C447C"},
     "Bakery": {"bg": "#FAEEDA", "text": "#633806"},

@@ -1,0 +1,260 @@
+# Gourmet Glatt Lakewood weekly circular, transcribed by hand from the store's own PDF (image-only, read by zoomed screenshots).
+# Source page: https://gourmetglatt.com/lakewood-njersey/specials ("View PDF")
+# Source PDF: https://original-spirit-21301a9357.media.strapiapp.com/Lakewood_2026_12_05_merged_2196c79b76.pdf
+# Printed sale dates: December 6 - 13, 2026 (page 1: "SALE DATES: DECEMBER 6 - 13, 2026 WHILE SUPPLIES LAST!"; page 2: "Sale Dates: December 6th - 13th 2026", "Sales start Sunday, December 6").
+# The website's specials page says "Valid December 5 - December 11" instead.
+# PDF has 4 pages (viewer shows "/ 4"). Pages 1 and 3 say "Special 5 page ad!" but no 5th page exists in this PDF.
+# No regular/"was" prices are printed, so the third field is empty on every line.
+# Left out: store addresses/hours, "limit N per family" notes, banners ("please check out our Chanukah party specials page",
+#   kiddush ordering phone line, cake-order email, "check out our new corporate platters", free delivery note) - none are priced items.
+# Location-only items are marked (Madison only), (Jackson only), (Seagull & Jackson), (Madison & Jackson only) as printed.
+# Sushi box also says "All rolls & platters buy 2 get third free! Free item must be of equal or lesser value."
+# --- Page 1: Chanukah Mega Specials - More Chanukah Sales - Cooking, Baking & Frozen ---
+Lieber's Pasta Sauce, Classic Marinara or Original Pizza, 24 Oz ||| $1.79 |||
+Glick's Flour, All Purpose or High Gluten, 5 Lb ||| $2.49 |||
+Beleaves Sifted All Purpose or High Gluten Flour, 6 Lb ||| $4.29 |||
+Gefen Parchment Paper, 50 Sq Ft ||| $2.99 |||
+Gefen Sugar Cones, 12 Pack ||| $2.79 |||
+Bakers Choice Jelly Doughnut Filling, 14 Oz ||| $5.49 |||
+Bakers Choice Vanilla Custard, 12 Oz ||| $3.79 |||
+Simply Lev Pasta, Including Orzo, 16 Oz ||| $0.89 |||
+Wissotzky Tea Bags, All Varieties, 20-25 Pack ||| $2.49 |||
+Baker's Choice Dairy Caramel Cream, 10.5 Oz ||| $5.29 |||
+Shwartz Baking Bar, 14 Oz ||| $3.99 |||
+Glick's Chow Mein Noodles, 10 Oz ||| $1.59 |||
+Gefen Granola, All Varieties, 12 Oz ||| $3.99 |||
+Lieber's Soup Mix, Chicken Consomme or Onion, 14 Oz ||| $3.49 |||
+Shibolim White Whole Wheat Flour, 5 Lb ||| $4.99 |||
+Bakers Choice Crunchies, Chocolate, Lotus or Vanilla, 5.25-6.5 Oz ||| $3.79 |||
+Bakers Choice Dark Baking Bar, 10 Oz ||| $4.79 |||
+Bakers Choice White Baking Bar, 10 Oz ||| $3.99 |||
+Dyna Sea Kani Sticks, 16 Oz ||| $6.99 |||
+Beleaves Breaded Cauliflower, 17.6 Oz ||| $4.79 |||
+Gefen Whole Green Beans, 16 Oz ||| $1.99 |||
+Katz Gluten-Free Doughnuts, Excluding Holes, 6 Pack ||| $4.79 |||
+Elite Ravioli, All Varieties, 12 Oz ||| $4.79 |||
+Bodek Long Stem Broccoli Florets, 24 Oz ||| $4.79 |||
+# UNREADABLE: Old Williamsburg Potato Knishes, Original or Mini, 12.7-19 Oz - price prints as "$3.7" and the last cents digit is hidden behind the product photo in the PDF itself
+Meal Mart Plattered BBQ Beef Cigars, 24 Oz ||| $23.99 |||
+Toameha Mini Franks in Blankets or Metugan Mini Eggrolls, 100 Pack ||| $39.99 |||
+Meal Mart Plattered Pastrami Bites, 40 Pack ||| $19.99 |||
+Dagim Breaded Tilapia, 14 Oz ||| $4.79 |||
+Meal Mart Shlishkes, 32 Oz ||| $8.99 |||
+Unger's 9 Inch Pie Shells, Original or Deep, 2 Pack ||| $4.99 |||
+# --- Page 1: Chanukah Party Goods ---
+Cuisine 7 Inch Plastic Plates, 100 Pack ||| 3 for $5.00 |||
+Chanukah Glitter Combo Plates, White & Gold or Blue & Gold, 20 Pack ||| $5.79 |||
+Simcha Collection Combo Plates, Assorted, 20-36 Pack (starting at) ||| $3.49 |||
+Dynasty Gold Cutlery, 20 Pack ||| 2 for $3.00 |||
+Winfare Chanukah Paper Mega Party Goods Sets, All Varieties ||| $6.99 |||
+Simcha Collection Ribbed Combo Flatware, All Varieties, 40 Pack ||| $5.99 |||
+Dining Collection Fancy Napkins, 20 Pack ||| $2.19 |||
+Simcha Collection 13 Inch Chargers, All Gold Rimmed, 4 Pack ||| $3.29 |||
+Simcha Collection Ribbed Tumblers, All Varieties, 6 Pack ||| $5.99 |||
+Plentigo Heavy Duty Clear Cutlery Combo Pack, 192 Pack ||| $4.99 |||
+Simcha Collection Clear Round Tumblers 7 Oz, 20 Pack ||| $0.89 |||
+Simcha Collection Clear Square Tumblers 10 Oz, 50 Pack ||| $4.79 |||
+Sensation White Square Plates 6.5 Inch, 10 Pack ||| 3 for $5.00 |||
+Sensation White Square Plates 8 Inch, 10 Pack ||| $2.99 |||
+Sensation White Square Plates 9.5 Inch, 10 Pack ||| $3.49 |||
+# --- Page 2: Buys of the Week ---
+Imperial Canola Oil, 96 Oz ||| $6.79 |||
+Telma Kariot Nougat Cereal, 24.2 Oz ||| $5.79 |||
+Ohr Oil Menorah with Glass Cups ||| $2.49 |||
+Post Honey Bunches of Oats, Honey Roasted or Almond, 12 Oz ||| $2.49 |||
+Gefen Chunk Light Tuna in Water, 6 Oz ||| 2 for $3.00 |||
+Aufschnitt Beef Jerky, All Varieties, 2 Oz ||| $3.49 |||
+Gefen Extra Light Olive Oil, 34 Oz ||| $6.79 |||
+Gefen No MSG Chicken Cup-a-Soup, 12 Pack ||| $10.99 |||
+Pas Mini Noshkins, Powdered or Chocolate, 10 Oz ||| $5.79 |||
+Gefen Hot Chocolate Mix, 21 Oz ||| $5.49 |||
+Reisman's Chanukah Cookies, 13 Oz ||| $4.99 |||
+Dependable High Gluten Flour, 6 Lb ||| $4.19 |||
+# --- Page 2: Grocery Sales ---
+Shwartz Sandwich Sliced Hot Peppers, 16 Oz ||| $2.69 |||
+Glick's Tomato Sauce, 16 Oz ||| $0.79 |||
+Gefen Mayo, Original or Light, 30 Oz ||| $3.49 |||
+Lundberg White Basmati Rice, 32 Oz ||| $4.79 |||
+Tuscanini Gnocchi, Except Gluten-Free, 16 Oz ||| $1.99 |||
+Tonnelli Dairy Vodka Sauce, 24 Oz ||| $2.59 |||
+Lieber's Dairy Caramel Cream, 12 Oz ||| $3.19 |||
+Gold's Sweet & Sour Duck Sauce, 40 Oz ||| $3.19 |||
+Unger's Corn Flake Crumbs, 12 Oz ||| $2.49 |||
+Quality Choice Soup or Salad Croutons, Caesar or Onion Garlic, Except Whole Wheat, 15 Oz ||| $5.29 |||
+Haddar Whole Hearts of Palm, 14.1 Oz ||| $1.99 |||
+Lieber's Bread Crumbs, Plain or Flavored, 15 Oz ||| $1.89 |||
+Gefen Pearl Barley, 16 Oz ||| $0.99 |||
+Gefen Cholent Mix, 16 Oz ||| 2 for $3.00 |||
+Gefen 15-20 Cucumbers in Brine, Family Size, 46 Oz ||| $4.49 |||
+Lieber's Applesauce, Original or Unsweetened, 46-48 Oz ||| $3.49 |||
+Lieber's Mini or Tiny Gherkins, 24.3 Oz ||| $2.79 |||
+Mikee Sesame Teriyaki Sauce, Original or Seedless, 20 Oz ||| $5.49 |||
+Don Pepino Pizza Sauce, 14.5 Oz ||| 3 for $5.00 |||
+Gefen Premium Dutch Cocoa, 14.1 Oz ||| $5.49 |||
+Oppenheimer Marshmallow Creme, Original or Strawberry, 7.7 Oz ||| $2.29 |||
+Terra Chips, Original, Sweet Potato or Sweet Chili, 5 Oz ||| $3.29 |||
+Haddar Lasagna, Original or Oven-Ready, 16 Oz ||| $1.99 |||
+Romi's Real Pita Chips, Baked with Avocado Oil, 6 Oz ||| $2.99 |||
+Wonder Mill Sifted High Gluten Flour, 6 Lb ||| $6.29 |||
+# --- Page 2: Refrigerated Super Sales ---
+Ha'olam Shredded Mozzarella or Pizza Cheese, 32 Oz ||| $8.49 |||
+Mehadrin Farmer Cheese, 16 Oz ||| $5.79 |||
+J&J Whipped Cream Cheese, 8 Oz ||| $3.29 |||
+Lakewood Orange Juice, 59 Oz ||| $3.79 |||
+Norman's Light Greek Yogurts, 5.3 Oz ||| $0.99 |||
+Flaum's Sour Pickles, 52 Oz ||| $3.99 |||
+Meal Mart Dry Rub Pastrami, 6 Oz ||| $4.49 |||
+Meal Mart Beef Franks, 40 Oz ||| $14.99 |||
+# --- Page 2: Refrigerated Specials ---
+Mehadrin Cheese Snacks, All Varieties, 3 Oz ||| $2.49 |||
+Ha'olam Feta in Brine, 8 Oz ||| $3.99 |||
+Mehadrin Margarine Sticks, 16 Oz ||| $1.89 |||
+Ha'olam Ricotta Cheese, 16 Oz ||| $3.79 |||
+Golden Taste Nova Lox Salad or White Fish Salad, 7 Oz ||| $3.99 |||
+Jona Smoked Salmon, Traditional or Everything, 6 Oz ||| $6.99 |||
+Meal Mart Mexican Smoked Turkey Breast, 6 Oz ||| $4.99 |||
+Salad Mate Dressing, All Varieties, 12 Oz ||| $4.59 |||
+Solomon's Beef Kielbasa, 16 Oz ||| $7.99 |||
+Solomon's Beef Cocktail Franks, 12 Oz ||| $6.99 |||
+# --- Page 2: Frozen Super Sales ---
+Pizza on the 9, Original or 4 Cheese ||| $7.49 |||
+Hoffman's Pizza Snaps, 20 Oz ||| $6.49 |||
+Kineret Potato Latkes, 14 Oz ||| $2.99 |||
+Macabee Mini Pizza Bagels, 72 Pack ||| $13.99 |||
+B'gan Breaded Eggplant, Cutlets or Sticks, 16 Oz ||| $3.49 |||
+Tuv T'aam Cheese Blintzes, 12 Oz ||| $5.49 |||
+Pardes Broccoli Florets, 24 Oz ||| $3.99 |||
+Golden Flow Strawberries, 16 Oz ||| $3.79 |||
+# --- Page 2: Frozen Specials ---
+Tuv T'aam 9x13 Pasta, Baked Ziti, Penne a la Vodka or Eggplant Parmesan ||| $19.99 |||
+Unger's Soft Pretzels, 17 Oz ||| $5.49 |||
+Baguettes & More Mini French Baguettes, Original Only, 50 Pack ||| $13.99 |||
+Beleaves Cauliflower Florets, 24 Oz ||| $4.99 |||
+Beleaves Diced Mango, Dragon Fruit or Peaches, 17.6 Oz ||| $2.59 |||
+Beleaves Onion Rings, 24 Oz ||| $3.99 |||
+Gefen Puff Pastry Sheets or 5x5 Squares, 21 Oz or 10 Pack ||| $3.49 |||
+Broadway J2 Garlic Knots, 12 Oz ||| $4.59 |||
+Mehadrin Mini Classic Vanilla or Mini Krispy Vanilla or Strawberry, 12 Pack ||| $8.99 |||
+Klein's Dairy Ice Cream, All Varieties, 56 Oz Tubs ||| $7.99 |||
+# --- Page 3: Chanukah Mega Specials - Chanukah Snack & Nosh Sales ---
+Oberlander Chanukah Cookies, Club Size, 16 Oz ||| $5.99 |||
+Wise Snack Bag Chips, All 75 Cent Bags ||| 10 for $4.00 |||
+Geneve Mini Chocolate Bars, All Varieties, 1.06 Oz ||| $0.89 |||
+Bloom's Potato Chips, All Varieties, 0.75 Oz ||| 10 for $3.00 |||
+Carmit Loose Chocolate Coins, Dairy or Parve ||| 2 for $0.88 |||
+Paskesz Dreidel Oodles, All Varieties, 0.56 Oz ||| 4 for $1.00 |||
+Klik Bags, All Varieties, 2.64 Oz ||| $1.99 |||
+Chewzy Peanut Chew Platter, Chocolate or Caramel, 20 Count ||| $9.49 |||
+Chewzy Puffzies Marshmallow Pops, 0.5 Oz ||| 5 for $0.85 |||
+Paskesz Parve Chocolate Medallions, Except with Sticker, 0.75 Oz ||| 9 for $10.00 |||
+Paskesz Dairy Chocolate Medallions, Except with Sticker, 0.75 Oz ||| 4 for $5.00 |||
+Paskesz Doozy Chews, All Varieties, 1.23 Oz ||| 10 for $4.00 |||
+Lay's Potato Chips, Original or Crunchy, Large Bag, 7 Oz ||| $3.49 |||
+Paskesz Dreidel Spin Pops, 24 Pack (by the box) ||| $5.99 |||
+Paskesz Twisty Pop Dreidels, Assorted or Rainbow, 24 Pack ||| $5.99 |||
+Chewzy Puffzies Jelly Filled Marshmallows, 4.5 Oz ||| $2.49 |||
+Heaven & Earth Taffy Ropes, 0.81 Oz ||| 4 for $1.00 |||
+Lieber's Candy Filled Dreidel or Izzy Dizzy Medium Candy Filled Dreidel, 1.07 Oz ||| $0.79 |||
+Weinz Yummy Bite Cookies, 2 Oz ||| 5 for $3.00 |||
+Snack Delight Crisp Rice Treats, Except Chocolate Coated, 6.2 Oz ||| $2.99 |||
+Mr. Beast Feastables Sour Strikes, All Varieties, 7.5 Oz ||| $4.99 |||
+Romema Chocolate Bars, 3 Oz ||| $1.99 |||
+Dee Best Dreidel Jewel Pops, 18 Pack ||| $2.99 |||
+Paskesz Mint Rounds, 6.6 Oz ||| $2.99 |||
+Paskesz Zillions, 1.4 Oz ||| 2 for $1.00 |||
+Lieber's Large Candy Dreidel, 1.5 Oz ||| $0.99 |||
+Keizer Dip Stix, All Varieties, 6 Oz ||| $2.99 |||
+Dolce Chocolate Pralines, 5.3 Oz ||| $6.49 |||
+Paskesz Chanukah Candy Watches, Dreidel Puzzle or Bitz, 10-14 Count ||| $2.19 |||
+Chewzy Mega Froozies, All Varieties, 12.6 Oz ||| $3.59 |||
+Lieber's Cotton Candy, 0.8 Oz ||| 2 for $1.00 |||
+Shwartz Box Drinks, Kiwi Strawberry or Fruit Punch, 4 Pack ||| 3 for $5.00 |||
+Heaven & Earth Fruit Snacks, All Varieties, 10 Pack ||| $3.99 |||
+Kitov Corn Pops, Original or Light, 0.5 Oz ||| 4 for $1.00 |||
+Bakol Sourdough Pretzels, All Varieties, 11 Oz ||| $1.99 |||
+Lieber's Original White Marshmallows, 5.29 Oz ||| $2.29 |||
+Grossline Tongue Painters Lollies, 15 Pack ||| $2.19 |||
+Elite Mini Pesek Z'man, Mini Log or Mini Snap Bars, 14.1 Oz ||| $9.49 |||
+Zazers Candle Shaped Cherry Chews, 8.46 Oz ||| $1.99 |||
+Zazer's Icemellows, Strawberry or Raspberry, 8 Pack ||| $5.79 |||
+Lieber's Family Pack Pretzels, 25 Pack ||| $3.99 |||
+Mamiz Magic Chews, Fruit Mix or Sour Fruit Mix, 30 Pack ||| $2.79 |||
+Kitov Microwave Popcorn, 6 Pack ||| $3.49 |||
+# --- Page 4: Premium Meat & Poultry ---
+Imported Beef Rib Steak, Family Pack ||| $13.99 / lb |||
+Pickled Top of the Rib ||| $6.99 / lb |||
+Weissmandl Chicken Legs, Super Family Pack ||| $2.79 / lb |||
+American Beef Boneless Fillet Steak, Family Pack ||| $19.99 / lb |||
+American Beef Shabbos Meat ||| $14.99 / lb |||
+American Beef 1st Cut Brisket ||| $14.99 / lb |||
+American Beef Shoulder London Broil ||| $13.99 / lb |||
+Beef Deckle Roast ||| $14.99 / lb |||
+Whole Brisket, Untrimmed ||| $8.99 / lb |||
+Imported Beef Minute Steak, Family Pack ||| $12.49 / lb |||
+Imported Beef Minute Roast ||| $11.99 / lb |||
+Imported Beef Boneless Rib Eye Steak ||| $16.99 / lb |||
+Imported Beef Top of the Rib ||| $7.49 / lb |||
+Ground Chuck, Super Family Pack ||| $8.49 / lb |||
+Wing-On Chicken Breast ||| $2.99 / lb |||
+Whole or Cut-Up Chicken, Cut in 1/4s or 1/8s ||| $2.79 / lb |||
+Seasoned Honey Mustard Half Spatchcock Chicken ||| $4.99 / lb |||
+Seasoned Honey Mustard Chicken Legs ||| $4.49 / lb |||
+Imported Boneless Rib Eye Roast, Vacuum Packed (Madison & Jackson only) ||| $10.99 / lb |||
+Chicken Thighs, Family Pack ||| $2.29 / lb |||
+Untrimmed Chicken Cutlets, Family Pack ||| $5.99 / lb |||
+Chicken Drumsticks, Family Pack ||| $2.79 / lb |||
+# --- Page 4: Fresh Produce ---
+Hass Avocados ||| 5 for $5.00 |||
+Romaine Hearts ||| 2 for $4.00 |||
+Bosc Pears ||| $1.29 / lb |||
+Fancy Eggplant ||| $0.99 / lb |||
+Persian Cucumbers, Package ||| 2 for $3.00 |||
+Idaho Potatoes, 5 Lb Bag ||| 2 for $5.00 |||
+# --- Page 4: More Chanukah Cooking & Baking ---
+Haddar Ketchup, 24 Oz ||| 2 for $3.00 |||
+Lieber's Honey, 32 Oz ||| $5.99 |||
+Lieber's Sesame Seeds, 7.5 Oz ||| $1.79 |||
+Pereg Quinoa, White or Tri-Color, 16 Oz ||| $4.29 |||
+Lieber's Israeli Style Tahini, 16 Oz ||| $3.99 |||
+Tuscanini Dairy Sauces, Alfredo, Vodka or Mac & Cheese, 14.5 Oz ||| $5.99 |||
+Lieber's Soy or Teriyaki Sauce, 10 Oz ||| $1.89 |||
+Oneg Diced Caramelized Sauteed Onions, Except in Olive Oil, 400 g ||| $2.29 |||
+Paskesz Marshmallow Creme, 6.3 Oz ||| $1.89 |||
+Pereg Crumbs, All Varieties, 9-12 Oz ||| $2.99 |||
+Kravy Mini Taco Shells, 4.4 Oz ||| $2.79 |||
+Lieber's Chic Peas, 15.5 Oz ||| 4 for $5.00 |||
+# --- Page 4: Gourmet Glatt Candy ---
+Gourmet Glatt 6 Section Chocolate Platter ||| $24.99 |||
+Gourmet Glatt 7 Section Octagon Platter ||| $8.99 |||
+# --- Page 4: Bread & Butter (Madison location only) ---
+Bread & Butter Small Slurpee (Madison only) ||| $0.99 |||
+# --- Page 4: The Green Bowl Cafe & Pizzeria (Jackson location only) ---
+Green Bowl Tuna Bagel (Jackson only) ||| $4.99 |||
+Green Bowl Grab N Go Portabello Mushroom Salad (Jackson only) ||| $7.99 |||
+# --- Page 4: Bakery (Steinberg's) ---
+Chocolate Mondel Bread (bakery) ||| $6.49 |||
+Rainbow Squares (bakery) ||| $7.99 |||
+Cinnamon Bobka (bakery) ||| $7.49 |||
+Russian Health Bread (bakery) ||| $2.99 |||
+# --- Page 4: Appetizing (Schwartz) ---
+Schwartz Broccoli Dip, Pre-Packaged ||| $4.49 / each |||
+Schwartz Garlic Dip, Pre-Packaged ||| $4.99 / each |||
+Schwartz Sweet Onion Dip, Pre-Packaged ||| $4.79 / each |||
+Schwartz Spicy Tuna Salad, Pre-Packaged ||| $4.79 / each |||
+# --- Page 4: BLU Fish Market (Madison location only) ---
+Salmon Fillet, Family Pack (Madison only) ||| $11.99 / lb |||
+Breaded Flounder, Family Pack (Madison only) ||| $8.99 / lb |||
+Ahi Tuna Steaks (Madison only) ||| $10.99 / lb |||
+Tilapia Fish Sticks (Madison only) ||| $7.99 / lb |||
+# --- Page 4: Ossie's (Seagull & Jackson) ---
+Ossie's Waldorf Salmon Salad (Seagull & Jackson) ||| $7.99 / each |||
+Ossie's Ahi Tuna Steaks (Seagull & Jackson) ||| $11.99 / lb |||
+Ossie's Assorted Grilled Salmon (Seagull & Jackson) ||| $16.99 / lb |||
+# --- Page 4: Ambiance Floral (starting prices) ---
+Ambiance Floral Bouquets (starting at) ||| $14.99 |||
+Ambiance Floral Arrangements (starting at) ||| $24.99 |||
+# --- Page 4: Sushi (all rolls & platters: buy 2 get third free, free item of equal or lesser value) ---
+Fried Sweet Onion Roll (sushi) ||| $7.45 |||
+Tuna Avocado Roll (sushi) ||| $8.95 |||
+Crunchy Dragon Roll (sushi) ||| $15.45 |||
+6 Roll Sushi Platter, Shabbos Special, Friday Only ||| $51.95 |||

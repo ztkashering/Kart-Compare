@@ -50,7 +50,7 @@ PUBLISHED_PATH = BASE_DIR / "docs" / "deals.json"
 VERIFY_DIR = BASE_DIR / "verification"
 
 VALID_CATEGORIES = {
-    "Meat & Deli", "Fish", "Dairy", "Bakery", "Beverages", "Frozen",
+    "Meat & Deli", "Dips, Salads & Sides", "Fish", "Dairy", "Bakery", "Beverages", "Frozen",
     "Candy & Snacks", "Household", "Health & Beauty", "Produce", "Pantry",
 }
 
