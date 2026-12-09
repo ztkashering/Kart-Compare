@@ -434,6 +434,117 @@ a { color: inherit; }
   .about-body { padding: 24px 16px 48px; }
   .about-body h1 { font-size: 23px; }
 }
+
+/* ============================================================
+   2026-12-09 redesign (phone first): compact header with the
+   store links as one sideways-scrolling row of chips, a short
+   hero with buttons, "Top deals" and "Shop by category" near
+   the top, store colors, and dates that read GREEN while a sale
+   is still on (amber only on its last day, grey once it ended).
+   ============================================================ */
+.header-bottom { display: none; }
+.nav-links {
+  flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; max-width: 100%;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  flex-shrink: 0; white-space: nowrap; opacity: 1; padding: 6px 12px;
+  border-radius: 999px; background: rgba(255,255,255,0.14); font-weight: 600;
+}
+.nav-links a:hover { background: rgba(255,255,255,0.24); }
+.nav-links a.current { background: white; color: var(--brand); border-bottom: none; font-weight: 800; }
+
+.hero { padding: 34px 20px 30px; text-align: center; }
+.hero h1 { font-size: 32px; line-height: 1.15; max-width: 640px; margin: 0 auto 10px; }
+.hero-cta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.hero-cta a {
+  text-decoration: none; font-weight: 800; font-size: 14.5px; border-radius: 999px;
+  padding: 12px 22px; transition: transform .12s ease;
+}
+.hero-cta a:hover { transform: translateY(-1px); }
+.hero-cta .btn-primary { background: white; color: var(--brand); box-shadow: 0 6px 16px rgba(17,24,39,0.18); }
+.hero-cta .btn-ghost { background: rgba(255,255,255,0.14); color: white; border: 1px solid rgba(255,255,255,0.4); }
+.stat-row { margin-top: 18px; }
+.stat-chip { background: rgba(255,255,255,0.14); color: white; box-shadow: none; }
+.stat-chip strong { color: white; }
+
+.section-title { scroll-margin-top: 80px; }
+
+/* Top deals: one sideways-scrolling row */
+.top-deals {
+  display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 10px 2px 12px; margin: 0 -2px; scrollbar-width: thin;
+}
+.td-card {
+  flex: 0 0 168px; scroll-snap-align: start; text-align: left; border: none; cursor: pointer;
+  border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
+  font-family: inherit; color: var(--text); box-shadow: 0 2px 8px rgba(17,24,39,0.06);
+}
+.td-card .td-top { display: flex; justify-content: space-between; align-items: center; }
+.td-card .td-icon {
+  width: 34px; height: 34px; border-radius: 50%; background: white;
+  display: flex; align-items: center; justify-content: center; font-size: 17px;
+}
+.td-card .td-off { background: var(--success); color: white; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+.td-card .td-name {
+  font-size: 13px; font-weight: 700; line-height: 1.3; min-height: 34px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.td-card .td-store { font-size: 11.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+.td-card .td-price { font-size: 17px; font-weight: 800; }
+.td-card .td-old { font-size: 12px; color: var(--muted); text-decoration: line-through; margin-left: 4px; font-weight: 500; }
+
+/* Shop by category tiles */
+.cat-tiles {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px; margin: 10px 0 0;
+}
+.cat-tile {
+  border: none; border-radius: 14px; padding: 10px 10px; cursor: pointer; font-family: inherit;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left;
+  transition: transform .12s ease;
+}
+.cat-tile:hover { transform: translateY(-1px); }
+.cat-tile .ct-icon { font-size: 20px; }
+.cat-tile .ct-name { font-size: 12.5px; font-weight: 800; line-height: 1.2; }
+.cat-tile .ct-n { font-size: 11.5px; opacity: 0.75; font-weight: 600; }
+
+/* Store colors */
+.sdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.card .store-tag { display: inline-flex; align-items: center; gap: 5px; }
+.store-card { border-top: 4px solid var(--store-color, var(--brand)); }
+.store-card .avatar { background: var(--store-color, var(--brand)); color: white; font-size: 14px; }
+.store-card .head { display: flex; align-items: center; gap: 10px; }
+
+/* Deal cards: a touch of depth */
+.card { box-shadow: 0 1px 3px rgba(17,24,39,0.06); border: 1px solid rgba(17,24,39,0.04); }
+
+/* Sale dates: GREEN while the sale is still on */
+.date-banner.valid { background: var(--success-light); color: #036b4a; border: 1px solid #b8e6d2; }
+.date-banner.today, .date-banner.notice { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+.date-banner.none { background: #F3F4F6; color: #4B5563; border: 1px solid #E5E7EB; }
+.store-card .d.valid { color: var(--success); }
+.store-card .d.today { color: var(--amber-text); }
+.store-card .d.none { color: var(--muted); }
+
+/* Lower-page cards (signup etc.) no longer overlap the hero */
+.after-grid .signup-section { margin-top: 10px; padding: 0; }
+.after-grid .signup-card { box-shadow: none; border: 1px solid var(--border); }
+
+@media (max-width: 720px) {
+  .header-top { flex-wrap: wrap; }
+  .nav-links { order: 3; width: 100%; font-size: 12.5px; }
+  .header-search { order: 2; }
+  .hero { padding: 24px 14px 22px; }
+  .hero h1 { font-size: 24px; }
+  .hero-cta a { padding: 11px 18px; font-size: 13.5px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card .card-actions { gap: 4px; }
+  .card .report-btn { width: 30px; font-size: 13px; }
+  .card .add-btn { padding: 9px 6px; font-size: 12.5px; }
+  .section-title { margin-top: 26px; font-size: 17px; }
+}
 </style>
 </head>
 <body>
@@ -473,7 +584,7 @@ a { color: inherit; }
     </div>
 <div class="wrap">
 
-    <div class="date-banner confirmed">
+    <div class="date-banner valid" data-end="2026-12-13">
       <span class="big">Updated Dec 9, 2026 &middot; Confirmed sale dates: Sun, Dec 6 – Sun, Dec 13</span>
       <span>Dates confirmed directly from this week's real flyer text.</span>
     </div>
@@ -492,6 +603,7 @@ a { color: inherit; }
 </div>
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty" style="display:none;">No deals match your search/filters.</div>
+
 </div>
 
 <button class="shopping-list-toggle" onclick="toggleListPanel()">Shopping List (<span id="slCount">0</span>)</button>
@@ -518,13 +630,33 @@ a { color: inherit; }
 </div>
 
 <script>
-const ICONS = {"Produce": "\ud83c\udf4e", "Meat & Deli": "\ud83c\udf57", "Dips, Salads & Sides": "\ud83e\udd59", "Fish": "\ud83d\udc1f", "Dairy": "\ud83e\uddc0", "Bakery": "\ud83e\udd50", "Beverages": "\ud83e\udd64", "Frozen": "\ud83e\uddca", "Candy & Snacks": "\ud83c\udf6c", "Household": "\ud83e\uddfb", "Health & Beauty": "\ud83e\uddf4", "Pantry": "\ud83d\uded2"};
-const CATEGORY_STYLES = {"Produce": {"bg": "#EAF3DE", "text": "#27500A"}, "Meat & Deli": {"bg": "#FCEBEB", "text": "#791F1F"}, "Dips, Salads & Sides": {"bg": "#F3F7E4", "text": "#4A5A12"}, "Fish": {"bg": "#D6F5F5", "text": "#0E5A5A"}, "Dairy": {"bg": "#E6F1FB", "text": "#0C447C"}, "Bakery": {"bg": "#FAEEDA", "text": "#633806"}, "Beverages": {"bg": "#EEEDFE", "text": "#3C3489"}, "Frozen": {"bg": "#E1F5EE", "text": "#085041"}, "Candy & Snacks": {"bg": "#FBEAF0", "text": "#72243E"}, "Household": {"bg": "#F1EFE8", "text": "#444441"}, "Health & Beauty": {"bg": "#FAECE7", "text": "#712B13"}, "Pantry": {"bg": "#FFF1E6", "text": "#9A3412"}};
+const ICONS = {"Produce": "\ud83c\udf4e", "Beef & Meat": "\ud83e\udd69", "Chicken": "\ud83c\udf57", "Deli & Franks": "\ud83c\udf2d", "Fish": "\ud83d\udc1f", "Prepared Foods": "\ud83c\udf72", "Dips, Salads & Sides": "\ud83e\udd59", "Dairy": "\ud83e\udd5b", "Cheese": "\ud83e\uddc0", "Bakery": "\ud83e\udd50", "Frozen": "\ud83e\uddca", "Ice Cream & Frozen Treats": "\ud83c\udf66", "Beverages": "\ud83e\udd64", "Breakfast & Cereal": "\ud83e\udd63", "Baking": "\ud83e\uddc1", "Pasta, Rice & Grains": "\ud83c\udf5d", "Sauces & Condiments": "\ud83e\udd6b", "Canned & Jarred": "\ud83e\uded9", "Pantry": "\ud83e\uded2", "Candy & Chocolate": "\ud83c\udf6b", "Chips & Snacks": "\ud83c\udf7f", "Cookies & Crackers": "\ud83c\udf6a", "Paper & Plastic": "\ud83c\udf7d\ufe0f", "Household": "\ud83e\uddfb", "Health & Beauty": "\ud83e\uddf4"};
+const CATEGORY_STYLES = {"Produce": {"bg": "#EAF3DE", "text": "#27500A"}, "Beef & Meat": {"bg": "#FCEBEB", "text": "#791F1F"}, "Chicken": {"bg": "#FDF0E1", "text": "#7A3B06"}, "Deli & Franks": {"bg": "#FBE9EE", "text": "#7A1F3D"}, "Fish": {"bg": "#D6F5F5", "text": "#0E5A5A"}, "Prepared Foods": {"bg": "#FFF4D6", "text": "#6B4A00"}, "Dips, Salads & Sides": {"bg": "#F3F7E4", "text": "#4A5A12"}, "Dairy": {"bg": "#E6F1FB", "text": "#0C447C"}, "Cheese": {"bg": "#FFF8D9", "text": "#6A5300"}, "Bakery": {"bg": "#FAEEDA", "text": "#633806"}, "Frozen": {"bg": "#E1F5EE", "text": "#085041"}, "Ice Cream & Frozen Treats": {"bg": "#FCEEF8", "text": "#7A1F66"}, "Beverages": {"bg": "#EEEDFE", "text": "#3C3489"}, "Breakfast & Cereal": {"bg": "#FFF3E0", "text": "#8A4B00"}, "Baking": {"bg": "#F7EDF9", "text": "#5E2A6E"}, "Pasta, Rice & Grains": {"bg": "#FBF3DF", "text": "#6B4F10"}, "Sauces & Condiments": {"bg": "#FDECEA", "text": "#8C2A1C"}, "Canned & Jarred": {"bg": "#EDF4EA", "text": "#2F5A22"}, "Pantry": {"bg": "#FFF1E6", "text": "#9A3412"}, "Candy & Chocolate": {"bg": "#FBEAF0", "text": "#72243E"}, "Chips & Snacks": {"bg": "#FFF6DB", "text": "#7A5200"}, "Cookies & Crackers": {"bg": "#F6EEE6", "text": "#5C3A1E"}, "Paper & Plastic": {"bg": "#EEF2F6", "text": "#334155"}, "Household": {"bg": "#F1EFE8", "text": "#444441"}, "Health & Beauty": {"bg": "#FAECE7", "text": "#712B13"}};
 const CONTACT_EMAIL = "practicer247@gmail.com";
 const WEB3FORMS_KEY = "ee7324f0-5531-4d90-a85d-e1f2a4d10e44"; // empty until a real key is added — see build_site.py
 const CURRENT_STORE_SLUG = "gourmet-glatt"; // "" means show every store (homepage)
+const STORE_COLORS = {"gourmet-glatt": "#B91C1C", "seasons": "#15803D", "nutmeg": "#B45309", "kosher-west": "#1D4ED8", "kosher-village": "#7C3AED", "aisle-9": "#0E7490", "moishas": "#BE185D", "bingo": "#CA8A04", "aldi": "#1E3A8A", "shoprite": "#DC2626"};
 window.ALL_DEALS = [];
 let DEALS = [];
+
+(function () {
+  const t = todayISOString();
+  document.querySelectorAll("[data-end]").forEach(el => {
+    const end = el.dataset.end;
+    el.classList.remove("valid", "today", "none");
+    if (end < t) {
+      el.classList.add("none");
+      if (el.classList.contains("d")) el.textContent = "Sale ended";
+    } else if (end === t) {
+      el.classList.add("today");
+      const target = el.querySelector(".big") || el;
+      target.textContent = "Ends today \u00B7 " + target.textContent;
+    } else {
+      el.classList.add("valid");
+    }
+  });
+})();
+
 
 const grid = document.getElementById("grid");
 const searchInput = document.getElementById("search");
@@ -1035,7 +1167,7 @@ function render() {
     const pctOff = d.original_price && d.original_price > d.sale_price
       ? Math.round((1 - d.sale_price / d.original_price) * 100) : null;
     const savingsBadge = pctOff ? `<span class="savings-badge">-${pctOff}%</span>` : "";
-    const storeTag = false ? `<div class="store-tag">${d.store}</div>` : "";
+    const storeTag = false ? `<div class="store-tag"><span class="sdot" style="background:${STORE_COLORS[d.store_slug] || '#64748B'}"></span>${d.store}</div>` : "";
     const kosherFlag = d.kosher_flag ? `<div class="kosher-flag">⚠️ ${escapeHtml(d.kosher_flag)}</div>` : "";
     const already = isInList(d.id);
     card.innerHTML = `
@@ -1114,6 +1246,7 @@ fetch("deals.json")
     if (storeSelect) populateSelect(storeSelect, DEALS.map(d => d.store));
     populateCategoryPills(DEALS.map(d => d.category));
     render();
+    if (window.afterDealsLoaded) window.afterDealsLoaded();
   })
   .catch(err => {
     countEl.textContent = "";

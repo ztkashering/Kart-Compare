@@ -43,6 +43,10 @@ VALID_CATEGORIES = {
     "Candy & Snacks", "Household", "Health & Beauty", "Produce", "Pantry",
     "Dips, Salads & Sides",
 }
+# The hand-typed flyer file may use the broad sections or the new narrow
+# ones; insert_deal() splits the broad ones either way.
+from category_refine import FINAL_CATEGORIES as _FINAL  # noqa: E402
+VALID_CATEGORIES |= set(_FINAL)
 _MULTI_RE = re.compile(r"^(\d{1,3})\s*/\s*\$(\d+(?:\.\d{1,2})?)$")
 _SINGLE_RE = re.compile(r"^\$(\d+(?:\.\d{1,2})?)\s*(/\s*lb)?$", re.I)
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
