@@ -157,6 +157,14 @@ I'd rather show an honest "estimated" label than quietly guess.
 
 ### Re-running everything
 
+**Step 0, every refresh: read `backend/category_rules.md` first.** It lists
+every rule for which section an item goes in, each one learned from an item
+that was once in the wrong place. Check every item's section by hand against
+it after the scrape, and when you move an item, add a rule there (and in
+`FINAL_RULES` in `backend/category_refine.py`, or an exact line in
+`backend/category_overrides.json`). `verify_deals.py gate` applies the coded
+rules to every deal and lists any item it had to move.
+
 ```bash
 cd backend
 pip install -r requirements.txt
