@@ -98,7 +98,11 @@ _OVERRIDES = _load_overrides()
 
 
 def hand_checked_category(store_slug: str, item_name: str, guessed: str | None) -> str | None:
-    return _OVERRIDES.get(_norm_key(store_slug, item_name), guessed)
+    # The override (or the guess) picks the broad section first; then
+    # category_refine splits the big catch-alls (Pantry, Candy & Snacks,
+    # Meat & Deli, ...) into the narrower sections the site shows.
+    from category_refine import refine
+    return refine(item_name, _OVERRIDES.get(_norm_key(store_slug, item_name), guessed))
 
 
 def insert_deal(conn: sqlite3.Connection, deal: dict) -> int:

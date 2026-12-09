@@ -49,10 +49,12 @@ EXPORT_PATH = BASE_DIR / "all_deals_export.json"
 PUBLISHED_PATH = BASE_DIR / "docs" / "deals.json"
 VERIFY_DIR = BASE_DIR / "verification"
 
-VALID_CATEGORIES = {
-    "Meat & Deli", "Dips, Salads & Sides", "Fish", "Dairy", "Bakery", "Beverages", "Frozen",
-    "Candy & Snacks", "Household", "Health & Beauty", "Produce", "Pantry",
-}
+# The sections the site shows (see backend/category_refine.py). The old
+# catch-alls ("Candy & Snacks", "Meat & Deli") are no longer valid here, so
+# an item that slips through un-split fails the check.
+sys.path.insert(0, str(Path(__file__).parent / "backend"))
+from category_refine import FINAL_CATEGORIES  # noqa: E402
+VALID_CATEGORIES = set(FINAL_CATEGORIES)
 
 # Where to look when checking each store by hand.
 CHECK_SOURCES = {

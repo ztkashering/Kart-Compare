@@ -53,6 +53,7 @@ Pillow to draw the placeholder icons/share image.)
 """
 
 import json
+import re
 from datetime import date, datetime
 from pathlib import Path
 
@@ -102,17 +103,30 @@ WEB3FORMS_ACCESS_KEY = "ee7324f0-5531-4d90-a85d-e1f2a4d10e44"
 
 ICONS = {
     "Produce": "\U0001F34E",
-    "Meat & Deli": "\U0001F357",
-    "Dips, Salads & Sides": "\U0001F959",
+    "Beef & Meat": "\U0001F969",
+    "Chicken": "\U0001F357",
+    "Deli & Franks": "\U0001F32D",
     "Fish": "\U0001F41F",
-    "Dairy": "\U0001F9C0",
+    "Prepared Foods": "\U0001F372",
+    "Dips, Salads & Sides": "\U0001F959",
+    "Dairy": "\U0001F95B",
+    "Cheese": "\U0001F9C0",
     "Bakery": "\U0001F950",
-    "Beverages": "\U0001F964",
     "Frozen": "\U0001F9CA",
-    "Candy & Snacks": "\U0001F36C",
+    "Ice Cream & Frozen Treats": "\U0001F366",
+    "Beverages": "\U0001F964",
+    "Breakfast & Cereal": "\U0001F963",
+    "Baking": "\U0001F9C1",
+    "Pasta, Rice & Grains": "\U0001F35D",
+    "Sauces & Condiments": "\U0001F96B",
+    "Canned & Jarred": "\U0001FAD9",
+    "Pantry": "\U0001FAD2",
+    "Candy & Chocolate": "\U0001F36B",
+    "Chips & Snacks": "\U0001F37F",
+    "Cookies & Crackers": "\U0001F36A",
+    "Paper & Plastic": "\U0001F37D\uFE0F",
     "Household": "\U0001F9FB",
     "Health & Beauty": "\U0001F9F4",
-    "Pantry": "\U0001F6D2",
 }
 
 # "Warm and friendly" card styling (picked by the founder from 3 mockup
@@ -125,18 +139,52 @@ ICONS = {
 # per category rather than two, for simplicity).
 CATEGORY_STYLES = {
     "Produce": {"bg": "#EAF3DE", "text": "#27500A"},
-    "Meat & Deli": {"bg": "#FCEBEB", "text": "#791F1F"},
-    "Dips, Salads & Sides": {"bg": "#F3F7E4", "text": "#4A5A12"},
+    "Beef & Meat": {"bg": "#FCEBEB", "text": "#791F1F"},
+    "Chicken": {"bg": "#FDF0E1", "text": "#7A3B06"},
+    "Deli & Franks": {"bg": "#FBE9EE", "text": "#7A1F3D"},
     "Fish": {"bg": "#D6F5F5", "text": "#0E5A5A"},
+    "Prepared Foods": {"bg": "#FFF4D6", "text": "#6B4A00"},
+    "Dips, Salads & Sides": {"bg": "#F3F7E4", "text": "#4A5A12"},
     "Dairy": {"bg": "#E6F1FB", "text": "#0C447C"},
+    "Cheese": {"bg": "#FFF8D9", "text": "#6A5300"},
     "Bakery": {"bg": "#FAEEDA", "text": "#633806"},
-    "Beverages": {"bg": "#EEEDFE", "text": "#3C3489"},
     "Frozen": {"bg": "#E1F5EE", "text": "#085041"},
-    "Candy & Snacks": {"bg": "#FBEAF0", "text": "#72243E"},
+    "Ice Cream & Frozen Treats": {"bg": "#FCEEF8", "text": "#7A1F66"},
+    "Beverages": {"bg": "#EEEDFE", "text": "#3C3489"},
+    "Breakfast & Cereal": {"bg": "#FFF3E0", "text": "#8A4B00"},
+    "Baking": {"bg": "#F7EDF9", "text": "#5E2A6E"},
+    "Pasta, Rice & Grains": {"bg": "#FBF3DF", "text": "#6B4F10"},
+    "Sauces & Condiments": {"bg": "#FDECEA", "text": "#8C2A1C"},
+    "Canned & Jarred": {"bg": "#EDF4EA", "text": "#2F5A22"},
+    "Pantry": {"bg": "#FFF1E6", "text": "#9A3412"},
+    "Candy & Chocolate": {"bg": "#FBEAF0", "text": "#72243E"},
+    "Chips & Snacks": {"bg": "#FFF6DB", "text": "#7A5200"},
+    "Cookies & Crackers": {"bg": "#F6EEE6", "text": "#5C3A1E"},
+    "Paper & Plastic": {"bg": "#EEF2F6", "text": "#334155"},
     "Household": {"bg": "#F1EFE8", "text": "#444441"},
     "Health & Beauty": {"bg": "#FAECE7", "text": "#712B13"},
-    "Pantry": {"bg": "#FFF1E6", "text": "#9A3412"},
 }
+
+# Each store's color on the site (2026-12-09 redesign). Plain colors with
+# the store's initials, not the stores' own logos.
+STORE_COLORS = {
+    "gourmet-glatt": "#B91C1C",
+    "seasons": "#15803D",
+    "nutmeg": "#B45309",
+    "kosher-west": "#1D4ED8",
+    "kosher-village": "#7C3AED",
+    "aisle-9": "#0E7490",
+    "moishas": "#BE185D",
+    "bingo": "#CA8A04",
+    "aldi": "#1E3A8A",
+    "shoprite": "#DC2626",
+}
+
+
+def store_initials(name):
+    words = [w for w in re.split(r"[^A-Za-z0-9]+", name.replace("'s", "")) if w]
+    return "".join(w[0] for w in words[:2]).upper() or name[:1].upper()
+
 
 STORE_META = {
     "gourmet-glatt": {
@@ -736,6 +784,117 @@ a { color: inherit; }
   .about-body { padding: 24px 16px 48px; }
   .about-body h1 { font-size: 23px; }
 }
+
+/* ============================================================
+   2026-12-09 redesign (phone first): compact header with the
+   store links as one sideways-scrolling row of chips, a short
+   hero with buttons, "Top deals" and "Shop by category" near
+   the top, store colors, and dates that read GREEN while a sale
+   is still on (amber only on its last day, grey once it ended).
+   ============================================================ */
+.header-bottom { display: none; }
+.nav-links {
+  flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; max-width: 100%;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  flex-shrink: 0; white-space: nowrap; opacity: 1; padding: 6px 12px;
+  border-radius: 999px; background: rgba(255,255,255,0.14); font-weight: 600;
+}
+.nav-links a:hover { background: rgba(255,255,255,0.24); }
+.nav-links a.current { background: white; color: var(--brand); border-bottom: none; font-weight: 800; }
+
+.hero { padding: 34px 20px 30px; text-align: center; }
+.hero h1 { font-size: 32px; line-height: 1.15; max-width: 640px; margin: 0 auto 10px; }
+.hero-cta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.hero-cta a {
+  text-decoration: none; font-weight: 800; font-size: 14.5px; border-radius: 999px;
+  padding: 12px 22px; transition: transform .12s ease;
+}
+.hero-cta a:hover { transform: translateY(-1px); }
+.hero-cta .btn-primary { background: white; color: var(--brand); box-shadow: 0 6px 16px rgba(17,24,39,0.18); }
+.hero-cta .btn-ghost { background: rgba(255,255,255,0.14); color: white; border: 1px solid rgba(255,255,255,0.4); }
+.stat-row { margin-top: 18px; }
+.stat-chip { background: rgba(255,255,255,0.14); color: white; box-shadow: none; }
+.stat-chip strong { color: white; }
+
+.section-title { scroll-margin-top: 80px; }
+
+/* Top deals: one sideways-scrolling row */
+.top-deals {
+  display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 10px 2px 12px; margin: 0 -2px; scrollbar-width: thin;
+}
+.td-card {
+  flex: 0 0 168px; scroll-snap-align: start; text-align: left; border: none; cursor: pointer;
+  border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
+  font-family: inherit; color: var(--text); box-shadow: 0 2px 8px rgba(17,24,39,0.06);
+}
+.td-card .td-top { display: flex; justify-content: space-between; align-items: center; }
+.td-card .td-icon {
+  width: 34px; height: 34px; border-radius: 50%; background: white;
+  display: flex; align-items: center; justify-content: center; font-size: 17px;
+}
+.td-card .td-off { background: var(--success); color: white; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+.td-card .td-name {
+  font-size: 13px; font-weight: 700; line-height: 1.3; min-height: 34px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.td-card .td-store { font-size: 11.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+.td-card .td-price { font-size: 17px; font-weight: 800; }
+.td-card .td-old { font-size: 12px; color: var(--muted); text-decoration: line-through; margin-left: 4px; font-weight: 500; }
+
+/* Shop by category tiles */
+.cat-tiles {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px; margin: 10px 0 0;
+}
+.cat-tile {
+  border: none; border-radius: 14px; padding: 10px 10px; cursor: pointer; font-family: inherit;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left;
+  transition: transform .12s ease;
+}
+.cat-tile:hover { transform: translateY(-1px); }
+.cat-tile .ct-icon { font-size: 20px; }
+.cat-tile .ct-name { font-size: 12.5px; font-weight: 800; line-height: 1.2; }
+.cat-tile .ct-n { font-size: 11.5px; opacity: 0.75; font-weight: 600; }
+
+/* Store colors */
+.sdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.card .store-tag { display: inline-flex; align-items: center; gap: 5px; }
+.store-card { border-top: 4px solid var(--store-color, var(--brand)); }
+.store-card .avatar { background: var(--store-color, var(--brand)); color: white; font-size: 14px; }
+.store-card .head { display: flex; align-items: center; gap: 10px; }
+
+/* Deal cards: a touch of depth */
+.card { box-shadow: 0 1px 3px rgba(17,24,39,0.06); border: 1px solid rgba(17,24,39,0.04); }
+
+/* Sale dates: GREEN while the sale is still on */
+.date-banner.valid { background: var(--success-light); color: #036b4a; border: 1px solid #b8e6d2; }
+.date-banner.today, .date-banner.notice { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+.date-banner.none { background: #F3F4F6; color: #4B5563; border: 1px solid #E5E7EB; }
+.store-card .d.valid { color: var(--success); }
+.store-card .d.today { color: var(--amber-text); }
+.store-card .d.none { color: var(--muted); }
+
+/* Lower-page cards (signup etc.) no longer overlap the hero */
+.after-grid .signup-section { margin-top: 10px; padding: 0; }
+.after-grid .signup-card { box-shadow: none; border: 1px solid var(--border); }
+
+@media (max-width: 720px) {
+  .header-top { flex-wrap: wrap; }
+  .nav-links { order: 3; width: 100%; font-size: 12.5px; }
+  .header-search { order: 2; }
+  .hero { padding: 24px 14px 22px; }
+  .hero h1 { font-size: 24px; }
+  .hero-cta a { padding: 11px 18px; font-size: 13.5px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card .card-actions { gap: 4px; }
+  .card .report-btn { width: 30px; font-size: 13px; }
+  .card .add-btn { padding: 9px 6px; font-size: 12.5px; }
+  .section-title { margin-top: 26px; font-size: 17px; }
+}
 """
 
 # --- Shared JS: the smarter, typo-tolerant search (no AI backend needed) ---
@@ -988,6 +1147,89 @@ def footer_html(stores, current_slug=None, about_current=False):
 </div>"""
 
 
+# Colors each sale date by the viewer's own today (2026-12-09, at the
+# founder's request): green while the sale is still on, amber only on its
+# last day, grey once it has ended. Runs in the browser so it stays right
+# between rebuilds.
+DATE_JS = """
+(function () {
+  const t = todayISOString();
+  document.querySelectorAll("[data-end]").forEach(el => {
+    const end = el.dataset.end;
+    el.classList.remove("valid", "today", "none");
+    if (end < t) {
+      el.classList.add("none");
+      if (el.classList.contains("d")) el.textContent = "Sale ended";
+    } else if (end === t) {
+      el.classList.add("today");
+      const target = el.querySelector(".big") || el;
+      target.textContent = "Ends today \\u00B7 " + target.textContent;
+    } else {
+      el.classList.add("valid");
+    }
+  });
+})();
+"""
+
+# Homepage only: "Top deals this week" row and "Shop by category" tiles,
+# built from the live deals list after it loads.
+HOME_JS = """
+window.afterDealsLoaded = function () {
+  const top = document.getElementById("topDeals");
+  if (top) {
+    const perStore = {};
+    const picks = DEALS
+      .filter(d => d.original_price && d.original_price > d.sale_price)
+      .map(d => ({ d: d, p: 1 - d.sale_price / d.original_price }))
+      .filter(x => x.p >= 0.15 && x.p <= 0.8)
+      .sort((a, b) => b.p - a.p)
+      .filter(x => {
+        perStore[x.d.store_slug] = (perStore[x.d.store_slug] || 0) + 1;
+        return perStore[x.d.store_slug] <= 2;
+      })
+      .slice(0, 12);
+    top.innerHTML = picks.map((x, i) => {
+      const d = x.d;
+      const st = CATEGORY_STYLES[d.category] || { bg: "#F1EFE8", text: "#444441" };
+      const old = `<span class="td-old">$${d.original_price.toFixed(2)}</span>`;
+      return `<button type="button" class="td-card" data-i="${i}" style="background:${st.bg}">
+        <span class="td-top"><span class="td-icon">${ICONS[d.category] || "\U0001F6D2"}</span><span class="td-off">-${Math.round(x.p * 100)}%</span></span>
+        <span class="td-name">${escapeHtml(niceName(d.item_name))}</span>
+        <span class="td-store"><span class="sdot" style="background:${STORE_COLORS[d.store_slug] || '#64748B'}"></span>${escapeHtml(d.store)}</span>
+        <span class="td-price" style="color:${st.text}">$${d.sale_price.toFixed(2)}${old}</span>
+      </button>`;
+    }).join("");
+    top.querySelectorAll(".td-card").forEach(btn => btn.addEventListener("click", () => {
+      const d = picks[Number(btn.dataset.i)].d;
+      document.querySelectorAll("#categoryPills .pill").forEach(p => { if (p.dataset.cat === "") p.click(); });
+      if (storeSelect) storeSelect.value = d.store;
+      searchInput.value = niceName(d.item_name);
+      render();
+      document.getElementById("deals").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  }
+  const tiles = document.getElementById("catTiles");
+  if (tiles) {
+    const counts = {};
+    DEALS.forEach(d => { counts[d.category] = (counts[d.category] || 0) + 1; });
+    const cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    tiles.innerHTML = cats.map(c => {
+      const st = CATEGORY_STYLES[c] || { bg: "#F1EFE8", text: "#444441" };
+      return `<button type="button" class="cat-tile" data-cat="${escapeHtml(c)}" style="background:${st.bg};color:${st.text}">
+        <span class="ct-icon">${ICONS[c] || "\U0001F6D2"}</span><span class="ct-name">${escapeHtml(c)}</span><span class="ct-n">${counts[c]} deals</span>
+      </button>`;
+    }).join("");
+    tiles.querySelectorAll(".cat-tile").forEach(b => b.addEventListener("click", () => {
+      searchInput.value = "";
+      if (storeSelect) storeSelect.value = "";
+      document.querySelectorAll("#categoryPills .pill").forEach(p => { if (p.dataset.cat === b.dataset.cat) p.click(); });
+      document.getElementById("deals").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  }
+};
+"""
+
+
 PAGE_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1031,6 +1273,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 </div>
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty" style="display:none;">No deals match your search/filters.</div>
+{after_grid}
 </div>
 {shopping_list_html}
 {footer}
@@ -1041,8 +1284,10 @@ const CATEGORY_STYLES = {category_styles_json};
 const CONTACT_EMAIL = "{contact_email_js}";
 const WEB3FORMS_KEY = "{web3forms_key_js}"; // empty until a real key is added — see build_site.py
 const CURRENT_STORE_SLUG = "{store_slug_js}"; // "" means show every store (homepage)
+const STORE_COLORS = {store_colors_json};
 window.ALL_DEALS = [];
 let DEALS = [];
+{page_js}
 
 const grid = document.getElementById("grid");
 const searchInput = document.getElementById("search");
@@ -1371,7 +1616,7 @@ function render() {{
     const pctOff = d.original_price && d.original_price > d.sale_price
       ? Math.round((1 - d.sale_price / d.original_price) * 100) : null;
     const savingsBadge = pctOff ? `<span class="savings-badge">-${{pctOff}}%</span>` : "";
-    const storeTag = {show_store_js} ? `<div class="store-tag">${{d.store}}</div>` : "";
+    const storeTag = {show_store_js} ? `<div class="store-tag"><span class="sdot" style="background:${{STORE_COLORS[d.store_slug] || '#64748B'}}"></span>${{d.store}}</div>` : "";
     const kosherFlag = d.kosher_flag ? `<div class="kosher-flag">⚠️ ${{escapeHtml(d.kosher_flag)}}</div>` : "";
     const already = isInList(d.id);
     card.innerHTML = `
@@ -1450,6 +1695,7 @@ fetch("deals.json")
     if (storeSelect) populateSelect(storeSelect, DEALS.map(d => d.store));
     populateCategoryPills(DEALS.map(d => d.category));
     render();
+    if (window.afterDealsLoaded) window.afterDealsLoaded();
   }})
   .catch(err => {{
     countEl.textContent = "";
@@ -1721,12 +1967,11 @@ def render_date_banner(store_slug, deals):
     meta = STORE_META[store_slug]
     if not deals:
         return f"""
-        <div class="date-banner estimated">
+        <div class="date-banner none">
           <span class="big">No deals currently available</span>
           <span>{meta['note']}</span>
         </div>"""
     d_from, d_to, has_multiple = overall_date_span(deals)
-    cls = "confirmed" if meta["dates_confirmed"] else "estimated"
     label = "Confirmed sale dates" if meta["dates_confirmed"] else "Estimated sale window"
     # When a store's items span more than one real window, the headline
     # shows the full outer range (earliest start to latest end) and flags
@@ -1734,7 +1979,7 @@ def render_date_banner(store_slug, deals):
     # this store's own STORE_META note below, not duplicated here.
     span_note = " (multiple date windows this week — see note below)" if has_multiple else ""
     return f"""
-    <div class="date-banner {cls}">
+    <div class="date-banner valid" data-end="{d_to}">
       <span class="big">Updated {friendly_date(date.today())} &middot; {label}: {friendly_date_range(d_from, d_to)}{span_note}</span>
       <span>{meta['note']}</span>
     </div>"""
@@ -1745,7 +1990,7 @@ def build_store_page(store_slug, store_name, deals, stores):
     meta = STORE_META[store_slug]
     if meta.get("kosher_note"):
         banner += f"""
-    <div class="date-banner estimated">
+    <div class="date-banner notice">
       <span class="big">Not a dedicated kosher grocer</span>
       <span>{meta['kosher_note']}</span>
     </div>"""
@@ -1774,6 +2019,9 @@ def build_store_page(store_slug, store_name, deals, stores):
         date_banner=banner,
         store_filter="",
         extra_body="",
+        after_grid="",
+        page_js=DATE_JS,
+        store_colors_json=json.dumps(STORE_COLORS),
         shopping_list_html=SHOPPING_LIST_HTML,
         footer=footer_html(stores, current_slug=store_slug),
         analytics=ANALYTICS_SNIPPET,
@@ -1795,18 +2043,16 @@ def build_homepage(all_deals, stores):
     for i, s in enumerate(stores):
         slug = s["slug"]
         store_deals = [d for d in all_deals if d["store_slug"] == slug]
-        meta = STORE_META[slug]
-        initial = s["name"][0].upper()
+        color = STORE_COLORS.get(slug, "#475569")
         if store_deals:
             d_from, d_to, _has_multiple = overall_date_span(store_deals)
-            cls = "confirmed" if meta["dates_confirmed"] else "estimated"
-            date_line = f'<span class="d {cls}">{friendly_date_range(d_from, d_to)}</span>'
+            date_line = f'<span class="d valid" data-end="{d_to}">On sale {friendly_date_range(d_from, d_to)}</span>'
         else:
-            date_line = '<span class="d estimated">No current deals</span>'
+            date_line = '<span class="d none">No sale posted right now</span>'
         store_cards.append(f"""
-        <a class="store-card" href="{slug}.html">
-          <span class="avatar">{initial}</span>
-          <h3>{s['name']}</h3>
+        <a class="store-card" href="{slug}.html" style="--store-color:{color}">
+          <span class="head"><span class="avatar">{store_initials(s['name'])}</span>
+          <h3>{s['name']}</h3></span>
           <span class="n">{len(store_deals)} deals</span>
           {date_line}
         </a>""")
@@ -1814,17 +2060,22 @@ def build_homepage(all_deals, stores):
     hero = f"""
     <div class="hero">
       <div class="wrap">
-        <div class="hero-logo">{HERO_LOGO_SVG}</div>
-        <span class="serving-badge"><span class="dot"></span>Now serving {TOWN_FULL}</span>
-        <h1>{BRAND_NAME}</h1>
-        <p class="sub">{BRAND_TAGLINE}</p>
+        <span class="serving-badge"><span class="dot"></span>{TOWN_FULL} &middot; updated {friendly_date(date.today())}</span>
+        <h1>This week's kosher grocery sales in {TOWN}, all in one place</h1>
+        <p class="sub">{len(all_deals)} specials from {len(stores)} stores. Search, compare and build your shopping list.</p>
+        <div class="hero-cta">
+          <a class="btn-primary" href="#deals">See this week's deals</a>
+          <a class="btn-ghost" href="#stores">Browse by store</a>
+        </div>
         <div class="stat-row">
-          <span class="stat-chip"><strong>{len(all_deals)}</strong> deals tracked</span>
-          <span class="stat-chip"><strong>{len(stores)}</strong> {TOWN} stores</span>
-          <span class="stat-chip fresh">Updated <strong>{friendly_date(date.today())}</strong></span>
+          <span class="stat-chip"><strong>{len(all_deals)}</strong> deals</span>
+          <span class="stat-chip"><strong>{len(stores)}</strong> stores</span>
+          <span class="stat-chip"><strong>Kosher</strong> only</span>
         </div>
       </div>
-    </div>
+    </div>"""
+
+    signup = """
     <div class="signup-section">
       <div class="signup-card">
         <h2>Get notified about new deals</h2>
@@ -1856,9 +2107,9 @@ def build_homepage(all_deals, stores):
     </div>"""
 
     banner = """
-    <div class="date-banner confirmed">
-      <span class="big">Real deals, updated directly from each store</span>
-      <span>Some stores publish exact sale-valid dates; others don't — check each store's page for details.</span>
+    <div class="date-banner valid">
+      <span class="big">Real prices from each store's own flyer or site</span>
+      <span>Dates in green mean the sale is still on. Each store's page shows its exact dates.</span>
     </div>"""
 
     mission = """
@@ -1877,10 +2128,22 @@ def build_homepage(all_deals, stores):
     </div>"""
 
     extra_body = f"""
-    {mission}
-    <h2 class="section-title">Browse {TOWN} grocery stores</h2>
+    <h2 class="section-title">&#128293; Top deals this week</h2>
+    <div class="section-sub">The biggest savings across all stores right now. Tap one to find it below.</div>
+    <div class="top-deals" id="topDeals"></div>
+    <h2 class="section-title">Shop by category</h2>
+    <div class="cat-tiles" id="catTiles"></div>
+    <h2 class="section-title" id="stores">Browse by store</h2>
     <div class="section-sub">Jump straight to a store's full list of specials.</div>
     <div class="store-grid">{''.join(store_cards)}</div>
+    <h2 class="section-title" id="deals">All {TOWN} grocery specials this week</h2>
+    <div class="section-sub">Search, filter by store or category, or build a shopping list.</div>
+    """
+
+    after_grid = f"""
+    <div class="after-grid">
+    {signup}
+    {mission}
     {ROADMAP_HTML}
     <div class="community-card">
       <h2>Bring {BRAND_NAME} to your town</h2>
@@ -1899,8 +2162,7 @@ def build_homepage(all_deals, stores):
         <div id="communityResult" class="signup-result"></div>
       </form>
     </div>
-    <h2 class="section-title">All {TOWN} grocery specials this week</h2>
-    <div class="section-sub">Search, filter by store or category, or build a shopping list below.</div>
+    </div>
     """
 
     # Name the stores with the most deals this week in the Google blurb.
@@ -1927,6 +2189,9 @@ def build_homepage(all_deals, stores):
         date_banner=banner,
         store_filter='<select id="storeFilter"><option value="">All Stores</option></select>',
         extra_body=extra_body,
+        after_grid=after_grid,
+        page_js=DATE_JS + HOME_JS,
+        store_colors_json=json.dumps(STORE_COLORS),
         shopping_list_html=SHOPPING_LIST_HTML,
         footer=footer_html(stores, current_slug=None),
         analytics=ANALYTICS_SNIPPET,
