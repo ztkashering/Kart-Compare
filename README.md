@@ -182,3 +182,13 @@ python3 gen_assets.py
 **Accuracy check (added 2026-11-30).** Nothing goes on the site without passing `verify_deals.py`. It drops any deal with a missing or odd price, a sale price that isn't lower than the regular price, bad or ended dates, or an unknown section. Then it holds back any store whose hand-checked picks aren't all marked pass, and keeps that store's last good deals up instead. Each run's results are saved in `verification/`.
 
 Then, to preview locally: `cd site && python3 -m http.server 8000` and open `http://localhost:8000` (see "For Dummies" above for why double-clicking the HTML file directly no longer works).
+
+## Weekly email newsletter
+
+`python3 newsletter.py` (after the site is rebuilt) makes the Wednesday email from `docs/deals.json`:
+
+- `newsletter_out/email.html` and `email.txt`: the email. One section per store with its sale dates, how many items are on sale, a few highlights and a button to that store's full page. Kept well under Gmail's ~100 KB cut-off.
+- `newsletter_out/subject.txt`: the subject line.
+- `docs/newsletter/The-Weekly-Specials-<date>.pdf`: every sale, grouped by store and then by aisle. It is published with the site so the email can link to it; commit it with the weekly refresh.
+
+Sign-ups come from the "Get notified about new deals" box on the home page. Each one arrives in the owner's Gmail from Web3Forms with the subject "New The Weekly Specials deal-alert signup" and is copied into the "The Weekly Specials - Newsletter subscribers" Google Sheet. The email is saved as a Gmail draft with subscribers in Bcc; nothing is sent automatically.
