@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "kartcompare-shell-2026-12-09-173724";
+const CACHE_NAME = "kartcompare-shell-2026-12-09-174549";
 const SHELL_FILES = ["index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -46,7 +46,25 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   // Never cache the live deals data -- always go to the network for that.
   if (event.request.url.includes("deals.json")) return;
+  // Pages (HTML) go to the network FIRST (2026-12-09, founder saw an old
+  // copy on their phone): a cache-first page kept showing yesterday's site
+  // until a second visit. Fresh copy from the network, bypassing the HTTP
+  // cache; the saved copy is only used when offline.
+  const req = event.request;
+  const isPage = req.mode === "navigate" || req.url.split("?")[0].endsWith(".html");
+  if (isPage) {
+    event.respondWith(
+      fetch(req.url, { cache: "no-cache" })
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match(self.registration.scope)))
+    );
+    return;
+  }
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.match(req).then((cached) => cached || fetch(req))
   );
 });
