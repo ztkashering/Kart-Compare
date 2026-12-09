@@ -790,7 +790,7 @@ a { color: inherit; }
    store links as one sideways-scrolling row of chips, a short
    hero with buttons, "Top deals" and "Shop by category" near
    the top, store colors, and dates that read GREEN while a sale
-   is still on (amber only on its last day, grey once it ended).
+   is still on (its last day too), RED when a store has no sale.
    ============================================================ */
 .header-bottom { display: none; }
 .nav-links {
@@ -871,12 +871,11 @@ a { color: inherit; }
 .card { box-shadow: 0 1px 3px rgba(17,24,39,0.06); border: 1px solid rgba(17,24,39,0.04); }
 
 /* Sale dates: GREEN while the sale is still on */
-.date-banner.valid { background: var(--success-light); color: #036b4a; border: 1px solid #b8e6d2; }
-.date-banner.today, .date-banner.notice { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
-.date-banner.none { background: #F3F4F6; color: #4B5563; border: 1px solid #E5E7EB; }
-.store-card .d.valid { color: var(--success); }
-.store-card .d.today { color: var(--amber-text); }
-.store-card .d.none { color: var(--muted); }
+.date-banner.valid, .date-banner.today { background: var(--success-light); color: #036b4a; border: 1px solid #b8e6d2; }
+.date-banner.notice { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+.date-banner.none { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+.store-card .d.valid, .store-card .d.today { color: var(--success); }
+.store-card .d.none { color: #DC2626; }
 
 /* Lower-page cards (signup etc.) no longer overlap the hero */
 .after-grid .signup-section { margin-top: 10px; padding: 0; }
@@ -1148,8 +1147,9 @@ def footer_html(stores, current_slug=None, about_current=False):
 
 
 # Colors each sale date by the viewer's own today (2026-12-09, at the
-# founder's request): green while the sale is still on, amber only on its
-# last day, grey once it has ended. Runs in the browser so it stays right
+# founder's request): green while the sale is still on, including its last
+# day (founder, Dec 9: no orange at all), red once it has ended or a store
+# has no sale. Runs in the browser so it stays right
 # between rebuilds.
 DATE_JS = """
 (function () {
@@ -2324,8 +2324,26 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   // Never cache the live deals data -- always go to the network for that.
   if (event.request.url.includes("deals.json")) return;
+  // Pages (HTML) go to the network FIRST (2026-12-09, founder saw an old
+  // copy on their phone): a cache-first page kept showing yesterday's site
+  // until a second visit. Fresh copy from the network, bypassing the HTTP
+  // cache; the saved copy is only used when offline.
+  const req = event.request;
+  const isPage = req.mode === "navigate" || req.url.split("?")[0].endsWith(".html");
+  if (isPage) {
+    event.respondWith(
+      fetch(req.url, { cache: "no-cache" })
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || caches.match(self.registration.scope)))
+    );
+    return;
+  }
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.match(req).then((cached) => cached || fetch(req))
   );
 });
 """
