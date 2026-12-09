@@ -59,7 +59,6 @@ def _rx(*words: str) -> re.Pattern:
 
 # Names that the word rules below would put in the wrong place.
 _EXACT = {
-    "tovers , 7.75 oz": "Produce",  # Tovers cherry tomatoes
     "liebers chanukah jellies": "Candy & Chocolate",
     "pas mini noshkins, powdered or chocolate, 10 oz": "Bakery",
     "bloom's freeze a pop captain cool, 100 ct": "Ice Cream & Frozen Treats",
@@ -180,7 +179,59 @@ _H_PAPER = _rx(
 _DIPS_PREPARED = _rx(r"9 ?x ?13")
 
 
+# ---- Final rules ----------------------------------------------------------
+# Each line here is a rule written down in backend/category_rules.md after a
+# hand check found items in the wrong section. They run last, on every item,
+# whatever section the steps above picked. (pattern, section, only-if-in)
+# "only-if-in" limits a rule to items coming from those sections; None = any.
+FINAL_RULES = [
+    # Frozen trays of party hors d'oeuvres are sold in the freezer.
+    (_rx(r"plattered", r"toameha", r"franks? ?'?n'? blankets",
+         r"franks in blankets"), "Frozen", None),
+    # Refrigerated pancake / waffle batter sits with the dairy.
+    (_rx(r"pancake (?:& waffle )?batter", r"waffle batter"), "Dairy", None),
+    # Surimi and kani sticks go with the fish.
+    (_rx(r"surimi", r"\bkani\b"), "Fish", None),
+    # Chocolate bars are candy, even from a dairy brand like Strauss.
+    (_rx(r"milky bar", r"milk chocolate\b"), "Candy & Chocolate",
+     {"Dairy", "Cheese"}),
+    # Kineret (frozen dough, buns, challah) is a freezer brand.
+    (_rx(r"kineret"), "Frozen", None),
+    # Breaded nuggets and frozen soft pretzels come from the freezer.
+    (_rx(r"nuggets", r"chic'?n shapes"), "Frozen", {"Chicken", "Beef & Meat"}),
+    (_rx(r"soft pretzels?"), "Frozen", {"Chips & Snacks", "Bakery"}),
+    # Packaged kishka (Meal Mart, A&B) is frozen; take-out kishka stays
+    # in Prepared Foods (see _EXACT).
+    (re.compile(r"(?:meal mart|a&b).*kish", re.I), "Frozen", None),
+    # Boxed cookies from cookie brands are not bakery.
+    (_rx(r"oberlander", r"reisman"), "Cookies & Crackers", {"Bakery"}),
+    # Bread, rolls and baguettes are Bakery even when sold par-baked/frozen.
+    # Raw frozen dough you bake yourself (Rhodes, "yeast", "dough") stays Frozen.
+    (re.compile(r"^(?!.*(?:rhodes|\bdough\b|yeast)).*\b(?:baguettes?|sandwich rolls|"
+                r"dinner rolls|sourdough)", re.I), "Bakery", {"Frozen"}),
+    # Tovers is a candy brand (licorice ropes and bites), not tomatoes.
+    (_rx(r"tovers"), "Candy & Chocolate", None),
+]
+
+
+def apply_final_rules(item_name: str, category: str | None) -> str | None:
+    name = " ".join((item_name or "").split())
+    if name.lower() in _EXACT:
+        return category
+    for pattern, section, only_from in FINAL_RULES:
+        if only_from is not None and category not in only_from:
+            continue
+        if pattern.search(name):
+            return section
+    return category
+
+
 def refine(item_name: str, category: str | None) -> str | None:
+    """Return the right section for this item: split, then final rules."""
+    return apply_final_rules(item_name, _split(item_name, category))
+
+
+def _split(item_name: str, category: str | None) -> str | None:
     """Return the narrower section for this item, or `category` unchanged."""
     if not item_name or not category:
         return category

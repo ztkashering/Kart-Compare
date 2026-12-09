@@ -1133,7 +1133,12 @@ function populateSelect(select, values) {
 function populateCategoryPills(values) {
   const pillRow = document.getElementById("categoryPills");
   if (!pillRow) return;
-  const cats = [...new Set(values)].sort();
+  // Store-aisle order (the order of ICONS in build_site.py), not A-Z:
+  // fresh food first, then dairy, bakery, freezer, drinks, dry goods,
+  // snacks, and paper/household last, the way a shopper walks a store.
+  const order = Object.keys(ICONS);
+  const rank = (c) => { const i = order.indexOf(c); return i < 0 ? 999 : i; };
+  const cats = [...new Set(values)].sort((a, b) => (rank(a) - rank(b)) || a.localeCompare(b));
   let html = '<button type="button" class="pill active" data-cat="">All</button>';
   cats.forEach(c => {
     html += `<button type="button" class="pill" data-cat="${c}">${ICONS[c] || ""} ${c}</button>`;

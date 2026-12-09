@@ -849,7 +849,11 @@ window.afterDealsLoaded = function () {
   if (tiles) {
     const counts = {};
     DEALS.forEach(d => { counts[d.category] = (counts[d.category] || 0) + 1; });
-    const cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    // Same store-aisle order as the pills: fresh food first, then dairy,
+    // bakery, freezer, drinks, dry goods, snacks, and non-food last.
+    const order = Object.keys(ICONS);
+    const rank = (c) => { const i = order.indexOf(c); return i < 0 ? 999 : i; };
+    const cats = Object.keys(counts).sort((a, b) => (rank(a) - rank(b)) || a.localeCompare(b));
     tiles.innerHTML = cats.map(c => {
       const st = CATEGORY_STYLES[c] || { bg: "#F1EFE8", text: "#444441" };
       return `<button type="button" class="cat-tile" data-cat="${escapeHtml(c)}" style="background:${st.bg};color:${st.text}">
@@ -1336,7 +1340,12 @@ function populateSelect(select, values) {
 function populateCategoryPills(values) {
   const pillRow = document.getElementById("categoryPills");
   if (!pillRow) return;
-  const cats = [...new Set(values)].sort();
+  // Store-aisle order (the order of ICONS in build_site.py), not A-Z:
+  // fresh food first, then dairy, bakery, freezer, drinks, dry goods,
+  // snacks, and paper/household last, the way a shopper walks a store.
+  const order = Object.keys(ICONS);
+  const rank = (c) => { const i = order.indexOf(c); return i < 0 ? 999 : i; };
+  const cats = [...new Set(values)].sort((a, b) => (rank(a) - rank(b)) || a.localeCompare(b));
   let html = '<button type="button" class="pill active" data-cat="">All</button>';
   cats.forEach(c => {
     html += `<button type="button" class="pill" data-cat="${c}">${ICONS[c] || ""} ${c}</button>`;

@@ -53,7 +53,8 @@ VERIFY_DIR = BASE_DIR / "verification"
 # catch-alls ("Candy & Snacks", "Meat & Deli") are no longer valid here, so
 # an item that slips through un-split fails the check.
 sys.path.insert(0, str(Path(__file__).parent / "backend"))
-from category_refine import FINAL_CATEGORIES  # noqa: E402
+from category_refine import FINAL_CATEGORIES, FINAL_RULES, apply_final_rules  # noqa: E402
+RULES_PATH = BASE_DIR / "backend" / "category_rules.md"
 VALID_CATEGORIES = set(FINAL_CATEGORIES)
 
 # Where to look when checking each store by hand.
@@ -142,6 +143,21 @@ def cmd_gate() -> int:
     published = _load(PUBLISHED_PATH)
     known = {s["slug"] for s in data["stores"]}
     lines = [f"# Accuracy check — {today}", ""]
+
+    # 0) category rules (backend/category_rules.md). Every item that breaks
+    #    one of the written rules is moved to the right section here, and
+    #    listed, so a slip in the scrapers can't reach the site.
+    print(f"Category rules: {RULES_PATH} ({len(FINAL_RULES)} sorting rules in code). Read it before sorting.")
+    moved = []
+    for d in data["deals"] + published["deals"]:
+        right = apply_final_rules(d.get("item_name"), d.get("category"))
+        if right != d.get("category"):
+            moved.append((d, d.get("category"), right))
+            d["category"] = right
+    lines.append(f"## Category rules: {len(moved)} items moved")
+    for d, old, new in moved:
+        lines.append(f"- {d['store']}: {d['item_name']} — {old} → {new}")
+    lines.append("")
 
     # a) automatic checks
     kept, dropped, seen = [], [], set()

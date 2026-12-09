@@ -1,0 +1,111 @@
+# Category rules — read this before every refresh
+
+Every rule below was learned from an item that was once in the wrong
+section. Before publishing a refresh, read this file, then check every
+item's section by hand against it. When you find an item in the wrong
+place, move it and **add a rule here the same day**, plus the code for it:
+
+- a general rule (a word or brand that will come back next week) goes in
+  `FINAL_RULES` in `backend/category_refine.py`;
+- a one-off item goes in `backend/category_overrides.json`
+  (`store-slug|item name` → section) or `_EXACT` in `category_refine.py`.
+
+How the sorting code uses these: the scraper guesses a broad section, the
+hand-checked list (`category_overrides.json`) corrects it, `refine()` splits
+the broad sections into the 25 below, and `FINAL_RULES` run last on every
+item. `python3 verify_deals.py gate` applies `FINAL_RULES` again to every
+deal and lists anything it had to move in `verification/report_<date>.md`.
+
+## The 25 sections, in store-aisle order (the order the site shows them)
+
+Produce, Beef & Meat, Chicken, Deli & Franks, Fish, Prepared Foods,
+Dips, Salads & Sides, Dairy, Cheese, Bakery, Frozen, Ice Cream & Frozen
+Treats, Beverages, Breakfast & Cereal, Baking, Pasta, Rice & Grains,
+Sauces & Condiments, Canned & Jarred, Pantry, Candy & Chocolate, Chips &
+Snacks, Cookies & Crackers, Paper & Plastic, Household, Health & Beauty.
+
+Only add a new section when items truly fit none of these.
+
+## Rules
+
+### Fresh food
+1. Fresh fruit and vegetables, including bagged salad greens, cut fruit and
+   fruit platters, go to **Produce**.
+2. Tovers is a candy brand (licorice ropes and bites), not tomatoes: **Candy & Chocolate**. (Dec 9)
+3. Raw beef, veal, lamb, ground meat, stew meat and roasts go to **Beef & Meat**.
+4. Raw chicken, turkey parts, capons, cutlets, wings and schnitzel cutlets go to **Chicken**.
+5. Breaded chicken nuggets and shapes (Meal Mart nuggets, Chic'n Shapes) are freezer items: **Frozen**. (Dec 9)
+6. Franks, salami, sliced deli, pastrami, corned beef, jerky and meat sticks go to **Deli & Franks**.
+7. Plattered hors d'oeuvres (Meal Mart Plattered beef cigars, egg rolls,
+   cocktail franks, pastrami bites) and Toameha franks in blankets / mini
+   egg rolls are frozen party trays: **Frozen**. (Dec 9)
+8. Fresh and smoked fish, sushi, fish salads, herring and matjes go to **Fish**.
+9. Surimi, kani and imitation crab sticks go to **Fish**, even when sold frozen. (Dec 9)
+
+### Ready to eat
+10. Hot food, take-out meals and 9x13 trays (lo mein, ziti, yapchik, kugel trays) go to **Prepared Foods**.
+11. Take-out kishka (by the piece) is **Prepared Foods**; packaged kishka (Meal Mart, A&B, 16 oz) is **Frozen**. (Dec 9)
+12. Dips, hummus, tehina dips, matbucha, salsa, eggplant and tomato dips go to **Dips, Salads & Sides**. (Dec 5: dips were in the wrong place)
+13. Small ready salads and sides (potato salad, Greek salad, coleslaw,
+    cabbage salad, rice, small kugels) go to **Dips, Salads & Sides**.
+
+### Dairy and cheese
+14. Milk, yogurt, cream, butter, eggs, cream cheese and spreads from the fridge go to **Dairy**.
+15. Refrigerated pancake and waffle batter (Yitzy's, Simple Farms) goes to **Dairy**. (Dec 9)
+16. Hard, shredded, sliced and soft cheeses and mozzarella sticks go to **Cheese**.
+17. Chocolate bars are **Candy & Chocolate** even from a dairy brand (Strauss Milky Bar). (Dec 9)
+
+### Bakery and freezer
+18. Bread, rolls, challah, babka, rugelach, in-store bakery cookies and cakes go to **Bakery**.
+19. Bread, rolls and baguettes stay in **Bakery** even when sold par-baked
+    or frozen; raw frozen dough you bake yourself (Rhodes, "dough") is **Frozen**. (Dec 9)
+20. Wraps and tortillas go to **Bakery**.
+21. Boxed cookies and kichel from cookie brands (Reisman's, Oberlander) go to **Cookies & Crackers**, not Bakery. (Dec 9)
+22. Pie crusts, tart shells and pie shells go to **Frozen**.
+23. Kineret (latkes, cinnamon buns, dough) is a freezer brand: **Frozen**. (Dec 9)
+24. Frozen vegetables, frozen fruit, pizza, pizza snacks, knishes, ravioli,
+    tortellini, falafel balls, onion rings and corn riblets go to **Frozen**.
+25. Soft pretzels (Unger's, Super Pretzel) are frozen: **Frozen**. (Dec 9)
+26. Ice cream, ice pops, water pops, sorbet and frozen desserts (Tofutti, Klein's tubs) go to **Ice Cream & Frozen Treats**.
+
+### Drinks and breakfast
+27. Juice, soda, seltzer, water, coffee, tea, hot cocoa mix, non-dairy creamers and plant milks go to **Beverages**.
+28. Cereal, granola, oatmeal, pancake mix and maple syrup go to **Breakfast & Cereal**.
+
+### Dry goods
+29. Flour, sugar, chocolate chips, sprinkles, baking chocolate, crunchies,
+    pudding, dessert sauces, cones and margarine go to **Baking**.
+30. Pasta, noodles, gnocchi, rice, quinoa, barley, cholent mix and ramen go to **Pasta, Rice & Grains**.
+31. Pasta and pizza sauce, ketchup, mayo, mustard, dressings, soy and
+    teriyaki, horseradish, honey, tahini and sweet spreads (Lotus, hazelnut
+    spread, fruit spread) go to **Sauces & Condiments**.
+32. Canned and jarred tomatoes, beans, olives, pickles, cucumbers in brine,
+    mushrooms, hot peppers and apple sauce go to **Canned & Jarred**.
+33. Cooking oil and cooking spray, spices, salt, bread crumbs, croutons,
+    salad toppers, fried onions, soup mixes and cup soups, taco shells go to **Pantry**.
+34. Olive oil sold for the menorah (Ner Mitzvah, Ohr, L'hava, pomace oil, oil cups) goes to **Household**, not Pantry.
+
+### Snacks
+35. Candy, chocolate, gummies, lollipops, licorice, fruit snacks and fruit leather go to **Candy & Chocolate**.
+36. Chips, pretzels, popcorn, Bissli, Bamba, puffs, nuts, trail mix,
+    dried fruit and snack/protein bars (Kind, Nugo) go to **Chips & Snacks**.
+37. Packaged cookies, biscuits, wafers, crackers, graham crackers, tea biscuits, kichel and k'nockers go to **Cookies & Crackers**.
+
+### Non-food
+38. Disposable plates, cutlery, cups, bowls, napkins, foil, parchment,
+    garbage bags, table covers, trays and party sets go to **Paper & Plastic**.
+39. Menorahs, Chanukah candles, oil cups, wicks, chafing fuel, cleaning
+    products, flowers, kitchen tools and games go to **Household**.
+40. Shampoo, deodorant, soap, cough drops and infant formula go to **Health & Beauty**.
+
+## Where the code for each rule lives
+
+- Rules 2, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25: `FINAL_RULES` in `backend/category_refine.py`.
+- The word lists in `backend/category_refine.py` (`_P_*`, `_C_*`, `_M_*`, `_D_CHEESE`, `_F_TREATS`, `_H_PAPER`) carry the rest.
+- `backend/category_overrides.json` holds the hand-checked answer for single items (324 items as of Dec 9, 2026).
+
+## History
+
+- Dec 5, 2026: dips found in the wrong section; "Dips, Salads & Sides" added.
+- Dec 9, 2026: sections split from 12 to 25; about 1,249 items moved.
+- Dec 9, 2026: full hand check of all 1,794 deals; 26 moved; rules file started.
