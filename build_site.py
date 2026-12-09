@@ -790,7 +790,7 @@ a { color: inherit; }
    store links as one sideways-scrolling row of chips, a short
    hero with buttons, "Top deals" and "Shop by category" near
    the top, store colors, and dates that read GREEN while a sale
-   is still on (its last day too), RED when a store has no sale.
+   is still on, YELLOW on its last day, RED when a store has no sale.
    ============================================================ */
 .header-bottom { display: none; }
 .nav-links {
@@ -871,10 +871,12 @@ a { color: inherit; }
 .card { box-shadow: 0 1px 3px rgba(17,24,39,0.06); border: 1px solid rgba(17,24,39,0.04); }
 
 /* Sale dates: GREEN while the sale is still on */
-.date-banner.valid, .date-banner.today { background: var(--success-light); color: #036b4a; border: 1px solid #b8e6d2; }
+.date-banner.valid { background: var(--success-light); color: #036b4a; border: 1px solid #b8e6d2; }
+.date-banner.today { background: #FEFCE8; color: #854D0E; border: 1px solid #FDE047; }
 .date-banner.notice { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
 .date-banner.none { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
-.store-card .d.valid, .store-card .d.today { color: var(--success); }
+.store-card .d.valid { color: var(--success); }
+.store-card .d.today { color: #A16207; }
 .store-card .d.none { color: #DC2626; }
 
 /* Lower-page cards (signup etc.) no longer overlap the hero */
@@ -1147,9 +1149,8 @@ def footer_html(stores, current_slug=None, about_current=False):
 
 
 # Colors each sale date by the viewer's own today (2026-12-09, at the
-# founder's request): green while the sale is still on, including its last
-# day (founder, Dec 9: no orange at all), red once it has ended or a store
-# has no sale. Runs in the browser so it stays right
+# founder's request): green while the sale is still on, yellow only on its
+# last day, red once it has ended or a store has no sale. Runs in the browser so it stays right
 # between rebuilds.
 DATE_JS = """
 (function () {

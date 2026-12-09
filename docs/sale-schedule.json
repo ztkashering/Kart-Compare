@@ -1,0 +1,195 @@
+{
+  "about": "When each store's sale runs and when its new flyer has shown up. Kept by hand on every refresh. Times are when the site was checked and the new sale was SEEN (it may have gone up earlier). All times UTC; New York is UTC-5 in December. seen_time_is_rough means only the day is sure.",
+  "updated_at": "2026-12-09T18:00:00Z",
+  "rule": "The day after a store's sale ends (or its last day if the next sale usually starts then), check the store. If the new sale is up, load all of it. If not, check again a few hours later.",
+  "stores": {
+    "aisle-9": {
+      "name": "Aisle 9",
+      "current_sale": {
+        "start": "2026-12-09",
+        "end": "2026-12-15"
+      },
+      "deal_count": 108,
+      "last_checked": "2026-12-09T17:00:00Z",
+      "usual_pattern": "Wednesday to Tuesday. New week is up by Wednesday morning.",
+      "history": [
+        {
+          "sale_start": "2026-12-02",
+          "sale_end": "2026-12-08",
+          "seen_new_at": "2026-12-03T03:00:00Z",
+          "seen_time_is_rough": true
+        },
+        {
+          "sale_start": "2026-12-09",
+          "sale_end": "2026-12-15",
+          "seen_new_at": "2026-12-09T14:00:00Z"
+        }
+      ]
+    },
+    "gourmet-glatt": {
+      "name": "Gourmet Glatt",
+      "current_sale": {
+        "start": "2026-12-06",
+        "end": "2026-12-13"
+      },
+      "deal_count": 227,
+      "last_checked": "2026-12-09T14:00:00Z",
+      "usual_pattern": "Sunday to Sunday (flyer dates). Its page may show slightly different dates than the flyer. Last flyer was not up on Dec 3 or Dec 4, and was up by Dec 5 morning.",
+      "history": [
+        {
+          "sale_start": "2026-11-28",
+          "sale_end": "2026-12-04",
+          "seen_new_at": null
+        },
+        {
+          "sale_start": "2026-12-06",
+          "sale_end": "2026-12-13",
+          "seen_new_at": "2026-12-05T13:45:00Z",
+          "not_up_at": [
+            "2026-12-03T13:45:00Z",
+            "2026-12-04T13:45:00Z"
+          ]
+        }
+      ]
+    },
+    "kosher-village": {
+      "name": "Kosher Village",
+      "current_sale": {
+        "start": "2026-12-09",
+        "end": "2026-12-15"
+      },
+      "deal_count": 213,
+      "last_checked": "2026-12-09T17:00:00Z",
+      "usual_pattern": "Wednesday to Tuesday. New week is up by Wednesday morning.",
+      "history": [
+        {
+          "sale_start": "2026-12-02",
+          "sale_end": "2026-12-08",
+          "seen_new_at": "2026-12-03T03:00:00Z",
+          "seen_time_is_rough": true
+        },
+        {
+          "sale_start": "2026-12-09",
+          "sale_end": "2026-12-15",
+          "seen_new_at": "2026-12-09T14:00:00Z"
+        }
+      ]
+    },
+    "kosher-west": {
+      "name": "Kosher West",
+      "current_sale": {
+        "start": "2026-12-09",
+        "end": "2026-12-15"
+      },
+      "deal_count": 476,
+      "last_checked": "2026-12-09T17:00:00Z",
+      "usual_pattern": "Wednesday to Tuesday. New week is up by Wednesday morning.",
+      "history": [
+        {
+          "sale_start": "2026-12-02",
+          "sale_end": "2026-12-08",
+          "seen_new_at": "2026-12-02T23:00:00Z",
+          "seen_time_is_rough": true
+        },
+        {
+          "sale_start": "2026-12-09",
+          "sale_end": "2026-12-15",
+          "seen_new_at": "2026-12-09T14:00:00Z"
+        }
+      ]
+    },
+    "moishas": {
+      "name": "Moisha's (Howell)",
+      "current_sale": {
+        "start": "2026-12-03",
+        "end": "2026-12-09"
+      },
+      "deal_count": 196,
+      "last_checked": "2026-12-09T14:00:00Z",
+      "usual_pattern": "Thursday to Wednesday. Last week's flyer was not up on Dec 3 (Thursday) and was up by Dec 6. New one expected Thursday Dec 10; recheck Dec 9 evening and Dec 10.",
+      "history": [
+        {
+          "sale_start": "2026-12-03",
+          "sale_end": "2026-12-09",
+          "seen_new_at": "2026-12-06T03:40:00Z",
+          "not_up_at": [
+            "2026-12-03T03:00:00Z"
+          ],
+          "seen_time_is_rough": true
+        },
+        {
+          "sale_start": null,
+          "sale_end": null,
+          "seen_new_at": null,
+          "not_up_at": [
+            "2026-12-09T14:00:00Z"
+          ]
+        }
+      ]
+    },
+    "nutmeg": {
+      "name": "Nutmeg",
+      "current_sale": {
+        "start": "2026-12-09",
+        "end": "2026-12-15"
+      },
+      "deal_count": 466,
+      "last_checked": "2026-12-09T17:00:00Z",
+      "usual_pattern": "Wednesday to Tuesday. New week is up by Wednesday morning.",
+      "history": [
+        {
+          "sale_start": "2026-12-02",
+          "sale_end": "2026-12-08",
+          "seen_new_at": "2026-12-02T23:00:00Z",
+          "seen_time_is_rough": true
+        },
+        {
+          "sale_start": "2026-12-09",
+          "sale_end": "2026-12-15",
+          "seen_new_at": "2026-12-09T14:00:00Z"
+        }
+      ]
+    },
+    "seasons": {
+      "name": "Seasons",
+      "current_sale": {
+        "start": "2026-11-29",
+        "end": "2026-12-11"
+      },
+      "deal_count": 108,
+      "last_checked": "2026-12-09T14:00:00Z",
+      "usual_pattern": "About two weeks per flyer. Lakewood flyer is at seasonskosher.com/Lakewood/. Next flyer expected around Dec 11 or 12.",
+      "history": [
+        {
+          "sale_start": "2026-11-29",
+          "sale_end": "2026-12-11",
+          "seen_new_at": null
+        }
+      ]
+    },
+    "aldi": {
+      "name": "Aldi",
+      "current_sale": null,
+      "deal_count": 0,
+      "last_checked": "2026-12-06T03:40:00Z",
+      "usual_pattern": "No kosher sale items found online (online prices are not the Toms River store).",
+      "history": []
+    },
+    "bingo": {
+      "name": "Bingo",
+      "current_sale": null,
+      "deal_count": 0,
+      "last_checked": "2026-12-06T03:40:00Z",
+      "usual_pattern": "Weekly ad page has been empty.",
+      "history": []
+    },
+    "shoprite": {
+      "name": "ShopRite",
+      "current_sale": null,
+      "deal_count": 0,
+      "last_checked": "2026-12-06T03:40:00Z",
+      "usual_pattern": "Site blocks our browser; needs the flyer PDF from FREEZY.",
+      "history": []
+    }
+  }
+}
