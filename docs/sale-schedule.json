@@ -1,6 +1,6 @@
 {
   "about": "When each store's sale runs and when its new flyer has shown up. Kept by hand on every refresh. Times are when the site was checked and the new sale was SEEN (it may have gone up earlier). All times UTC; New York is UTC-5 in December. seen_time_is_rough means only the day is sure.",
-  "updated_at": "2026-12-10T00:01:00Z",
+  "updated_at": "2026-12-10T02:30:00Z",
   "rule": "The day after a store's sale ends (or its last day if the next sale usually starts then), check the store. If the new sale is up, load all of it. If not, check again a few hours later.",
   "stores": {
     "aisle-9": {
@@ -9,8 +9,8 @@
         "start": "2026-12-09",
         "end": "2026-12-15"
       },
-      "deal_count": 108,
-      "last_checked": "2026-12-09T17:00:00Z",
+      "deal_count": 153,
+      "last_checked": "2026-12-10T02:30:00Z",
       "usual_pattern": "Wednesday to Tuesday. New week is up by Wednesday morning.",
       "history": [
         {
@@ -59,7 +59,7 @@
         "end": "2026-12-15"
       },
       "deal_count": 213,
-      "last_checked": "2026-12-09T17:00:00Z",
+      "last_checked": "2026-12-10T02:30:00Z",
       "usual_pattern": "Wednesday to Tuesday. New week is up by Wednesday morning.",
       "history": [
         {
@@ -82,7 +82,7 @@
         "end": "2026-12-15"
       },
       "deal_count": 476,
-      "last_checked": "2026-12-09T17:00:00Z",
+      "last_checked": "2026-12-10T02:30:00Z",
       "usual_pattern": "Wednesday to Tuesday. New week is up by Wednesday morning.",
       "history": [
         {
@@ -141,8 +141,8 @@
         "start": "2026-12-09",
         "end": "2026-12-15"
       },
-      "deal_count": 466,
-      "last_checked": "2026-12-09T17:00:00Z",
+      "deal_count": 479,
+      "last_checked": "2026-12-10T02:30:00Z",
       "usual_pattern": "Wednesday to Tuesday. New week is up by Wednesday morning.",
       "history": [
         {
@@ -165,7 +165,7 @@
         "end": "2026-12-11"
       },
       "deal_count": 108,
-      "last_checked": "2026-12-09T14:00:00Z",
+      "last_checked": "2026-12-10T02:30:00Z",
       "usual_pattern": "About two weeks per flyer. Lakewood flyer is at seasonskosher.com/Lakewood/. Next flyer expected around Dec 11 or 12.",
       "history": [
         {

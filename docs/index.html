@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lakewood Grocery Specials This Week | The Weekly Specials</title>
-<meta name="description" content="This week's sale prices from 10 Lakewood, NJ grocery stores, including Kosher West, Nutmeg, Gourmet Glatt, Kosher Village and more, all in one place. Search, compare and build a shopping list.">
+<meta name="description" content="This week's sale prices from 10 Lakewood, NJ grocery stores, including Nutmeg, Kosher West, Gourmet Glatt, Kosher Village and more, all in one place. Search, compare and build a shopping list.">
 <link rel="canonical" href="https://ztkashering.github.io/Kart-Compare/">
 <meta property="og:site_name" content="The Weekly Specials">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -13,12 +13,12 @@
 <meta name="theme-color" content="#1D3FEB">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lakewood Grocery Specials This Week | The Weekly Specials">
-<meta property="og:description" content="This week's sale prices from 10 Lakewood, NJ grocery stores, including Kosher West, Nutmeg, Gourmet Glatt, Kosher Village and more, all in one place. Search, compare and build a shopping list.">
+<meta property="og:description" content="This week's sale prices from 10 Lakewood, NJ grocery stores, including Nutmeg, Kosher West, Gourmet Glatt, Kosher Village and more, all in one place. Search, compare and build a shopping list.">
 <meta property="og:image" content="https://ztkashering.github.io/Kart-Compare/og-image.png">
 <meta property="og:url" content="https://ztkashering.github.io/Kart-Compare/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lakewood Grocery Specials This Week | The Weekly Specials">
-<meta name="twitter:description" content="This week's sale prices from 10 Lakewood, NJ grocery stores, including Kosher West, Nutmeg, Gourmet Glatt, Kosher Village and more, all in one place. Search, compare and build a shopping list.">
+<meta name="twitter:description" content="This week's sale prices from 10 Lakewood, NJ grocery stores, including Nutmeg, Kosher West, Gourmet Glatt, Kosher Village and more, all in one place. Search, compare and build a shopping list.">
 <meta name="twitter:image" content="https://ztkashering.github.io/Kart-Compare/og-image.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/inter-ui/3.19.3/inter.min.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -583,13 +583,13 @@ a { color: inherit; }
       <div class="wrap">
         <span class="serving-badge"><span class="dot"></span>Lakewood, NJ &middot; updated Dec 9, 2026</span>
         <h1>This week's kosher grocery sales in Lakewood, all in one place</h1>
-        <p class="sub">1794 specials from 10 stores. Search, compare and build your shopping list.</p>
+        <p class="sub">1852 specials from 10 stores. Search, compare and build your shopping list.</p>
         <div class="hero-cta">
           <a class="btn-primary" href="#deals">See this week's deals</a>
           <a class="btn-ghost" href="#stores">Browse by store</a>
         </div>
         <div class="stat-row">
-          <span class="stat-chip"><strong>1794</strong> deals</span>
+          <span class="stat-chip"><strong>1852</strong> deals</span>
           <span class="stat-chip"><strong>10</strong> stores</span>
           <span class="stat-chip"><strong>Kosher</strong> only</span>
         </div>
@@ -613,7 +613,7 @@ a { color: inherit; }
         <a class="store-card" href="aisle-9.html" style="--store-color:#0E7490">
           <span class="head"><span class="avatar">A9</span>
           <h3>Aisle 9</h3></span>
-          <span class="n">108 deals</span>
+          <span class="n">153 deals</span>
           <span class="d valid" data-end="2026-12-15">On sale Wed, Dec 9 – Tue, Dec 15</span>
         </a>
         <a class="store-card" href="aldi.html" style="--store-color:#1E3A8A">
@@ -655,7 +655,7 @@ a { color: inherit; }
         <a class="store-card" href="nutmeg.html" style="--store-color:#B45309">
           <span class="head"><span class="avatar">N</span>
           <h3>Nutmeg</h3></span>
-          <span class="n">466 deals</span>
+          <span class="n">479 deals</span>
           <span class="d valid" data-end="2026-12-15">On sale Wed, Dec 9 – Tue, Dec 15</span>
         </a>
         <a class="store-card" href="seasons.html" style="--store-color:#15803D">
@@ -819,7 +819,7 @@ window.afterDealsLoaded = function () {
     const perStore = {};
     const picks = DEALS
       .filter(d => d.original_price && d.original_price > d.sale_price)
-      .map(d => ({ d: d, p: 1 - d.sale_price / d.original_price }))
+      .map(d => ({ d: d, p: 1 - exactSale(d) / d.original_price }))
       .filter(x => x.p >= 0.15 && x.p <= 0.8)
       .sort((a, b) => b.p - a.p)
       .filter(x => {
@@ -903,8 +903,15 @@ function niceName(n) {
 // with a number or quote mark jumped ahead of everything else. Now the
 // default is biggest % off first (deals with no "was" price go after
 // those, cheapest first), with lowest price and a real A-to-Z as choices.
+// Multi-buy deals ("3 for $1.00") store a rounded price for one item
+// (0.33). Savings and % off use the exact share (1.00 / 3) so the % matches
+// the store's own deal (fix Dec 10, 2026: 8 deals were 1% off).
+function exactSale(d) {
+  const m = /(\d+)\s*(?:for|\/)\s*\$(\d+(?:\.\d+)?)/i.exec(d.unit || "");
+  return m ? Number(m[2]) / Number(m[1]) : d.sale_price;
+}
 function pctOffOf(d) {
-  return d.original_price && d.original_price > d.sale_price ? (1 - d.sale_price / d.original_price) : -1;
+  return d.original_price && d.original_price > d.sale_price ? (1 - exactSale(d) / d.original_price) : -1;
 }
 function sortDeals(list) {
   const mode = sortSelect ? sortSelect.value : "savings";
@@ -1387,9 +1394,9 @@ function render() {
     const hasBefore = d.original_price && d.original_price > d.sale_price;
     const oldPrice = hasBefore ? `<span class="old-price">Was <s>$${d.original_price.toFixed(2)}</s></span>` : "";
     const pctOff = hasBefore
-      ? Math.round((1 - d.sale_price / d.original_price) * 100) : null;
+      ? Math.round((1 - exactSale(d) / d.original_price) * 100) : null;
     const saveLine = hasBefore
-      ? `<div class="save-line">You save $${(d.original_price - d.sale_price).toFixed(2)} (${pctOff}% off)</div>` : "";
+      ? `<div class="save-line">You save $${(d.original_price - exactSale(d)).toFixed(2)}${exactSale(d) !== d.sale_price ? " each" : ""} (${pctOff}% off)</div>` : "";
     const savingsBadge = pctOff ? `<span class="savings-badge">-${pctOff}%</span>` : "";
     const storeTag = true ? `<div class="store-tag"><span class="sdot" style="background:${STORE_COLORS[d.store_slug] || '#64748B'}"></span>${d.store}</div>` : "";
     const kosherFlag = d.kosher_flag ? `<div class="kosher-flag">⚠️ ${escapeHtml(d.kosher_flag)}</div>` : "";

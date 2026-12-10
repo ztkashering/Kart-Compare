@@ -25,6 +25,12 @@ DB_PATH = Path(
 OUT_PATH = BASE_DIR / "all_deals_export.json"
 
 
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+TODAY_NY = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+
+
 def main():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -45,6 +51,9 @@ def main():
     # anyone having to remember to rerun this script on that exact day.
     # build_site.py's client-side isNotYetStartedDeal() is what actually
     # keeps it hidden in the meantime.
+    # Today is New York's date, not UTC's (2026-12-10): the shoppers are in
+    # Lakewood, and a run at 9 PM New York time on a sale's last day must
+    # not drop that sale hours before it really ends.
     total_before = conn.execute("select count(*) from deals").fetchone()[0]
     deals = [
         dict(r)
@@ -56,9 +65,10 @@ def main():
             from deals d
             join categories c on c.id = d.category_id
             join stores s on s.id = d.store_id
-            where d.date_valid_to >= date('now')
+            where d.date_valid_to >= ?
             order by s.name, d.item_name
-            """
+            """,
+            (TODAY_NY,),
         )
     ]
     stores = [
