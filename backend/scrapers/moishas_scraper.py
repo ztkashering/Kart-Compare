@@ -12,13 +12,14 @@ https://howell.moishas.com/specials/ ("Sale prices valid 11.26.26 -
 12.2.26, Howell location only"). The flyer is pictures only, so a person
 (or Claude in a browser) reads it page by page and saves each item as one
 line in sample_data/moishas_*_flyer.txt:
-    name|||price|||category|||date_from|||date_to
+    name|||price|||category|||date_from|||date_to[|||regular]
 The category is set by hand on each line (the flyer already groups items
 by department), so nothing is guessed. The meat department box carries its
 own dates (Wed-Tue), which are kept per line.
 
-PRICES: the flyer prints sale prices only, never a regular price, so
-original_price is None (same as Aldi). "2/$1.00" lines become a per-item
+PRICES: the flyer mostly prints sale prices only, so original_price is
+None (same as Aldi). Where the flyer prints a "Reg" price (e.g. the Choco
+Shoppe box, Dec 10 flyer), it goes in an optional 6th field. "2/$1.00" lines become a per-item
 price with a "2 for $1.00" unit; "/lb" lines get unit "lb".
 
 TO REFRESH: open howell.moishas.com/specials/, open the newest flyer
@@ -78,10 +79,14 @@ def parse_deals(raw_text: str) -> list[dict]:
         if not line or line.startswith("#"):
             continue
         parts = line.split("|||")
-        if len(parts) != 5:
+        if len(parts) not in (5, 6):
             print(f"[{STORE_SLUG}] SKIPPED (bad line): {line}")
             continue
-        raw_name, price_text, category, date_from, date_to = (p.strip() for p in parts)
+        raw_name, price_text, category, date_from, date_to = (p.strip() for p in parts[:5])
+        # Optional 6th field: the "Reg" price, only where the flyer prints one.
+        regular = None
+        if len(parts) == 6:
+            regular, _ = parse_price(parts[5])
         name = clean_item_name(raw_name)
         sale_price, unit = parse_price(price_text)
         if not name or sale_price is None:
@@ -97,7 +102,7 @@ def parse_deals(raw_text: str) -> list[dict]:
             {
                 "store_slug": STORE_SLUG,
                 "item_name": name,
-                "original_price": None,
+                "original_price": regular,
                 "sale_price": sale_price,
                 "unit": unit,
                 "category": category,

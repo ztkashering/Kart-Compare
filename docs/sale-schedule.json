@@ -1,6 +1,6 @@
 {
   "about": "When each store's sale runs and when its new flyer has shown up. Kept by hand on every refresh. Times are when the site was checked and the new sale was SEEN (it may have gone up earlier). All times UTC; New York is UTC-5 in December. seen_time_is_rough means only the day is sure.",
-  "updated_at": "2026-12-10T02:30:00Z",
+  "updated_at": "2026-12-10T14:40:00Z",
   "rule": "The day after a store's sale ends (or its last day if the next sale usually starts then), check the store. If the new sale is up, load all of it. If not, check again a few hours later.",
   "stores": {
     "aisle-9": {
@@ -101,12 +101,12 @@
     "moishas": {
       "name": "Moisha's (Howell)",
       "current_sale": {
-        "start": "2026-12-03",
-        "end": "2026-12-09"
+        "start": "2026-12-10",
+        "end": "2026-12-16"
       },
-      "deal_count": 196,
-      "last_checked": "2026-12-10T00:01:00Z",
-      "usual_pattern": "Thursday to Wednesday. Last week's flyer was not up on Dec 3 (Thursday) and was up by Dec 6. New one expected Thursday Dec 10; recheck Dec 9 evening and Dec 10.",
+      "deal_count": 131,
+      "last_checked": "2026-12-10T14:15:00Z",
+      "usual_pattern": "Thursday to Wednesday. The Dec 10-16 flyer was not up at 9 AM or 7 PM ET on Wednesday Dec 9, and was up by 9:15 AM ET Thursday Dec 10. Next one expected Thursday Dec 17; check Thursday morning, then again a few hours later if not up.",
       "history": [
         {
           "sale_start": "2026-12-03",
@@ -118,20 +118,14 @@
           "seen_time_is_rough": true
         },
         {
-          "sale_start": null,
-          "sale_end": null,
-          "seen_new_at": null,
-          "not_up_at": [
-            "2026-12-09T14:00:00Z"
-          ]
-        },
-        {
           "sale_start": "2026-12-10",
+          "sale_end": "2026-12-16",
+          "seen_new_at": "2026-12-10T14:15:00Z",
           "not_up_at": [
             "2026-12-09T14:00:00Z",
             "2026-12-10T00:01:00Z"
           ],
-          "note": "Dec 3-9 flyer still up at 7 PM ET Dec 9; recheck Thursday Dec 10 morning."
+          "note": "2-page flyer, 131 kosher deals loaded. Pizza deal runs Mon-Wed only (Dec 14-16)."
         }
       ]
     },
