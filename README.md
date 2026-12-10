@@ -187,6 +187,8 @@ python3 build_site.py
 python3 gen_assets.py
 ```
 
+For a design-only rebuild (no new prices), run `DEALS_UPDATED=<date of last price refresh> python3 build_site.py` so the pages keep the right "updated" date.
+
 **Accuracy check (added 2026-11-30).** Nothing goes on the site without passing `verify_deals.py`. It drops any deal with a missing or odd price, a sale price that isn't lower than the regular price, bad or ended dates, or an unknown section. Then it holds back any store whose hand-checked picks aren't all marked pass, and keeps that store's last good deals up instead. Each run's results are saved in `verification/`.
 
 Then, to preview locally: `cd site && python3 -m http.server 8000` and open `http://localhost:8000` (see "For Dummies" above for why double-clicking the HTML file directly no longer works).
