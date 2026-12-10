@@ -41,7 +41,8 @@ import json
 import random
 import sys
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent
@@ -74,6 +75,14 @@ CHECK_SOURCES = {
 
 def _today() -> str:
     return date.today().isoformat()
+
+
+def _sale_today() -> str:
+    # New York's date, used only to decide if a sale has ended. Shoppers are in
+    # Lakewood, so a sale that ends "Dec 9" runs until midnight New York time,
+    # not midnight UTC (fix Dec 10, 2026, same as export_deals.py). File names
+    # still use _today().
+    return datetime.now(ZoneInfo("America/New_York")).date().isoformat()
 
 
 def _load(path: Path) -> dict:
@@ -162,7 +171,7 @@ def cmd_gate() -> int:
     # a) automatic checks
     kept, dropped, seen = [], [], set()
     for d in data["deals"]:
-        probs = auto_problems(d, known, today)
+        probs = auto_problems(d, known, _sale_today())
         k = _deal_key(d)
         if k in seen:
             probs.append("duplicate")
@@ -189,7 +198,7 @@ def cmd_gate() -> int:
         new_by_store[d["store_slug"]].append(d)
     old_by_store = defaultdict(list)
     for d in published["deals"]:
-        if (d.get("date_valid_to") or "") >= today:
+        if (d.get("date_valid_to") or "") >= _sale_today():
             old_by_store[d["store_slug"]].append(d)
 
     final, total_checked, total_wrong = [], 0, 0

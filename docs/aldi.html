@@ -696,8 +696,15 @@ function niceName(n) {
 // with a number or quote mark jumped ahead of everything else. Now the
 // default is biggest % off first (deals with no "was" price go after
 // those, cheapest first), with lowest price and a real A-to-Z as choices.
+// Multi-buy deals ("3 for $1.00") store a rounded price for one item
+// (0.33). Savings and % off use the exact share (1.00 / 3) so the % matches
+// the store's own deal (fix Dec 10, 2026: 8 deals were 1% off).
+function exactSale(d) {
+  const m = /(\d+)\s*(?:for|\/)\s*\$(\d+(?:\.\d+)?)/i.exec(d.unit || "");
+  return m ? Number(m[2]) / Number(m[1]) : d.sale_price;
+}
 function pctOffOf(d) {
-  return d.original_price && d.original_price > d.sale_price ? (1 - d.sale_price / d.original_price) : -1;
+  return d.original_price && d.original_price > d.sale_price ? (1 - exactSale(d) / d.original_price) : -1;
 }
 function sortDeals(list) {
   const mode = sortSelect ? sortSelect.value : "savings";
@@ -1180,9 +1187,9 @@ function render() {
     const hasBefore = d.original_price && d.original_price > d.sale_price;
     const oldPrice = hasBefore ? `<span class="old-price">Was <s>$${d.original_price.toFixed(2)}</s></span>` : "";
     const pctOff = hasBefore
-      ? Math.round((1 - d.sale_price / d.original_price) * 100) : null;
+      ? Math.round((1 - exactSale(d) / d.original_price) * 100) : null;
     const saveLine = hasBefore
-      ? `<div class="save-line">You save $${(d.original_price - d.sale_price).toFixed(2)} (${pctOff}% off)</div>` : "";
+      ? `<div class="save-line">You save $${(d.original_price - exactSale(d)).toFixed(2)}${exactSale(d) !== d.sale_price ? " each" : ""} (${pctOff}% off)</div>` : "";
     const savingsBadge = pctOff ? `<span class="savings-badge">-${pctOff}%</span>` : "";
     const storeTag = false ? `<div class="store-tag"><span class="sdot" style="background:${STORE_COLORS[d.store_slug] || '#64748B'}"></span>${d.store}</div>` : "";
     const kosherFlag = d.kosher_flag ? `<div class="kosher-flag">⚠️ ${escapeHtml(d.kosher_flag)}</div>` : "";
