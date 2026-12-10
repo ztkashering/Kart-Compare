@@ -53,6 +53,7 @@ Pillow to draw the placeholder icons/share image.)
 """
 
 import json
+import os
 import re
 from datetime import date, datetime
 from pathlib import Path
@@ -100,6 +101,11 @@ GOATCOUNTER_CODE = ""
 # honest: it falls back to the previous "open a pre-filled email" method
 # instead of silently pretending to send something it can't.
 WEB3FORMS_ACCESS_KEY = "ee7324f0-5531-4d90-a85d-e1f2a4d10e44"
+
+# The "updated" date the pages show is the day the PRICES were last
+# refreshed, not the day the page was rebuilt. A rebuild for a design change
+# sets DEALS_UPDATED=YYYY-MM-DD so the site doesn't claim new prices.
+UPDATED_ON = date.fromisoformat(os.environ["DEALS_UPDATED"]) if os.environ.get("DEALS_UPDATED") else date.today()
 
 ICONS = {
     "Produce": "\U0001F34E",
@@ -615,7 +621,9 @@ a { color: inherit; }
   display: inline-block; background: #ffffff; border-radius: 999px; padding: 5px 12px;
 }
 .card .sale-price { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
-.card .old-price { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+.card .old-price { font-size: 13px; color: var(--muted); }
+.card .old-price s { text-decoration: line-through; }
+.card .save-line { font-size: 12px; font-weight: 600; color: var(--success, #059669); margin-top: 2px; }
 .card .unit-note { font-size: 12px; color: var(--muted); margin-top: -4px; }
 .card .kosher-flag {
   font-size: 13px; font-weight: 800; color: #7A2E00; background: #FFD98E;
@@ -1622,9 +1630,14 @@ function render() {{
     const style = CATEGORY_STYLES[d.category] || {{ bg: "#F1EFE8", text: "#444441" }};
     card.style.background = style.bg;
     const unitNote = d.unit ? `<div class="unit-note">${{escapeHtml(d.unit)}}</div>` : "";
-    const oldPrice = d.original_price ? `<span class="old-price">$${{d.original_price.toFixed(2)}}</span>` : "";
-    const pctOff = d.original_price && d.original_price > d.sale_price
+    // Before price: only a regular price the store's own flyer or site
+    // shows (original_price). Never guessed; left off when the store gives none.
+    const hasBefore = d.original_price && d.original_price > d.sale_price;
+    const oldPrice = hasBefore ? `<span class="old-price">Was <s>$${{d.original_price.toFixed(2)}}</s></span>` : "";
+    const pctOff = hasBefore
       ? Math.round((1 - d.sale_price / d.original_price) * 100) : null;
+    const saveLine = hasBefore
+      ? `<div class="save-line">You save $${{(d.original_price - d.sale_price).toFixed(2)}} (${{pctOff}}% off)</div>` : "";
     const savingsBadge = pctOff ? `<span class="savings-badge">-${{pctOff}}%</span>` : "";
     const storeTag = {show_store_js} ? `<div class="store-tag"><span class="sdot" style="background:${{STORE_COLORS[d.store_slug] || '#64748B'}}"></span>${{d.store}}</div>` : "";
     const kosherFlag = d.kosher_flag ? `<div class="kosher-flag">⚠️ ${{escapeHtml(d.kosher_flag)}}</div>` : "";
@@ -1642,6 +1655,7 @@ function render() {{
         <span class="price-pill"><span class="sale-price" style="color:${{style.text}}">$${{d.sale_price.toFixed(2)}}</span></span>
         ${{oldPrice}}
       </div>
+      ${{saveLine}}
       ${{unitNote}}
       <div class="card-actions">
         <button class="add-btn ${{already ? 'added' : ''}}" data-id="${{d.id}}">${{already ? '\\u2713 Added' : '+ Add'}}</button>
@@ -1990,7 +2004,7 @@ def render_date_banner(store_slug, deals):
     span_note = " (multiple date windows this week — see note below)" if has_multiple else ""
     return f"""
     <div class="date-banner valid" data-end="{d_to}">
-      <span class="big">Updated {friendly_date(date.today())} &middot; {label}: {friendly_date_range(d_from, d_to)}{span_note}</span>
+      <span class="big">Updated {friendly_date(UPDATED_ON)} &middot; {label}: {friendly_date_range(d_from, d_to)}{span_note}</span>
       <span>{meta['note']}</span>
     </div>"""
 
@@ -2009,7 +2023,7 @@ def build_store_page(store_slug, store_name, deals, stores):
     <div class="page-header">
       <div class="wrap">
         <h1>{store_name} weekly specials</h1>
-        <div class="sub">{TOWN_FULL} &middot; {len(deals)} current specials &middot; {date_note} &middot; <span class="muted-part">updated {friendly_date(date.today())}</span></div>
+        <div class="sub">{TOWN_FULL} &middot; {len(deals)} current specials &middot; {date_note} &middot; <span class="muted-part">updated {friendly_date(UPDATED_ON)}</span></div>
       </div>
     </div>"""
     description = (
@@ -2070,7 +2084,7 @@ def build_homepage(all_deals, stores):
     hero = f"""
     <div class="hero">
       <div class="wrap">
-        <span class="serving-badge"><span class="dot"></span>{TOWN_FULL} &middot; updated {friendly_date(date.today())}</span>
+        <span class="serving-badge"><span class="dot"></span>{TOWN_FULL} &middot; updated {friendly_date(UPDATED_ON)}</span>
         <h1>This week's kosher grocery sales in {TOWN}, all in one place</h1>
         <p class="sub">{len(all_deals)} specials from {len(stores)} stores. Search, compare and build your shopping list.</p>
         <div class="hero-cta">
