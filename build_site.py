@@ -297,8 +297,9 @@ STORE_META = {
         "note": (
             "Moisha's Supermarket in Howell (4861 US-9, Lanes Mill "
             "Marketplace), the Howell store only. Prices and dates are read "
-            "straight off the store's own weekly flyer. The flyer shows "
-            "sale prices only, not regular prices. Meat department prices "
+            "straight off the store's own weekly flyer. Most items show the "
+            "sale price only; where the flyer gives a regular price, it is "
+            "shown too. Meat department prices "
             "run Wednesday to Tuesday; everything else Thursday to "
             "Wednesday. The whole store is under the KCL."
         ),

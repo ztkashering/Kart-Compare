@@ -119,6 +119,13 @@ UPDATE (2026-11-30): new flyer read live from seasonskosher.com (Lakewood
 circular, dated 11/29/26 - 12/11/26) plus the online Specials grid.
 Where the flyer and the online grid disagreed on an item, the printed
 flyer price was used. 139 items in sample_data/seasons_2026-11-29_specials.txt.
+
+UPDATE (2026-12-13): new flyer read live from seasonskosher.com (Lakewood
+circular, dated 12/13/26 - 12/18/26, two pages) plus both pages of the
+online Specials grid. Regular prices come from the flyer's "save" badges
+(sale + save); where the flyer and the grid disagreed, the printed flyer
+won. The Thursday & Friday "Shabbos Specials" carry their own 12/17-12/18
+dates. 147 items in sample_data/seasons_2026-12-13_specials.txt.
 """
 
 import sys
@@ -136,7 +143,7 @@ STORE_SLUG = "seasons"
 # default for any sample-file line without its own per-item date
 # override (the one day-specific sub-box overrides it individually).
 # Set to None to go back to the estimated Wednesday-to-Tuesday window.
-CONFIRMED_DATES = ("2026-11-29", "2026-12-11")
+CONFIRMED_DATES = ("2026-12-13", "2026-12-18")
 
 if __name__ == "__main__":
     run(DOMAIN, LOCATION_SLUG, STORE_SLUG, confirmed_dates=CONFIRMED_DATES)

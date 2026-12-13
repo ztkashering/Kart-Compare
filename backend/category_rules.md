@@ -98,6 +98,13 @@ Only add a new section when items truly fit none of these.
     products, flowers, kitchen tools and games go to **Household**.
 40. Shampoo, deodorant, soap, cough drops and infant formula go to **Health & Beauty**.
 
+### Learned Dec 13 (Seasons Dec 13-18 flyer)
+41. Store "Grab n' Go" meals and sides and take-out Shabbos items (chicken soup, gala/p'tcha, General Tso) go to **Prepared Foods**; chopped liver tubs go to **Dips, Salads & Sides**. (Dec 13)
+42. Breaded frozen mozzarella sticks (Tuscanini) and breaded chicken shapes (KJ Poultry Alef Beis) are **Frozen**, not Cheese or Chicken. (Dec 13)
+43. Cured meats and charcuterie packs (Meat & Board prosciutto, bresaola, soppressata) go to **Deli & Franks**, not Beef & Meat. (Dec 13)
+44. Packaged produce (checked soup greens, pomelo, carrots) stays in **Produce**; salad toppers (Heaven & Earth veggie sticks) go to **Pantry**. (Dec 13)
+45. Cream cheese, including whipped, is sorted with **Cheese** on the site today (rule 14 says Dairy; keep all stores the same until that is changed everywhere at once). (Dec 13)
+
 ## Where the code for each rule lives
 
 - Rules 2, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25: `FINAL_RULES` in `backend/category_refine.py`.
@@ -109,3 +116,4 @@ Only add a new section when items truly fit none of these.
 - Dec 5, 2026: dips found in the wrong section; "Dips, Salads & Sides" added.
 - Dec 9, 2026: sections split from 12 to 25; about 1,249 items moved.
 - Dec 9, 2026: full hand check of all 1,794 deals; 26 moved; rules file started.
+- Dec 13, 2026: Seasons Dec 13-18 flyer hand-checked; 37 Seasons items set by hand in category_overrides.json; rules 41-45 added.
