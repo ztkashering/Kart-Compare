@@ -1,6 +1,6 @@
 {
   "about": "When each store's sale runs and when its new flyer has shown up. Kept by hand on every refresh. Times are when the site was checked and the new sale was SEEN (it may have gone up earlier). All times UTC; New York is UTC-5 in December. seen_time_is_rough means only the day is sure.",
-  "updated_at": "2026-12-10T14:40:00Z",
+  "updated_at": "2026-12-13T14:30:00Z",
   "rule": "The day after a store's sale ends (or its last day if the next sale usually starts then), check the store. If the new sale is up, load all of it. If not, check again a few hours later.",
   "stores": {
     "aisle-9": {
@@ -155,17 +155,26 @@
     "seasons": {
       "name": "Seasons",
       "current_sale": {
-        "start": "2026-11-29",
-        "end": "2026-12-11"
+        "start": "2026-12-13",
+        "end": "2026-12-18"
       },
-      "deal_count": 108,
-      "last_checked": "2026-12-10T02:30:00Z",
-      "usual_pattern": "About two weeks per flyer. Lakewood flyer is at seasonskosher.com/Lakewood/. Next flyer expected around Dec 11 or 12.",
+      "deal_count": 147,
+      "last_checked": "2026-12-13T14:15:00Z",
+      "usual_pattern": "New flyer runs Sunday to Friday; this one is a one-week flyer (Dec 13-18), the one before ran two weeks. Lakewood flyer is at seasonskosher.com/Lakewood/circular. The new one was up by Sunday morning after the old one ended Friday. Next flyer expected around Sunday Dec 20.",
       "history": [
         {
           "sale_start": "2026-11-29",
           "sale_end": "2026-12-11",
           "seen_new_at": null
+        },
+        {
+          "sale_start": "2026-12-13",
+          "sale_end": "2026-12-18",
+          "seen_new_at": "2026-12-13T14:15:00Z",
+          "not_up_at": [
+            "2026-12-10T02:30:00Z"
+          ],
+          "note": "Seen on the first check after the old sale ended (Dec 12 was Shabbos). 147 deals: both flyer pages plus the online Specials grid. Thursday & Friday Shabbos specials dated Dec 17-18."
         }
       ]
     },
