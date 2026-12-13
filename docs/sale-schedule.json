@@ -158,8 +158,8 @@
         "start": "2026-12-13",
         "end": "2026-12-18"
       },
-      "deal_count": 147,
-      "last_checked": "2026-12-13T14:15:00Z",
+      "deal_count": 220,
+      "last_checked": "2026-12-13T16:00:00Z",
       "usual_pattern": "New flyer runs Sunday to Friday; this one is a one-week flyer (Dec 13-18), the one before ran two weeks. Lakewood flyer is at seasonskosher.com/Lakewood/circular. The new one was up by Sunday morning after the old one ended Friday. Next flyer expected around Sunday Dec 20.",
       "history": [
         {
@@ -174,7 +174,7 @@
           "not_up_at": [
             "2026-12-10T02:30:00Z"
           ],
-          "note": "Seen on the first check after the old sale ended (Dec 12 was Shabbos). 147 deals: both flyer pages plus the online Specials grid. Thursday & Friday Shabbos specials dated Dec 17-18."
+          "note": "Seen on the first check after the old sale ended (Dec 12 was Shabbos). 220 deals: both flyer pages plus the online Specials grid (first load had 147; 73 more found after scrolling each grid page to the end). Thursday & Friday Shabbos specials dated Dec 17-18."
         }
       ]
     },

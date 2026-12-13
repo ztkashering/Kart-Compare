@@ -104,6 +104,8 @@ Only add a new section when items truly fit none of these.
 43. Cured meats and charcuterie packs (Meat & Board prosciutto, bresaola, soppressata) go to **Deli & Franks**, not Beef & Meat. (Dec 13)
 44. Packaged produce (checked soup greens, pomelo, carrots) stays in **Produce**; salad toppers (Heaven & Earth veggie sticks) go to **Pantry**. (Dec 13)
 45. Cream cheese, including whipped, is sorted with **Cheese** on the site today (rule 14 says Dairy; keep all stores the same until that is changed everywhere at once). (Dec 13)
+46. Peanut butter in a jar goes to **Sauces & Condiments** with the other sandwich spreads; peanut butter bars, cups and puffs stay snacks or candy. (Dec 13)
+47. Getting all of Seasons' specials: its online specials list (/Lakewood/category/specials, pages 1 and 2) only loads more items as you scroll. Scroll each page to the very end before copying, and open each "Case Option" item to see the real case deal. (Dec 13: about 70 items were missed the first time.)
 
 ## Where the code for each rule lives
 
@@ -117,3 +119,4 @@ Only add a new section when items truly fit none of these.
 - Dec 9, 2026: sections split from 12 to 25; about 1,249 items moved.
 - Dec 9, 2026: full hand check of all 1,794 deals; 26 moved; rules file started.
 - Dec 13, 2026: Seasons Dec 13-18 flyer hand-checked; 37 Seasons items set by hand in category_overrides.json; rules 41-45 added.
+- Dec 13, 2026 (later): 73 more Seasons specials found lower on the store's list; 7 more set by hand; rules 46-47 added.
