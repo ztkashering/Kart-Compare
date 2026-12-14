@@ -65,7 +65,7 @@ SAMPLE_TEXT_PATH = SAMPLE_DATA_DIR / "gourmet_glatt_2026-08-20_extracted.txt"
 # and parse_verified_snapshot(). This does NOT touch parse_deals() below
 # — bingo_scraper.py reuses that function directly for its own real PDF
 # extraction, so it needs to keep working on raw PDF text unchanged.
-CONFIRMED_DATES = ("2026-12-06", "2026-12-13")  # "Sale Dates: December 6 - 13, 2026" printed on the flyer
+CONFIRMED_DATES = ("2026-12-13", "2026-12-18")  # "Sale Dates: December 13th - 18th 2026" printed on the flyer
 
 MONTHS = {
     "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6,
