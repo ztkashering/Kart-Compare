@@ -1,6 +1,6 @@
 {
   "about": "When each store's sale runs and when its new flyer has shown up. Kept by hand on every refresh. Times are when the site was checked and the new sale was SEEN (it may have gone up earlier). All times UTC; New York is UTC-5 in December. seen_time_is_rough means only the day is sure.",
-  "updated_at": "2026-12-13T14:30:00Z",
+  "updated_at": "2026-12-14T14:30:00Z",
   "rule": "The day after a store's sale ends (or its last day if the next sale usually starts then), check the store. If the new sale is up, load all of it. If not, check again a few hours later.",
   "stores": {
     "aisle-9": {
@@ -29,12 +29,12 @@
     "gourmet-glatt": {
       "name": "Gourmet Glatt",
       "current_sale": {
-        "start": "2026-12-06",
-        "end": "2026-12-13"
+        "start": "2026-12-13",
+        "end": "2026-12-18"
       },
-      "deal_count": 227,
-      "last_checked": "2026-12-09T14:00:00Z",
-      "usual_pattern": "Sunday to Sunday (flyer dates). Its page may show slightly different dates than the flyer. Last flyer was not up on Dec 3 or Dec 4, and was up by Dec 5 morning.",
+      "deal_count": 134,
+      "last_checked": "2026-12-14T14:15:00Z",
+      "usual_pattern": "Flyer dates now run Sunday to Friday (Dec 13-18). Its page may show slightly different dates than the flyer (page said Dec 12-18). Dec 6-13 flyer was up by Dec 5 morning; Dec 13-18 flyer was seen Dec 14 (not checked earlier). Flyer was 2 pages this week (was 4).",
       "history": [
         {
           "sale_start": "2026-11-28",
@@ -49,6 +49,12 @@
             "2026-12-03T13:45:00Z",
             "2026-12-04T13:45:00Z"
           ]
+        },
+        {
+          "sale_start": "2026-12-13",
+          "sale_end": "2026-12-18",
+          "seen_new_at": "2026-12-14T14:15:00Z",
+          "seen_time_is_rough": true
         }
       ]
     },

@@ -107,6 +107,12 @@ Only add a new section when items truly fit none of these.
 46. Peanut butter in a jar goes to **Sauces & Condiments** with the other sandwich spreads; peanut butter bars, cups and puffs stay snacks or candy. (Dec 13)
 47. Getting all of Seasons' specials: its online specials list (/Lakewood/category/specials, pages 1 and 2) only loads more items as you scroll. Scroll each page to the very end before copying, and open each "Case Option" item to see the real case deal. (Dec 13: about 70 items were missed the first time.)
 
+### Learned Dec 14 (Gourmet Glatt Dec 13-18 flyer)
+48. Ready-to-eat snack cups from the shelf (applesauce cups, fruit cups, jello cups) and canned fruit (mandarins) go to **Canned & Jarred**. (Dec 14)
+49. Matzah (spelt or regular) is a cracker: **Cookies & Crackers**. Filled wafer rolls (Paskesz Flutes) and tea biscuits go there too. (Dec 14)
+50. Follow the flyer's "Frozen" boxes: pancakes, sauteed onions, corn on the cob, knishes and pizza balls listed there are **Frozen**; frozen yogurt is **Ice Cream & Frozen Treats**. (Dec 14)
+51. Take-out from the store counters (hot table cholent, Tuesday main-dish deals, cooked salmon slices, appetizing cutlets, cafe sandwiches, pizzeria pies, grab-n-go salads and yogurt cups) go to **Prepared Foods**; packaged appetizing dips and salads (Schwartz, Golden Taste, Tuv T'aam slaw, hummus platters) go to **Dips, Salads & Sides**. (Dec 14)
+
 ## Where the code for each rule lives
 
 - Rules 2, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25: `FINAL_RULES` in `backend/category_refine.py`.
@@ -120,3 +126,4 @@ Only add a new section when items truly fit none of these.
 - Dec 9, 2026: full hand check of all 1,794 deals; 26 moved; rules file started.
 - Dec 13, 2026: Seasons Dec 13-18 flyer hand-checked; 37 Seasons items set by hand in category_overrides.json; rules 41-45 added.
 - Dec 13, 2026 (later): 73 more Seasons specials found lower on the store's list; 7 more set by hand; rules 46-47 added.
+- Dec 14, 2026: Gourmet Glatt Dec 13-18 flyer hand-checked; 44 Gourmet Glatt items set by hand in category_overrides.json; rules 48-51 added.
