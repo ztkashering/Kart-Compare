@@ -1,6 +1,6 @@
 {
   "about": "When each store's sale runs and when its new flyer has shown up. Kept by hand on every refresh. Times are when the site was checked and the new sale was SEEN (it may have gone up earlier). All times UTC; New York is UTC-5 in December. seen_time_is_rough means only the day is sure.",
-  "updated_at": "2026-12-16T17:30:00Z",
+  "updated_at": "2026-12-16T20:15:00Z",
   "rule": "The day after a store's sale ends (or its last day if the next sale usually starts then), check the store. If the new sale is up, load all of it. If not, check again a few hours later.",
   "stores": {
     "aisle-9": {
@@ -70,8 +70,8 @@
         "end": "2026-12-15"
       },
       "deal_count": 213,
-      "last_checked": "2026-12-16T16:40:00Z",
-      "usual_pattern": "Wednesday to Tuesday. Dec 16: the new list was only partly up (12 items) by late morning; check again in the afternoon.",
+      "last_checked": "2026-12-16T20:15:00Z",
+      "usual_pattern": "Wednesday to Tuesday. Dec 16: the new list went up slowly (12 items late morning, 27 by 3:15 PM ET); check again in the evening.",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -89,9 +89,10 @@
           "sale_end": "2026-12-22",
           "seen_new_at": null,
           "not_up_at": [
-            "2026-12-16T16:40:00Z"
+            "2026-12-16T16:40:00Z",
+            "2026-12-16T20:15:00Z"
           ],
-          "note": "At 14:15 UTC new prices showed (clementines $4.99), but by 16:40 UTC the specials page had only 12 items (last week 213). Treated as not fully posted; not loaded yet. Check again later Dec 16."
+          "note": "At 14:15 UTC new prices showed (clementines $4.99), but by 16:40 UTC the specials page had only 12 items (last week 213). Treated as not fully posted; not loaded yet. Check again later Dec 16. At 20:15 UTC the page had 27 items (new list, still far short of ~213). Still not loaded."
         }
       ]
     },
