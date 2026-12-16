@@ -211,6 +211,17 @@ FINAL_RULES = [
                 r"dinner rolls|sourdough)", re.I), "Bakery", {"Frozen"}),
     # Tovers is a candy brand (licorice ropes and bites), not tomatoes.
     (_rx(r"tovers"), "Candy & Chocolate", None),
+    # Dec 16: hummus, babaganush and dips go with the dips, not meat or pantry.
+    (_rx(r"hummus", r"babaganush", r"baba ?ganoush", r"\bdip\b"), "Dips, Salads & Sides",
+     {"Beef & Meat", "Pantry", "Canned & Jarred", "Sauces & Condiments", "Produce"}),
+    # Dec 16: hand soap is not dairy ("milk and honey") or pantry.
+    (_rx(r"softsoap", r"hand soap"), "Health & Beauty", {"Dairy", "Pantry"}),
+    # Dec 16: plant milks (oat, almond) are drinks, not dairy.
+    (_rx(r"oat milk", r"almond milk", r"almond drink"), "Beverages", {"Dairy"}),
+    # Dec 16: fruit strips and fruit-a-peel are fruit leather: candy aisle.
+    (_rx(r"fruit strips", r"fruit-a-peel"), "Candy & Chocolate", {"Produce"}),
+    # Dec 16: Wissotzky is a tea brand.
+    (_rx(r"wissotzky"), "Beverages", None),
 ]
 
 

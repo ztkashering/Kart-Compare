@@ -113,9 +113,19 @@ Only add a new section when items truly fit none of these.
 50. Follow the flyer's "Frozen" boxes: pancakes, sauteed onions, corn on the cob, knishes and pizza balls listed there are **Frozen**; frozen yogurt is **Ice Cream & Frozen Treats**. (Dec 14)
 51. Take-out from the store counters (hot table cholent, Tuesday main-dish deals, cooked salmon slices, appetizing cutlets, cafe sandwiches, pizzeria pies, grab-n-go salads and yogurt cups) go to **Prepared Foods**; packaged appetizing dips and salads (Schwartz, Golden Taste, Tuv T'aam slaw, hummus platters) go to **Dips, Salads & Sides**. (Dec 14)
 
+### Learned Dec 16 (Kosher West, Nutmeg and Aisle 9, Dec 16-22)
+52. Hummus (Holy Hummus), babaganush and any "dip" (Flaum pickle dip, jalapeno dip) go to **Dips, Salads & Sides**, never Beef & Meat, Pantry or Canned & Jarred. Macaroni salad and beet salad go there too. (Dec 16)
+53. Hand soap (Softsoap), body wash and cough drops (Ricola) go to **Health & Beauty**, even when the name says "milk and honey". Baby wipes go there too. (Dec 16)
+54. Plant milks (Tnuva Alternative oat and almond milk) go to **Beverages**, not Dairy. Oat-milk chocolate cups (7th Heaven) are **Candy & Chocolate**. (Dec 16)
+55. Fruit strips (Kravy) and Fruit-A-Peel are fruit leather: **Candy & Chocolate**, not Produce. Applesauce and cucumbers in brine are **Canned & Jarred**, not Produce. Wissotzky tea is **Beverages**. (Dec 16)
+56. Frozen edamame, mini corn on the cob, diced leek (Beleaves), store-brand pizza (Old Williamsburg), potato knishes and Eggo French toast are **Frozen**, not Pantry or Baking. (Dec 16)
+57. Cereals (Corn Flakes, Rice Krispies, granola) are **Breakfast & Cereal**; granola and protein bars (Oola) are **Chips & Snacks**; saltines, flatbreads and matzos are **Cookies & Crackers**; store bakery brownies, cookies and bilke rolls are **Bakery**. (Dec 16)
+58. Meat counter cuts for cholent (Weissmandel "chulent melt a way", Solomon's raw navel) are **Beef & Meat**; turkey necks are **Chicken**. Sushi rolls (sweet potato avocado roll) are **Fish**. (Dec 16)
+59. Getting all of Kosher West's and Nutmeg's specials: their specials list and section pages miss some sale items. Also search brand and food words (Gevina, tuna, chips, snack, candy and so on) and keep paging each search until a page has no specials. (Dec 16)
+
 ## Where the code for each rule lives
 
-- Rules 2, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25: `FINAL_RULES` in `backend/category_refine.py`.
+- Rules 2, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25, 52-55: `FINAL_RULES` in `backend/category_refine.py`.
 - The word lists in `backend/category_refine.py` (`_P_*`, `_C_*`, `_M_*`, `_D_CHEESE`, `_F_TREATS`, `_H_PAPER`) carry the rest.
 - `backend/category_overrides.json` holds the hand-checked answer for single items (324 items as of Dec 9, 2026).
 
@@ -127,3 +137,4 @@ Only add a new section when items truly fit none of these.
 - Dec 13, 2026: Seasons Dec 13-18 flyer hand-checked; 37 Seasons items set by hand in category_overrides.json; rules 41-45 added.
 - Dec 13, 2026 (later): 73 more Seasons specials found lower on the store's list; 7 more set by hand; rules 46-47 added.
 - Dec 14, 2026: Gourmet Glatt Dec 13-18 flyer hand-checked; 44 Gourmet Glatt items set by hand in category_overrides.json; rules 48-51 added.
+- Dec 16, 2026: Kosher West, Nutmeg and Aisle 9 Dec 16-22 specials hand-checked; 319 new items read, 90 set by hand in category_overrides.json; rules 52-59 added.

@@ -1,17 +1,17 @@
 {
   "about": "When each store's sale runs and when its new flyer has shown up. Kept by hand on every refresh. Times are when the site was checked and the new sale was SEEN (it may have gone up earlier). All times UTC; New York is UTC-5 in December. seen_time_is_rough means only the day is sure.",
-  "updated_at": "2026-12-14T14:30:00Z",
+  "updated_at": "2026-12-16T17:30:00Z",
   "rule": "The day after a store's sale ends (or its last day if the next sale usually starts then), check the store. If the new sale is up, load all of it. If not, check again a few hours later.",
   "stores": {
     "aisle-9": {
       "name": "Aisle 9",
       "current_sale": {
-        "start": "2026-12-09",
-        "end": "2026-12-15"
+        "start": "2026-12-16",
+        "end": "2026-12-22"
       },
-      "deal_count": 153,
-      "last_checked": "2026-12-10T02:30:00Z",
-      "usual_pattern": "Wednesday to Tuesday. New week is up by Wednesday morning.",
+      "deal_count": 118,
+      "last_checked": "2026-12-16T17:30:00Z",
+      "usual_pattern": "Wednesday to Tuesday. New week was up by Wednesday morning (Dec 9 and Dec 16).",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -23,6 +23,11 @@
           "sale_start": "2026-12-09",
           "sale_end": "2026-12-15",
           "seen_new_at": "2026-12-09T14:00:00Z"
+        },
+        {
+          "sale_end": "2026-12-22",
+          "sale_start": "2026-12-16",
+          "seen_new_at": "2026-12-16T16:45:00Z"
         }
       ]
     },
@@ -65,8 +70,8 @@
         "end": "2026-12-15"
       },
       "deal_count": 213,
-      "last_checked": "2026-12-10T02:30:00Z",
-      "usual_pattern": "Wednesday to Tuesday. New week is up by Wednesday morning.",
+      "last_checked": "2026-12-16T16:40:00Z",
+      "usual_pattern": "Wednesday to Tuesday. Dec 16: the new list was only partly up (12 items) by late morning; check again in the afternoon.",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -78,18 +83,27 @@
           "sale_start": "2026-12-09",
           "sale_end": "2026-12-15",
           "seen_new_at": "2026-12-09T14:00:00Z"
+        },
+        {
+          "sale_start": "2026-12-16",
+          "sale_end": "2026-12-22",
+          "seen_new_at": null,
+          "not_up_at": [
+            "2026-12-16T16:40:00Z"
+          ],
+          "note": "At 14:15 UTC new prices showed (clementines $4.99), but by 16:40 UTC the specials page had only 12 items (last week 213). Treated as not fully posted; not loaded yet. Check again later Dec 16."
         }
       ]
     },
     "kosher-west": {
       "name": "Kosher West",
       "current_sale": {
-        "start": "2026-12-09",
-        "end": "2026-12-15"
+        "start": "2026-12-16",
+        "end": "2026-12-22"
       },
-      "deal_count": 476,
-      "last_checked": "2026-12-10T02:30:00Z",
-      "usual_pattern": "Wednesday to Tuesday. New week is up by Wednesday morning.",
+      "deal_count": 337,
+      "last_checked": "2026-12-16T17:30:00Z",
+      "usual_pattern": "Wednesday to Tuesday. New week was up by Wednesday morning (Dec 9 and Dec 16).",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -101,6 +115,12 @@
           "sale_start": "2026-12-09",
           "sale_end": "2026-12-15",
           "seen_new_at": "2026-12-09T14:00:00Z"
+        },
+        {
+          "sale_end": "2026-12-22",
+          "sale_start": "2026-12-16",
+          "seen_new_at": "2026-12-16T14:15:00Z",
+          "note": "337 specials: the specials list and sections missed some items; brand and word searches found 73 more."
         }
       ]
     },
@@ -138,12 +158,12 @@
     "nutmeg": {
       "name": "Nutmeg",
       "current_sale": {
-        "start": "2026-12-09",
-        "end": "2026-12-15"
+        "start": "2026-12-16",
+        "end": "2026-12-22"
       },
-      "deal_count": 479,
-      "last_checked": "2026-12-10T02:30:00Z",
-      "usual_pattern": "Wednesday to Tuesday. New week is up by Wednesday morning.",
+      "deal_count": 433,
+      "last_checked": "2026-12-16T17:30:00Z",
+      "usual_pattern": "Wednesday to Tuesday. New week was up by Wednesday morning (Dec 9 and Dec 16).",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -155,6 +175,12 @@
           "sale_start": "2026-12-09",
           "sale_end": "2026-12-15",
           "seen_new_at": "2026-12-09T14:00:00Z"
+        },
+        {
+          "sale_end": "2026-12-22",
+          "sale_start": "2026-12-16",
+          "seen_new_at": "2026-12-16T14:15:00Z",
+          "note": "433 specials: specials list 214, sections added 180, searches added 39."
         }
       ]
     },
