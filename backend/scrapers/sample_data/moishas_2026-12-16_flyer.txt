@@ -1,0 +1,167 @@
+# Moisha's Supermarket Howell (4861 US-9, Howell, NJ 07731) weekly flyer.
+# Source: howell.moishas.com/specials/ -> "howell-flyer-2026-12-16"
+# (2 pages, read in full, zoomed in, on 2026-12-17 ~14:15 UTC). The page
+# says "Sale prices Dec 16 - 22, 2026"; the flyer says "Sale prices valid
+# 12.16.26 - 12.22.26, Howell location only".
+# Regular prices: this flyer prints no "Reg" prices, so every line is the
+# sale price only.
+# Left out on purpose: Chesky's Rye Bread (flyer says "Everyday Low Price,
+# not on sale"), tulips (flowers, not groceries) and the free Binah
+# magazine offer (not a grocery deal).
+# "Buy the case" prices are for the whole case, as the flyer prints them.
+# For grocery items that show both a single price and a case or box price
+# (Elite Snap, Lieber's Honey BBQ chips, Lieber's Mini Wow's cookies) the
+# single-item price is kept.
+# Format: name|||price|||category|||date_from|||date_to[|||regular]
+#   price: "$6.99", "$2.59/lb" or "2/$1.00" (2 for $1.00)
+# --- Page 1: Chesky's bakery, pizza, sushi ---
+Chesky's Frozen Chocolate Chip Cookies 24ct|||$5.99|||Bakery|||2026-12-16|||2026-12-22
+Chesky's Sprinkle Cookies|||$6.99|||Bakery|||2026-12-16|||2026-12-22
+Pizza Lunch Special 2 Slices and French Fries (Mon-Thu, 11am-4pm)|||$6.99|||Prepared Foods|||2026-12-16|||2026-12-22
+Simply Sushi Cucumber Roll (Buy 2 Get 1 Free)|||$6.95|||Fish|||2026-12-16|||2026-12-22
+Simply Sushi Avocado Roll (Buy 2 Get 1 Free)|||$7.95|||Fish|||2026-12-16|||2026-12-22
+Simply Sushi Spicy Tuna Avocado Roll (Buy 2 Get 1 Free)|||$8.95|||Fish|||2026-12-16|||2026-12-22
+Simply Sushi White Dragon Roll (Buy 2 Get 1 Free)|||$15.95|||Fish|||2026-12-16|||2026-12-22
+Simply Sushi Small Sushi Platter|||$49.95|||Fish|||2026-12-16|||2026-12-22
+# --- Page 1: The Catch (fish) ---
+Salmon Fillet Whole Side|||$8.99/lb|||Fish|||2026-12-16|||2026-12-22
+Breaded Flounder|||$7.99/lb|||Fish|||2026-12-16|||2026-12-22
+Ready to Bake Sesame Teriyaki Salmon|||$11.99/lb|||Fish|||2026-12-16|||2026-12-22
+# --- Page 1: Prime Gourmet, Meal Mart ---
+Prime Gourmet Mushroom Dip 7oz|||$3.49|||Dips, Salads & Sides|||2026-12-16|||2026-12-22
+Prime Gourmet American Matbucha 7oz|||$3.49|||Dips, Salads & Sides|||2026-12-16|||2026-12-22
+Prime Gourmet Creamed Olives 7oz|||$3.49|||Dips, Salads & Sides|||2026-12-16|||2026-12-22
+Prime Gourmet Health Salad 14oz|||$3.99|||Dips, Salads & Sides|||2026-12-16|||2026-12-22
+Prime Gourmet Sweet Chili Baby Chicken|||$12.49/lb|||Prepared Foods|||2026-12-16|||2026-12-22
+Meal Mart Salami|||$9.99/lb|||Deli & Franks|||2026-12-16|||2026-12-22
+# --- Page 1: household ---
+Kitchen Selection Gallon Size Food Storage Bags 75ct|||$1.29|||Paper & Plastic|||2026-12-16|||2026-12-22
+Simcha Collection Dinner Napkins 100ct|||$1.59|||Paper & Plastic|||2026-12-16|||2026-12-22
+Ecopure Paper Ripple Wall Hot Cups with Lids 16oz 20pk|||$1.99|||Paper & Plastic|||2026-12-16|||2026-12-22
+# --- Page 1: buy the case ---
+Cuisine 12oz White Plastic Bowls (Case of 800, 8x100ct)|||$13.99|||Paper & Plastic|||2026-12-16|||2026-12-22
+# --- Page 1: The Choco Shoppe ---
+Choco Shoppe 5 Section Candy Platter 22oz|||$19.99|||Candy & Chocolate|||2026-12-16|||2026-12-22
+Choco Shoppe 7 Section Nut and Chocolate Platter 19.7oz|||$29.99|||Candy & Chocolate|||2026-12-16|||2026-12-22
+# --- Page 1: produce ---
+Blossom Checked Romaine 4oz|||$5.99|||Produce|||2026-12-16|||2026-12-22
+Salad Mate Lemon Garlic Dressing 12oz|||$3.99|||Sauces & Condiments|||2026-12-16|||2026-12-22
+Beetology Whole Beets 17.6oz|||$0.99|||Produce|||2026-12-16|||2026-12-22
+Oranges Size 113|||4/$1.00|||Produce|||2026-12-16|||2026-12-22
+Jumbo Green Grapes|||$2.49/lb|||Produce|||2026-12-16|||2026-12-22
+Loose Beets|||$0.59/lb|||Produce|||2026-12-16|||2026-12-22
+Hot House Cucumbers|||2/$1.00|||Produce|||2026-12-16|||2026-12-22
+Cello Onions 3lb|||2/$3.00|||Produce|||2026-12-16|||2026-12-22
+# --- Page 1: meat department ---
+David Elliot Chicken Legs|||$2.29/lb|||Chicken|||2026-12-16|||2026-12-22
+David Elliot Chicken Cutlets|||$5.99/lb|||Chicken|||2026-12-16|||2026-12-22
+KJ Dark Chicken Cutlets (Family Pack)|||$5.99/lb|||Chicken|||2026-12-16|||2026-12-22
+KJ Chicken Cutlets (Family Pack)|||$6.49/lb|||Chicken|||2026-12-16|||2026-12-22
+KJ Dark Chicken Capons|||$5.99/lb|||Chicken|||2026-12-16|||2026-12-22
+KJ Lean Chicken Legs (Family Pack)|||$3.99/lb|||Chicken|||2026-12-16|||2026-12-22
+Marvid-Hisachdus Whole, 1/4 & 1/8 Piece Chicken (Small-Medium)|||$2.79/lb|||Chicken|||2026-12-16|||2026-12-22
+Marvid-Hisachdus Chicken Thighs (Family Pack)|||$2.69/lb|||Chicken|||2026-12-16|||2026-12-22
+Marvid-Hisachdus Chicken Drumsticks (Family Pack)|||$3.19/lb|||Chicken|||2026-12-16|||2026-12-22
+Marvid-Hisachdus Lean Chicken Cutlets (Family Pack)|||$7.99/lb|||Chicken|||2026-12-16|||2026-12-22
+Marvid-Hisachdus Turkey Wings (Family Pack)|||$0.99/lb|||Chicken|||2026-12-16|||2026-12-22
+Weissmandl Chicken Cutlets (Family Pack)|||$5.99/lb|||Chicken|||2026-12-16|||2026-12-22
+Weissmandl Chicken Legs (Family Pack)|||$2.39/lb|||Chicken|||2026-12-16|||2026-12-22
+Marvid-Hisachdus or Weissmandl Chicken Wings (Family Pack)|||$1.99/lb|||Chicken|||2026-12-16|||2026-12-22
+Marvid-Hisachdus or Weissmandl Chicken Bones (Family Pack)|||$1.19/lb|||Chicken|||2026-12-16|||2026-12-22
+Tevya's Ranch Top of the Rib Roast Grain Finished|||$6.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Tevya's Ranch Classic Cholent Meat Grain Finished|||$6.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Tevya's Ranch Pepper Steak Grain Finished|||$8.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Tevya's Ranch Delmonico Club Roast Grain Finished|||$9.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Tevya's Ranch Shabbos Meat (Middle Chuck) Grain Finished|||$8.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Tevya's Ranch Mixed Grind Beef + Chicken|||$3.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Tevya's Ranch French Roast Grain Finished|||$23.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Tevya's Ranch Strip Steak Grain Finished|||$24.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Tevya's Ranch Cholent Melt Away Natural Pasture|||$13.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Tevya's Ranch Black Angus 1st Cut Brisket Grain Finished|||$10.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Tevya's Ranch Oyster Steak|||$19.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Weissmandl Pickled Corned Beef (2nd Cut Brisket), Oven Ready|||$10.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Weissmandl Pastrami (2nd Cut Brisket), Oven Ready|||$10.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Weissmandl Cholent Pastrami, Oven Ready|||$9.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Weissmandl Pickled Dark Chicken Roast, Oven Ready|||$5.99/lb|||Chicken|||2026-12-16|||2026-12-22
+Weissmandl Pastrami Dark Chicken Roast, Oven Ready|||$5.99/lb|||Chicken|||2026-12-16|||2026-12-22
+Weissmandl Marinated Baby Chicken Shawarma, Oven Ready|||$6.99/lb|||Chicken|||2026-12-16|||2026-12-22
+Weissmandl Breaded Dark Chicken Cutlets, Oven Ready|||$7.99/lb|||Chicken|||2026-12-16|||2026-12-22
+Weissmandl Marinated Beef Jerky (Assorted Varieties), Oven Ready|||$9.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Weissmandl Pepper Crusted Delmonico Club Roast, Oven Ready|||$11.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+Weissmandl Marinated Boneless BBQ Ribs, Oven Ready|||$15.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+KJ Cornflake Coated Chicken Fingers, Oven Ready|||$7.99/lb|||Chicken|||2026-12-16|||2026-12-22
+Marinated Chicken Wings (Assorted Varieties), Oven Ready|||$1.99/lb|||Chicken|||2026-12-16|||2026-12-22
+BYL French Roast|||$24.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+BYL Delmonico Club Roast|||$16.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+BYL Club Steak (Family Pack)|||$17.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+BYL Shabbos Meat (Middle Chuck)|||$15.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+BYL Chuck Eye Roast|||$15.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+BYL 1st Cut Brisket|||$10.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+BYL 2nd Cut Brisket|||$18.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+BYL Pickled Corned Beef (Deckle)|||$10.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+BYL Pastrami (Deckle)|||$11.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+BYL Marinated London Broil|||$11.99/lb|||Beef & Meat|||2026-12-16|||2026-12-22
+# --- Page 2: grocery ---
+Mehadrin Yogurt or Leben Drops 1oz|||$2.99|||Candy & Chocolate|||2026-12-16|||2026-12-22
+Glicks Canola Oil 96oz|||$6.49|||Pantry|||2026-12-16|||2026-12-22
+Ko-Sure Hot Cocoa Packets Original (Dairy)|||$4.39|||Beverages|||2026-12-16|||2026-12-22
+Imagine Soups Chicken or Vegetable, Original or Low Sodium 32oz|||$2.79|||Pantry|||2026-12-16|||2026-12-22
+Kelloggs Crispix 18oz|||$5.99|||Breakfast & Cereal|||2026-12-16|||2026-12-22
+Lieber's Honey 32oz|||$5.49|||Sauces & Condiments|||2026-12-16|||2026-12-22
+Lieber's Cut Hearts of Palm 14oz|||$0.99|||Canned & Jarred|||2026-12-16|||2026-12-22
+Tuscanini Tomato Paste 7.05oz|||2/$3.00|||Sauces & Condiments|||2026-12-16|||2026-12-22
+Frank's Hot Sauce 12oz|||$2.69|||Sauces & Condiments|||2026-12-16|||2026-12-22
+Lieber's Sweet Chili Sauce 15oz|||$2.99|||Sauces & Condiments|||2026-12-16|||2026-12-22
+Shwartz Mandarins Whole or Broken 11oz|||$0.79|||Canned & Jarred|||2026-12-16|||2026-12-22
+Glicks All Purpose Flour 5lb|||$2.39|||Baking|||2026-12-16|||2026-12-22
+Red Star Yeast Dry or Active 3 Pack|||2/$3.00|||Baking|||2026-12-16|||2026-12-22
+Chasadim Avocado Oil Spray 5oz|||$3.49|||Pantry|||2026-12-16|||2026-12-22
+Bakol Silan 100% Date Syrup Squeeze Bottle 14.11oz|||$2.99|||Sauces & Condiments|||2026-12-16|||2026-12-22
+Paskesz Bread Sticks Original, Pizza or Garlic 4.41oz|||$1.79|||Cookies & Crackers|||2026-12-16|||2026-12-22
+Tuscanini Olive Pouches Original, Spicy or Garlic 1oz|||$0.79|||Canned & Jarred|||2026-12-16|||2026-12-22
+Kemach Matzo Ball Mix 4.5oz|||$0.99|||Pantry|||2026-12-16|||2026-12-22
+Paskesz Simply Saltines Original, Unsalted or Whole Wheat 8.8oz|||$2.29|||Cookies & Crackers|||2026-12-16|||2026-12-22
+Pardes Viennese Crunch 10oz|||$7.99|||Candy & Chocolate|||2026-12-16|||2026-12-22
+Gefen Popcorners Kettle or Sea Salt 5oz|||$1.99|||Chips & Snacks|||2026-12-16|||2026-12-22
+Gusto Corn Puffs 3oz|||$1.39|||Chips & Snacks|||2026-12-16|||2026-12-22
+Shufra Snow Flakes 5.82oz|||$2.79|||Chips & Snacks|||2026-12-16|||2026-12-22
+Haddar 40 Pack Coated Wafers|||$5.49|||Cookies & Crackers|||2026-12-16|||2026-12-22
+Haddar Fruit Bars Strawberry, Raspberry, Mango or Pink Lemonade 10pk|||$2.99|||Candy & Chocolate|||2026-12-16|||2026-12-22
+Elite Snap Chocolate Bar|||$0.99|||Candy & Chocolate|||2026-12-16|||2026-12-22
+Paskesz Mini Chocolates Smirk or Whip De Do 8.8-9.1oz|||$6.49|||Candy & Chocolate|||2026-12-16|||2026-12-22
+Gushers Assorted 20pk|||$6.99|||Candy & Chocolate|||2026-12-16|||2026-12-22
+Shwartz Salt Water Taffy 6oz|||$1.79|||Candy & Chocolate|||2026-12-16|||2026-12-22
+Oneg Marshmallows Original or Mini 5oz|||$1.89|||Candy & Chocolate|||2026-12-16|||2026-12-22
+Snack Delight Marshmallow Bars|||$3.79|||Chips & Snacks|||2026-12-16|||2026-12-22
+Snack Factory Pretzel Crisps 1oz 10pk|||$6.99|||Chips & Snacks|||2026-12-16|||2026-12-22
+Lieber's Honey BBQ Potato Chips 3/4oz|||$0.33|||Chips & Snacks|||2026-12-16|||2026-12-22
+Lieber's Mini Wow's Chocolate Chip Cookies|||3/$1.00|||Cookies & Crackers|||2026-12-16|||2026-12-22
+Shufra Lolly Pops Assorted, Cherry Hearts or Rainbow 10oz|||$2.29|||Candy & Chocolate|||2026-12-16|||2026-12-22
+# --- Page 2: frozen ---
+Macabee Mozzarella Sticks 24oz|||$8.99|||Frozen|||2026-12-16|||2026-12-22
+Mount Ridge Pizza Squares Original or Garlic 11oz|||$3.49|||Frozen|||2026-12-16|||2026-12-22
+Tuscanini Classico Pizza 14.1oz|||$3.79|||Frozen|||2026-12-16|||2026-12-22
+Golden Flow Acai 14.11oz|||$3.99|||Frozen|||2026-12-16|||2026-12-22
+Mazors Mini Puff Pastry Dough 36ct|||$6.99|||Frozen|||2026-12-16|||2026-12-22
+Seapoint Edamame Shelled, In Pods or Lightly Salted 12-14oz|||$2.29|||Frozen|||2026-12-16|||2026-12-22
+Beleaves Super Sweet Corn on the Cob 21.17oz|||$5.99|||Frozen|||2026-12-16|||2026-12-22
+KJ Pretzel Chicken Tenders 1.5lb|||$9.99|||Frozen|||2026-12-16|||2026-12-22
+Pardes Farms Cauliflower or Broccoli Florets 24oz|||$3.99|||Frozen|||2026-12-16|||2026-12-22
+Beleaves Veggie Burgers All Varieties|||$4.99|||Frozen|||2026-12-16|||2026-12-22
+Meal Mart Franks in Blankets 12pk|||$6.99|||Frozen|||2026-12-16|||2026-12-22
+Upstream Breaded Tilapia 14oz|||$4.99|||Frozen|||2026-12-16|||2026-12-22
+Ungers Gefilte Fish Twin Pack 32oz|||$9.99|||Fish|||2026-12-16|||2026-12-22
+Klein's American Sticks 12pk|||$4.49|||Ice Cream & Frozen Treats|||2026-12-16|||2026-12-22
+Strauss Fantasia Vanilla/Mocha or Chocolate/Vanilla 900ml|||$9.99|||Ice Cream & Frozen Treats|||2026-12-16|||2026-12-22
+# --- Page 2: fridge ---
+Haolam String Cheese 8oz|||$3.99|||Cheese|||2026-12-16|||2026-12-22
+Tuv Taam Olive Spread 7.5oz|||$2.99|||Dips, Salads & Sides|||2026-12-16|||2026-12-22
+Sonny & Joes Just Hummos 10oz|||$2.49|||Dips, Salads & Sides|||2026-12-16|||2026-12-22
+Golden Taste Chick Peas 12oz|||2/$3.00|||Dips, Salads & Sides|||2026-12-16|||2026-12-22
+Amstelveider Sliced Cheeses Gouda, Goat, Edam, Pepper Jack, Muenster or Smoked Gouda 4.4-5.29oz|||$3.99|||Cheese|||2026-12-16|||2026-12-22
+Mehadrin Kripsy Yogurts All Flavors 5.3oz|||4/$5.00|||Dairy|||2026-12-16|||2026-12-22
+Mehadrin Blendz Yogurts Coffee, Strawberry or Vanilla 8pk|||$3.49|||Dairy|||2026-12-16|||2026-12-22
+Haolam Sliced Muenster with Orange Rind 6oz|||$2.99|||Cheese|||2026-12-16|||2026-12-22
+Bubbies Kosher Dill Pickles 33oz|||$6.49|||Canned & Jarred|||2026-12-16|||2026-12-22
+Meal Mart Beef Franks 12oz|||$5.69|||Deli & Franks|||2026-12-16|||2026-12-22
+KJ Turkey Roll 6oz|||$3.49|||Deli & Franks|||2026-12-16|||2026-12-22
