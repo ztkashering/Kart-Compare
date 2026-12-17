@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "kartcompare-shell-2026-12-16-164409";
+const CACHE_NAME = "kartcompare-shell-2026-12-17-141943";
 const SHELL_FILES = ["index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (event) => {

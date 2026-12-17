@@ -138,3 +138,4 @@ Only add a new section when items truly fit none of these.
 - Dec 13, 2026 (later): 73 more Seasons specials found lower on the store's list; 7 more set by hand; rules 46-47 added.
 - Dec 14, 2026: Gourmet Glatt Dec 13-18 flyer hand-checked; 44 Gourmet Glatt items set by hand in category_overrides.json; rules 48-51 added.
 - Dec 16, 2026: Kosher West, Nutmeg and Aisle 9 Dec 16-22 specials hand-checked; 319 new items read, 90 set by hand in category_overrides.json; rules 52-59 added.
+- Dec 17, 2026: Moisha's Dec 16-22 flyer read in full and hand-checked; 140 items, every section set by hand from the flyer's boxes; nothing needed moving.
