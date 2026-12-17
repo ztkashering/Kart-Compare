@@ -299,9 +299,8 @@ STORE_META = {
             "Marketplace), the Howell store only. Prices and dates are read "
             "straight off the store's own weekly flyer. Most items show the "
             "sale price only; where the flyer gives a regular price, it is "
-            "shown too. Meat department prices "
-            "run Wednesday to Tuesday; everything else Thursday to "
-            "Wednesday. The whole store is under the KCL."
+            "shown too. The sale runs Wednesday to Tuesday. The whole "
+            "store is under the KCL."
         ),
     },
 }
