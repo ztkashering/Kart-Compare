@@ -1,6 +1,6 @@
 {
   "about": "When each store's sale runs and when its new flyer has shown up. Kept by hand on every refresh. Times are when the site was checked and the new sale was SEEN (it may have gone up earlier). All times UTC; New York is UTC-5 in December. seen_time_is_rough means only the day is sure.",
-  "updated_at": "2026-12-17T14:15:00Z",
+  "updated_at": "2026-12-18T00:20:00Z",
   "rule": "The day after a store's sale ends (or its last day if the next sale usually starts then), check the store. If the new sale is up, load all of it. If not, check again a few hours later.",
   "stores": {
     "aisle-9": {
@@ -70,8 +70,8 @@
         "end": "2026-12-15"
       },
       "deal_count": 213,
-      "last_checked": "2026-12-17T14:15:00Z",
-      "usual_pattern": "Wednesday to Tuesday. Dec 16: the new list went up slowly (12 items late morning, 27 at 3:15 PM ET, 43 at 7:15 PM ET, 48 at 9:15 AM ET Dec 17); keep checking until it looks full (about 200 items).",
+      "last_checked": "2026-12-18T00:20:00Z",
+      "usual_pattern": "Wednesday to Tuesday. Dec 16: the new list went up slowly (12 items late morning, 27 at 3:15 PM ET, 43 at 7:15 PM ET, 48 at 9:15 AM ET Dec 17, 70 at 12:20 PM ET Dec 17, 112 at 3:15 PM ET Dec 17, about 116 at 7:20 PM ET Dec 17); keep checking until it looks full (about 200 items).",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -92,9 +92,12 @@
             "2026-12-16T16:40:00Z",
             "2026-12-16T20:15:00Z",
             "2026-12-17T00:15:00Z",
-            "2026-12-17T14:15:00Z"
+            "2026-12-17T14:15:00Z",
+            "2026-12-17T17:20:00Z",
+            "2026-12-17T20:15:00Z",
+            "2026-12-18T00:20:00Z"
           ],
-          "note": "At 14:15 UTC new prices showed (clementines $4.99), but by 16:40 UTC the specials page had only 12 items (last week 213). Treated as not fully posted; not loaded yet. Check again later Dec 16. At 20:15 UTC the page had 27 items (new list, still far short of ~213). Still not loaded. At 00:15 UTC Dec 17 the page had 43 items, still growing. Still not loaded. At 14:15 UTC Dec 17 the page had 48 items, still far short. Still not loaded."
+          "note": "At 14:15 UTC new prices showed (clementines $4.99), but by 16:40 UTC the specials page had only 12 items (last week 213). Treated as not fully posted; not loaded yet. Check again later Dec 16. At 20:15 UTC the page had 27 items (new list, still far short of ~213). Still not loaded. At 00:15 UTC Dec 17 the page had 43 items, still growing. Still not loaded. At 14:15 UTC Dec 17 the page had 48 items, still far short. Still not loaded. At 17:20 UTC Dec 17 the page had 70 items (list ends there), still far short. Still not loaded. At 20:15 UTC Dec 17 the page had 112 items (list ends there), still growing and about half of last week. Still not loaded. At 00:20 UTC Dec 18 the page had about 116 items (list ends there; only 4 new in 4 hours: Frosted Flakes and 3 Mashke sodas). Growth has slowed. Still well short of last week, so not loaded. If the count is still about the same on the next morning check, treat it as the full sale and load it."
         }
       ]
     },

@@ -75,7 +75,7 @@ Apple charges $99/year just to be allowed to publish on the App Store — mandat
 
 ## Analytics — one signup away from working
 
-A GoatCounter script tag is already wired into every page (`build_site.py`'s `ANALYTICS_SNIPPET`) — it's free forever for a site this size, doesn't track individuals, and needs no cookie-consent banner. Right now it's switched off (the site code is blank, so nothing is sent). To turn it on:
+A GoatCounter script tag is already wired into every page (`build_site.py`'s `ANALYTICS_SNIPPET`) — it's free forever for a site this size, doesn't track individuals, and needs no cookie-consent banner. It's switched on with the site code `practicer247`; counts are at https://practicer247.goatcounter.com. To change the code:
 
 1. Go to https://www.goatcounter.com and click "Sign up" (free, no credit card).
 2. Pick a site code (e.g. `kartcompare`) — that becomes your dashboard URL.
