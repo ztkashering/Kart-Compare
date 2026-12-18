@@ -89,7 +89,7 @@ CONTACT_EMAIL = "practicer247@gmail.com"
 # To turn it on: sign up free at https://www.goatcounter.com, pick a site
 # code (the "xxx" in xxx.goatcounter.com) and put it between the quotes
 # below, then rebuild. Left empty, no counter code is added to the pages.
-GOATCOUNTER_CODE = ""
+GOATCOUNTER_CODE = "practicer247"
 
 # Report-button "instant alert" wiring (2026-08-09): tapping the report
 # button on a deal card posts silently in the background to Web3Forms, a
