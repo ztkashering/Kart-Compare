@@ -123,6 +123,12 @@ Only add a new section when items truly fit none of these.
 58. Meat counter cuts for cholent (Weissmandel "chulent melt a way", Solomon's raw navel) are **Beef & Meat**; turkey necks are **Chicken**. Sushi rolls (sweet potato avocado roll) are **Fish**. (Dec 16)
 59. Getting all of Kosher West's and Nutmeg's specials: their specials list and section pages miss some sale items. Also search brand and food words (Gevina, tuna, chips, snack, candy and so on) and keep paging each search until a page has no specials. (Dec 16)
 
+### Learned Dec 20 (Gourmet Glatt Dec 20-25 flyer)
+60. Cake mix (Bakers Choice) is **Baking**; refrigerated pudding cups (Mehadrin Puddings 4 pack) are **Dairy**; Krembo is **Candy & Chocolate**; instant hot chocolate is **Beverages**; Honey Buzzers is **Breakfast & Cereal**. (Dec 20)
+61. Everything in the flyer's Frozen boxes goes to **Frozen** even when the name sounds fresh: broccoli florets, mixed vegetables, butternut squash, fish sticks, gefilte fish loaf, falafel balls, potato knishes, thin crust pizza. Ice pops (Klein's Twinny Pops) go to **Ice Cream & Frozen Treats**. (Dec 20)
+62. Every sushi roll is **Fish**, whatever its name (Sweet Potato Roll, Yummy Roll). Cafe drinks, sandwiches and grab-n-go cups at the store counters (Bread & Butter latte, Green Bowl) are **Prepared Foods**. Take-out matzo balls are **Prepared Foods**. (Dec 20)
+63. Packaged pastrami and corned beef (Meal Mart, Solomon's) are **Deli & Franks**, never Beef & Meat. Store-counter salads (Schwartz health salad, red potato salad) and Sonny & Joe's dips are **Dips, Salads & Sides**. (Dec 20)
+
 ## Where the code for each rule lives
 
 - Rules 2, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25, 52-55: `FINAL_RULES` in `backend/category_refine.py`.
@@ -140,3 +146,4 @@ Only add a new section when items truly fit none of these.
 - Dec 16, 2026: Kosher West, Nutmeg and Aisle 9 Dec 16-22 specials hand-checked; 319 new items read, 90 set by hand in category_overrides.json; rules 52-59 added.
 - Dec 17, 2026: Moisha's Dec 16-22 flyer read in full and hand-checked; 140 items, every section set by hand from the flyer's boxes; nothing needed moving.
 - Dec 18, 2026: Kosher Village Dec 16-22 specials read in full (121 items, list stopped growing) and hand-checked; every item already in the right section; nothing moved. Two produce items priced per pound are marked "(per lb)" in the name.
+- Dec 20, 2026: Gourmet Glatt Dec 20-25 flyer read in full (133 items) and hand-checked; 36 items set by hand in category_overrides.json; rules 60-63 added. Seasons Dec 20-25 flyer emailed but its online list not changed yet, so not loaded.

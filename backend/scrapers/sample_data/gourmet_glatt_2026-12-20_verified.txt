@@ -1,0 +1,163 @@
+# Gourmet Glatt Lakewood weekly circular, transcribed by hand from the store's own PDF (image-only, read by zoomed screenshots).
+# Source page: https://gourmetglatt.com/lakewood-njersey/specials ("View PDF")
+# Source PDF: https://original-spirit-21301a9357.media.strapiapp.com/Lakewood_2026_12_19_merged_0d535fbe36.pdf
+# Printed sale dates: December 20 - 25, 2026 (page 1: "Sale Dates: December 20th - 25th 2026", "Sales start Sunday, December 20"; page 2 the same).
+# The website's specials page says "Valid December 19 - December 25" instead.
+# PDF has 2 pages (viewer shows "/ 2"), "Weekly" and "Specials". Seen posted Dec 20, 2026 ~14:15 UTC (first check after the old sale ended Fri Dec 18).
+# No regular/"was" prices are printed, so the third field is empty on every line.
+# Left out: store addresses/hours, "limit N per family" notes, banners (Madison open until midnight Wednesdays, Instacart QR code,
+#   kiddush ordering phone line, cake-order email, free delivery note) - none are priced items.
+# Location-only items are marked (Madison only), (Jackson only), (Seagull & Jackson), (Madison & Jackson only) as printed.
+# Sushi box also says "All rolls & platters buy 2 get third free! Free item must be of equal or lesser value."
+# --- Page 1: Buys of the Week ---
+Coca-Cola Sodas, All Varieties, 2 Liter ||| $1.89 |||
+Simply Lev Canola Oil, 96 Oz ||| $6.79 |||
+Similac Lamehadrin, 24.7 Oz ||| $9.99 |||
+Simply Lev Chulent Mix or Navy Beans, 16 Oz ||| $0.89 |||
+Strauss Mocha Krembo, 8 Pack ||| $3.89 |||
+Streit's Whole Wheat Matzo, Lightly Salted or Everything, 11 Oz ||| $2.99 |||
+Unger's Mayo, Original or Light, 30 Oz ||| $3.89 |||
+Gefen Pasta, Except Spaghetti, Angel Hair or Orzo, 16 Oz ||| 5 for $6.00 |||
+Unger's Honey Buzzers, 30 Oz ||| $6.49 |||
+Bakers Choice Sifted White Spelt Flour, 6 Lb ||| $11.99 |||
+Gefen Instant Hot Chocolate, 21 Oz ||| $5.49 |||
+Cuisine 12 Oz Soup Bowls, 100 Pack ||| $1.59 |||
+# --- Page 1: Grocery Sales ---
+Simply Lev Barley, 16 Oz ||| $0.79 |||
+Quality Choice Whole Wheat Croutons, Caesar or Onion Garlic, 15 Oz ||| $5.49 |||
+Gefen Corn Flake Crumbs, 12 Oz ||| $2.59 |||
+Unger's Mushrooms, Stems & Pieces, 8 Oz ||| 3 for $5.00 |||
+Gefen Dill Gherkins, 24.3 Oz ||| $2.49 |||
+Gefen Canola Spray, 14 Oz ||| $3.49 |||
+Gefen Olives, Sliced or Pitted, 16-18.5 Oz ||| $5.49 |||
+Gefen Sweet & Sour Duck Sauce, 40 Oz ||| $3.79 |||
+Bakers Choice Cake Mix, Chocolate or Vanilla, 16 Oz ||| $3.49 |||
+Glick's Classic Marinara or Pizza Sauce, Large Size, 24 Oz ||| 2 for $3.00 |||
+Achdut Tahini, 16 Oz ||| $3.49 |||
+Glick's Ketchup, Family Size, 64 Oz ||| $2.99 |||
+Near East Rice Pilaf or Couscous, Garlic Herb or Spanish Rice, Roasted Garlic in Olive Oil Couscous, 6.8-6.75 Oz ||| 3 for $5.00 |||
+Lieber's Smooth Peanut Butter, 18 Oz ||| $2.49 |||
+Gefen Applesauce Pouches, 4 Pack ||| $3.49 |||
+Lieber's Bread or Panko Crumbs, All Varieties, 8-15 Oz ||| $1.79 |||
+Lieber's Sweet & Sour Duck Sauce, 28 Oz ||| $2.79 |||
+Gefen Yellow Mustard, 16 Oz ||| $0.99 |||
+Gefen Spicy Brown or Deli Mustard, 12 Oz ||| $1.29 |||
+Kedem Whole Wheat Crackers, All Varieties, 8.8 Oz ||| $2.19 |||
+Shibolim Whole Wheat Crisp Snax, 6 Oz ||| $1.79 |||
+# --- Page 1: Refrigerated Super Sales ---
+Ha'olam American Cheese, 3 Lb, 108 Slices ||| $12.99 |||
+Gevina Greek Yogurt, All Varieties, 5.3 Oz ||| $0.99 |||
+Mehadrin Puddings, 4 Pack ||| $3.79 |||
+Norman's Greek Pro Yogurts, 5.3 Oz ||| 4 for $5.00 |||
+Meal Mart Premium Pastrami, 6 Oz ||| $5.49 |||
+Solomon's Beef Franks, 40 Oz ||| $16.99 |||
+# --- Page 1: Refrigerated Specials ---
+Ha'olam Fancy Shredded Cheddar Mozzarella, 8 Oz ||| $3.29 |||
+Golden Taste Sour Pickles, Original or Half Sour, Family Size, 48 Oz ||| $3.99 |||
+Sonny & Joe's Dips or Salads, 7 Oz ||| $2.79 |||
+Holy Hummus, All Varieties, 10 Oz ||| $2.89 |||
+Solomon's Corned Beef, All Varieties, 6 Oz ||| $5.99 |||
+Meal Mart Sliced Salami or Bologna, 6 Oz ||| $3.99 |||
+Meal Mart Dinner Franks, 14 Oz ||| $5.99 |||
+Tirat Z'vi Sliced Turkey, Assorted, 5 Oz ||| $2.29 |||
+# --- Page 1: Frozen Super Sales ---
+Tuscanini Thin Crust Pizza, 8.3 Oz ||| $2.79 |||
+Macabee Pizza Bagels, 6 Pack ||| $2.99 |||
+Frankel's Cheese or Potato Blintzes, 12 Oz ||| $3.99 |||
+KJ Chicken Nuggets, 32 Oz ||| $10.99 |||
+Kosherific Fish Sticks, 25 Oz ||| $5.79 |||
+Beleaves Broccoli Florets, 24 Oz ||| $4.99 |||
+# --- Page 1: Frozen Specials ---
+B'gan Breaded Cauliflower, 24 Oz ||| $7.49 |||
+Golden Flow Mixed Vegetables, 16 Oz ||| $1.79 |||
+Yerek Butternut Squash, 16 Oz ||| 3 for $5.00 |||
+Meal Mart Potato Knishes, 48 Oz ||| $8.49 |||
+Broadway J2 Falafel Balls, 12 Oz ||| $3.49 |||
+Ungar's Gefilte Fish, 20 Oz ||| $5.99 |||
+Beleaves Frozen Sliced Kiwi, 17.64 Oz ||| $3.49 |||
+Klein's Twinny Pops, 8 Pack ||| $4.49 |||
+# --- Page 2: Premium Meat & Poultry ---
+Imported Beef Shoulder London Broil ||| $9.99 / lb |||
+Pickled Top of the Rib ||| $7.99 / lb |||
+Weissmandl Chicken Legs, Super Family Pack ||| $2.79 / lb |||
+American Beef Boneless Fillet Steak, Family Pack ||| $19.99 / lb |||
+American Beef Shabbos Meat ||| $14.99 / lb |||
+American Beef 1st Cut Brisket ||| $14.99 / lb |||
+American Beef Extra Lean Beef Stew, Family Pack ||| $8.49 / lb |||
+Whole Brisket, Untrimmed ||| $8.99 / lb |||
+Imported Beef Rib Steak, Family Pack ||| $14.49 / lb |||
+Imported Beef Boneless Rib Eye Steak ||| $16.99 / lb |||
+Imported Beef Large Kolichel ||| $9.99 / lb |||
+Imported Beef Tender Chuck Stew, Family Pack ||| $9.99 / lb |||
+Imported Beef Top of the Rib ||| $8.49 / lb |||
+Ground Chuck, Super Family Pack ||| $8.49 / lb |||
+Wing-On Chicken Breast ||| $2.99 / lb |||
+Seasoned Honey Mustard Half Spatchcock Chicken ||| $4.99 / lb |||
+Seasoned Honey Mustard Chicken Legs ||| $4.49 / lb |||
+Imported Boneless Rib Eye Roast, Vacuum Packed (Madison & Jackson only) ||| $10.99 / lb |||
+Chicken Thighs, Family Pack (Madison & Jackson only) ||| $2.39 / lb |||
+Untrimmed Chicken Cutlets, Family Pack (Madison & Jackson only) ||| $5.99 / lb |||
+Chicken Drumsticks, Family Pack (Madison & Jackson only) ||| $2.79 / lb |||
+# --- Page 2: Fresh Produce ---
+Bag Clementines ||| $4.49 / each |||
+Green Squash ||| $0.89 / lb |||
+Macintosh Apples ||| $0.89 / lb |||
+Fancy Eggplant ||| $0.99 / lb |||
+Navel Oranges ||| 6 for $2.00 |||
+Mini Peeled Carrots, 1 Lb Bag ||| 2 for $3.00 |||
+# --- Page 2: Gourmet Glatt all 3 locations (take-out) ---
+Heimishe Babaganoush (take-out) ||| $2.49 |||
+6 Pieces Matzo Balls (take-out) ||| $5.99 |||
+Cholent Combo (Thursday & Friday only, from the hot table) ||| $9.99 |||
+Chicken, 1 Main Dish + 2 Side Dishes (Tuesday 12-6 PM, max 6 per person) ||| $8.99 / each |||
+Fish, 1 Main Dish + 2 Side Dishes (Tuesday 12-6 PM, max 6 per person) ||| $11.99 / each |||
+# --- Page 2: BLU Fish Market (Madison location only) ---
+Salmon Fillet, Family Pack (Madison only) ||| $11.99 / lb |||
+Breaded Tilapia Fish Nuggets (Madison only) ||| $8.49 / lb |||
+Tilapia, Family Pack (Madison only) ||| $6.99 / lb |||
+Turbot Fillet (Madison only) ||| $18.99 / lb |||
+# --- Page 2: Ambiance Floral (starting prices) ---
+Ambiance Floral Bouquets (starting at) ||| $14.99 |||
+Ambiance Floral Arrangements (starting at) ||| $24.99 |||
+# --- Page 2: Ossie's (Seagull & Jackson) ---
+Ossie's Herring (Seagull & Jackson) ||| $5.99 / each |||
+Ossie's Tilapia, Family Pack (Seagull & Jackson) ||| $7.99 / lb |||
+Ossie's Cured Salmon Plates (Seagull & Jackson) ||| $17.99 / each |||
+Ossie's 8 Oz Lox (Seagull & Jackson) ||| $13.99 / each |||
+# --- Page 2: Sushi (all rolls & platters: buy 2 get third free, free item of equal or lesser value) ---
+Sweet Potato Roll (sushi) ||| $7.45 |||
+Spicy Tuna Roll (sushi) ||| $8.95 |||
+Yummy Roll (sushi) ||| $15.45 |||
+6 Roll Vegetable Sushi Platter, Shabbos Special, Friday Only ||| $43.95 |||
+# --- Page 2: Snack & Nosh Sales ---
+Lieber's Dashers or Hot Sauce Chips, 0.75 Oz ||| 10 for $3.00 |||
+7th Heaven Chocolate Coated Cereal/Cookie Bites or Cream Puffs, 2.3 Oz ||| $2.79 |||
+Poptime Popcorn, All Varieties, 0.63 Oz ||| 10 for $6.00 |||
+Gefen Box Drinks, Kiwi Strawberry or Fruit Punch, 3 Pack ||| 2 for $3.00 |||
+Lay's Potato Chips, Made with Avocado Oil, All Varieties, 1.8 Oz ||| $0.99 |||
+Gelo Fruit Juice Gelees or Zazzer's Soft & Fruity Double Flavored Toffee, 12.34-14 Oz ||| $4.49 |||
+Manamit Wafers, Family Pack, 40 Pack ||| $5.49 |||
+Shwartz Duplex Cookies, 25 Oz ||| $3.79 |||
+Paskesz Sour Sticks, All Varieties, 1.75 Oz ||| $0.79 |||
+Paskesz Mini Encore, 0.70 Oz ||| 10 for $4.00 |||
+Paskesz Fun Size Fruit Snacks, 22 Pack ||| $5.49 |||
+Sizgit Corn Puffs, 0.5 Oz ||| 5 for $3.00 |||
+# --- Page 2: Gourmet Glatt Candy ---
+Pardes Viennese Crunch (candy counter) ||| $11.99 / lb |||
+Chocolate Cookie Pops (candy counter) ||| $12.99 / lb |||
+# --- Page 2: Bread & Butter (Madison location only) ---
+Bread & Butter Hot Latte, All Flavors (Madison only) ||| $3.99 |||
+# --- Page 2: The Green Bowl Cafe & Pizzeria (Jackson location only) ---
+Green Bowl Scrambled Egg Sandwich (Jackson only) ||| $4.49 |||
+Green Bowl Grab N Go Lemon Zest Garden with Salmon (Jackson only) ||| $14.99 |||
+Green Bowl Grab N Go Yogurt Cup with Fruit (Jackson only) ||| $4.49 |||
+# --- Page 2: Bakery (Steinberg's) ---
+Homemade Chocolate Pastry Rugalach (bakery) ||| $6.99 |||
+Plain Chiffon (bakery) ||| $6.99 |||
+Mini Pink Smile Cupcakes (bakery) ||| $7.99 |||
+Small Rye Bread (bakery) ||| $2.99 |||
+# --- Page 2: Appetizing (Schwartz) ---
+Schwartz Caper Dip, Pre-Packaged ||| $2.99 / each |||
+Schwartz Jalapeno Dip, Pre-Packaged ||| $3.99 / each |||
+Schwartz Red Potato Salad ||| $3.99 / lb |||
+Schwartz Health Salad, 12 Oz ||| $2.99 / each |||
