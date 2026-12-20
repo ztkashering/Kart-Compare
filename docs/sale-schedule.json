@@ -211,7 +211,7 @@
         "end": "2026-12-18"
       },
       "deal_count": 220,
-      "last_checked": "2026-12-20T14:15:00Z",
+      "last_checked": "2026-12-20T17:15:00Z",
       "usual_pattern": "New flyer runs Sunday to Friday (Dec 13-18, Dec 20-25). The flyer comes by email Saturday night (Dec 19 about 7:30 PM ET); seasonskosher.com/Lakewood/circular now just opens the Specials list. The online Specials list did not change to the new week until later Sunday (still last week's items at 9:15 AM ET Dec 20). Load once the online list changes, since it holds about 70 items the flyer does not.",
       "history": [
         {
@@ -234,9 +234,10 @@
           "seen_new_at": null,
           "flyer_email_at": "2026-12-20T00:30:00Z",
           "not_up_at": [
-            "2026-12-20T14:15:00Z"
+            "2026-12-20T14:15:00Z",
+            "2026-12-20T17:15:00Z"
           ],
-          "note": "Dec 20-25 flyer (2 pages) came in the store's email Saturday night, but at 14:15 UTC Sunday the online Specials list still showed last week's items (Hod Golan turkey, Sunshine granola, Ner Mitzvah oil at last week's prices). Not loaded yet; check again later Sunday."
+          "note": "Dec 20-25 flyer (2 pages) came in the store's email Saturday night, but at 14:15 UTC Sunday the online Specials list still showed last week's items (Hod Golan turkey, Sunshine granola, Ner Mitzvah oil at last week's prices). Not loaded yet; check again later Sunday. At 17:15 UTC (12:15 PM ET) the online list still showed last week's items (same first six at the same prices); a View Circular button now shows on the Specials page. Still not loaded."
         }
       ]
     },
