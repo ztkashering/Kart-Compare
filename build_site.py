@@ -192,6 +192,113 @@ def store_initials(name):
     return "".join(w[0] for w in words[:2]).upper() or name[:1].upper()
 
 
+# --- Search-friendly store pages (SEO plan, step 1, 2026-12-21) ---
+# These stores live at a keyword address like
+# /gourmet-glatt-lakewood-weekly-specials/ instead of /gourmet-glatt.html,
+# because those words are what people type into Google. The old .html page
+# stays as a tiny page that sends visitors (and Google) to the new address.
+KEYWORD_PAGES = {
+    "gourmet-glatt": "gourmet-glatt-lakewood-weekly-specials",
+    "kosher-west": "kosher-west-lakewood-weekly-specials",
+}
+
+
+def store_href(slug):
+    """Link to a store's page, relative to the site root."""
+    return f"{KEYWORD_PAGES[slug]}/" if slug in KEYWORD_PAGES else f"{slug}.html"
+
+
+# Store details shown on the keyword pages. Every line here was read on the
+# store's own website (checked 2026-12-21); anything we couldn't confirm
+# there (hechsher, motzei Shabbos hours) is left out on purpose. Friday
+# closing changes with Shabbos, so it's written that way, not as one time.
+STORE_INFO = {
+    "gourmet-glatt": {
+        "checked": "2026-12-21",
+        "source": "gourmetglatt.com",
+        "locations": [
+            {"name": "Lakewood North", "address": "1700 Madison Ave, Lakewood, NJ 08701", "phone": "(732) 961-1700",
+             "hours": [("Sunday", "7:00 AM – 10:00 PM"), ("Monday – Tuesday", "7:00 AM – 11:00 PM"),
+                       ("Wednesday – Thursday", "7:00 AM – 12:00 AM"), ("Friday", "7:00 AM – early afternoon (changes each week with Shabbos)"),
+                       ("Shabbos", "Closed")]},
+            {"name": "Lakewood South", "address": "1328 River Ave, Lakewood, NJ 08701", "phone": "(732) 961-1750",
+             "hours": [("Sunday – Tuesday", "7:30 AM – 11:00 PM"), ("Wednesday – Thursday", "7:30 AM – 12:00 AM"),
+                       ("Friday", "7:00 AM – early afternoon (changes each week with Shabbos)"), ("Shabbos", "Closed")]},
+            {"name": "Jackson", "address": "2275 W County Line Rd, Jackson Township, NJ 08527", "phone": "(732) 961-1710",
+             "hours": [("Sunday – Tuesday", "7:30 AM – 10:00 PM"), ("Wednesday", "7:30 AM – 11:00 PM"),
+                       ("Thursday", "7:30 AM – 12:00 AM"), ("Friday", "7:00 AM – early afternoon (changes each week with Shabbos)"),
+                       ("Shabbos", "Closed")]},
+        ],
+        "delivery": "Order groceries online on Gourmet Glatt's own site, or through Instacart, Uber Eats or DoorDash.",
+        "sale_day": "A new Lakewood flyer usually goes up by Sunday morning.",
+    },
+    "kosher-west": {
+        "checked": "2026-12-21",
+        "source": "kosherwest.com",
+        "locations": [
+            {"name": "Kosher West", "address": "136 Hillside Blvd, Lakewood, NJ 08701", "phone": "(732) 886-9378",
+             "hours": [("Sunday", "8:00 AM – 11:00 PM"), ("Monday – Wednesday", "7:30 AM – 11:00 PM"),
+                       ("Thursday", "7:30 AM – 12:00 AM"), ("Friday", "7:30 AM – 2 hours before Shabbos"),
+                       ("Shabbos", "Closed")]},
+        ],
+        "delivery": ("Same-day delivery to Lakewood, Toms River and Jackson. Order by 4 PM Sunday to Wednesday, "
+                     "12 PM Thursday, 9 AM Friday. Minimum order $100 in Lakewood, $150 in Jackson and Toms River."),
+        "sale_day": "Specials usually run Wednesday to Tuesday.",
+    },
+}
+
+
+def store_info_html(slug, store_name):
+    info = STORE_INFO.get(slug)
+    if not info:
+        return ""
+    blocks = []
+    for loc in info["locations"]:
+        tel = "+1" + re.sub(r"[^0-9]", "", loc["phone"])
+        rows = "".join(f"<tr><th>{d}</th><td>{h}</td></tr>" for d, h in loc["hours"])
+        title = f"{store_name} {loc['name']}" if loc["name"] != store_name else store_name
+        blocks.append(f"""
+      <div class="si-loc">
+        <h3>{title}</h3>
+        <p class="si-line">{loc['address']}</p>
+        <p class="si-line"><a class="si-call" href="tel:{tel}">Call {loc['phone']}</a></p>
+        <table class="si-hours">{rows}</table>
+      </div>""")
+    checked = friendly_date(date.fromisoformat(info["checked"]))
+    return f"""
+    <section class="store-info" id="store-info">
+      <h2>{store_name} {TOWN} store info</h2>
+      <div class="si-grid">{''.join(blocks)}
+      </div>
+      <p class="si-line"><strong>Delivery:</strong> {info['delivery']}</p>
+      <p class="si-line"><strong>Sale week:</strong> {info['sale_day']}</p>
+      <p class="si-note">Hours and phone numbers come from {info['source']}, checked {checked}. Yom Tov and Erev Yom Tov hours change, so call the store before you go.</p>
+    </section>"""
+
+
+def static_deals_html(deals):
+    """The same deals the page shows, written straight into the HTML so
+    Google can read them without running any script. The page's script
+    replaces this with the full interactive cards as soon as it loads."""
+    if not deals:
+        return ""
+    by_cat = {}
+    for d in deals:
+        by_cat.setdefault(d.get("category") or "Other", []).append(d)
+    esc = lambda t: str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    parts = []
+    for cat in sorted(by_cat):
+        items = []
+        for d in sorted(by_cat[cat], key=lambda x: x["item_name"].lower()):
+            was = ""
+            if d.get("original_price") and d["original_price"] > d["sale_price"]:
+                was = f' <s>was ${d["original_price"]:.2f}</s>'
+            unit = f' {esc(d["unit"])}' if d.get("unit") else ""
+            items.append(f'<li>{esc(d["item_name"])} &ndash; <b>${d["sale_price"]:.2f}</b>{unit}{was}</li>')
+        parts.append(f'<div class="static-cat"><h3>{esc(cat)}</h3><ul>{"".join(items)}</ul></div>')
+    return '<div class="static-deals">' + "".join(parts) + "</div>"
+
+
 STORE_META = {
     "gourmet-glatt": {
         "dates_confirmed": True,
@@ -341,7 +448,11 @@ FONT_LINK = (
 def head_tags(page_title, page_description, page_url_path):
     og_image = f"{SITE_URL}/og-image.png"
     canonical = f"{SITE_URL}/" if page_url_path == "index.html" else f"{SITE_URL}/{page_url_path}"
+    # A page in its own folder (keyword pages) points every relative link
+    # (index.html, deals.json, sw.js, icons) back at the site root.
+    base = '<base href="../">\n' if page_url_path.endswith("/") else ""
     return f"""<meta charset="UTF-8">
+{base}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{page_title}</title>
 <meta name="description" content="{page_description}">
@@ -1125,7 +1236,7 @@ def store_nav_links(stores, current_slug=None):
     links = []
     for s in stores:
         cls = ' class="current"' if s["slug"] == current_slug else ""
-        links.append(f'<a href="{s["slug"]}.html"{cls}>{s["name"]}</a>')
+        links.append(f'<a href="{store_href(s["slug"])}"{cls}>{s["name"]}</a>')
     return "".join(links)
 
 
@@ -1284,7 +1395,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   </div>
   <div class="count" id="count"></div>
 </div>
-<div class="grid" id="grid"></div>
+<div class="grid" id="grid">{grid_static}</div>
 <div class="empty" id="empty" style="display:none;">No deals match your search/filters.</div>
 {after_grid}
 </div>
@@ -2038,8 +2149,32 @@ def build_store_page(store_slug, store_name, deals, stores):
         + (f"{len(deals)} sale prices, " if deals else "")
         + f"updated every week on {BRAND_NAME}."
     )
+    page_title = f"{store_name} Weekly Specials in {TOWN}, {STATE} | {BRAND_NAME}"
+    extra_body = ""
+    grid_static = ""
+    if store_slug in KEYWORD_PAGES:
+        # Keyword page: the words people search, the sale dates, the deals
+        # written into the HTML, and the store's own details.
+        dates = ""
+        if deals:
+            d_from, d_to, _m = overall_date_span(deals)
+            f, t = date.fromisoformat(d_from), date.fromisoformat(d_to)
+            dates = (f"{f.strftime('%b')} {f.day}–{t.day}" if f.month == t.month
+                     else f"{f.strftime('%b')} {f.day} – {t.strftime('%b')} {t.day}")
+        page_title = (f"{store_name} {TOWN} Weekly Specials This Week"
+                      + (f" ({dates})" if dates else "") + f" | {BRAND_NAME}")
+        description = (
+            f"{store_name} {TOWN}, NJ weekly specials and sale flyer"
+            + (f" for {dates}: all {len(deals)} sale prices" if deals else "")
+            + f", plus store hours, phone and delivery. Kosher only, updated every week."
+        )
+        page_header = page_header.replace(
+            f"<h1>{store_name} weekly specials</h1>",
+            f"<h1>{store_name} {TOWN} weekly specials</h1>")
+        extra_body = store_info_html(store_slug, store_name) + STORE_PAGE_EXTRA_CSS
+        grid_static = static_deals_html(deals)
     html = PAGE_TEMPLATE.format(
-        head_tags=head_tags(f"{store_name} Weekly Specials in {TOWN}, {STATE} | {BRAND_NAME}", description, f"{store_slug}.html"),
+        head_tags=head_tags(page_title, description, store_href(store_slug)),
         css=BASE_CSS,
         logo=LOGO_SVG,
         brand_name=BRAND_NAME,
@@ -2049,7 +2184,8 @@ def build_store_page(store_slug, store_name, deals, stores):
         hero_section=page_header,
         date_banner=banner,
         store_filter="",
-        extra_body="",
+        extra_body=extra_body,
+        grid_static=grid_static,
         after_grid="",
         page_js=DATE_JS,
         store_colors_json=json.dumps(STORE_COLORS),
@@ -2069,6 +2205,45 @@ def build_store_page(store_slug, store_name, deals, stores):
     return html
 
 
+STORE_PAGE_EXTRA_CSS = """
+<style>
+.store-info{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px 18px;margin:14px 0}
+.store-info h2{font-size:1.15rem;margin:0 0 10px}
+.si-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:8px}
+.si-loc h3{font-size:1rem;margin:0 0 4px}
+.si-line{margin:4px 0;font-size:.92rem}
+.si-call{display:inline-block;font-weight:700;color:#1D3FEB;text-decoration:none;border:1px solid #1D3FEB;border-radius:999px;padding:3px 12px}
+.si-hours{border-collapse:collapse;font-size:.85rem;margin-top:6px}
+.si-hours th{text-align:left;font-weight:600;padding:2px 10px 2px 0;white-space:nowrap;vertical-align:top}
+.si-hours td{padding:2px 0}
+.si-note{font-size:.78rem;color:#64748B;margin-top:8px}
+.static-deals{grid-column:1/-1}
+.static-cat h3{font-size:1rem;margin:12px 0 4px}
+.static-cat ul{margin:0;padding-left:18px;font-size:.9rem}
+</style>"""
+
+
+def redirect_page(new_path, store_name):
+    """Tiny page left at a store's old .html address. Google reads an
+    instant meta refresh plus the canonical link as 'this page moved'."""
+    url = f"{SITE_URL}/{new_path}"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{store_name} weekly specials have moved | {BRAND_NAME}</title>
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={new_path}">
+<meta name="robots" content="noindex">
+<script>location.replace("{new_path}" + location.search + location.hash);</script>
+</head>
+<body>
+<p>{store_name} weekly specials are now at <a href="{new_path}">{url}</a>.</p>
+</body>
+</html>
+"""
+
+
 def build_homepage(all_deals, stores):
     store_cards = []
     for i, s in enumerate(stores):
@@ -2081,7 +2256,7 @@ def build_homepage(all_deals, stores):
         else:
             date_line = '<span class="d none">No sale posted right now</span>'
         store_cards.append(f"""
-        <a class="store-card" href="{slug}.html" style="--store-color:{color}">
+        <a class="store-card" href="{store_href(slug)}" style="--store-color:{color}">
           <span class="head"><span class="avatar">{store_initials(s['name'])}</span>
           <h3>{s['name']}</h3></span>
           <span class="n">{len(store_deals)} deals</span>
@@ -2220,6 +2395,7 @@ def build_homepage(all_deals, stores):
         date_banner=banner,
         store_filter='<select id="storeFilter"><option value="">All Stores</option></select>',
         extra_body=extra_body,
+        grid_static="",
         after_grid=after_grid,
         page_js=DATE_JS + HOME_JS,
         store_colors_json=json.dumps(STORE_COLORS),
@@ -2414,8 +2590,15 @@ def main():
         slug = s["slug"]
         store_deals = [d for d in all_deals if d["store_slug"] == slug]
         html = build_store_page(slug, s["name"], store_deals, stores)
-        (SITE_DIR / f"{slug}.html").write_text(html)
-        print(f"Built site/{slug}.html ({len(store_deals)} deals)")
+        if slug in KEYWORD_PAGES:
+            folder = SITE_DIR / KEYWORD_PAGES[slug]
+            folder.mkdir(exist_ok=True)
+            (folder / "index.html").write_text(html)
+            (SITE_DIR / f"{slug}.html").write_text(redirect_page(store_href(slug), s["name"]))
+            print(f"Built site/{store_href(slug)} ({len(store_deals)} deals); {slug}.html now points there")
+        else:
+            (SITE_DIR / f"{slug}.html").write_text(html)
+            print(f"Built site/{slug}.html ({len(store_deals)} deals)")
 
     homepage_html = build_homepage(all_deals, stores)
     (SITE_DIR / "index.html").write_text(homepage_html)
@@ -2442,7 +2625,7 @@ def write_google_files(stores):
     Both use SITE_URL, so they follow the site to a new domain."""
     today = date.today().isoformat()
     pages = [("", "daily", "1.0")]
-    pages += [(f"{s['slug']}.html", "daily", "0.8") for s in stores]
+    pages += [(store_href(s['slug']), "daily", "0.8") for s in stores]
     pages += [("about.html", "monthly", "0.4"), ("privacy.html", "yearly", "0.1"), ("terms.html", "yearly", "0.1")]
     urls = "".join(
         f"  <url><loc>{SITE_URL}/{path}</loc><lastmod>{today}</lastmod>"
