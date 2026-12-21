@@ -34,12 +34,12 @@
     "gourmet-glatt": {
       "name": "Gourmet Glatt",
       "current_sale": {
-        "start": "2026-12-13",
-        "end": "2026-12-18"
+        "start": "2026-12-20",
+        "end": "2026-12-25"
       },
-      "deal_count": 134,
-      "last_checked": "2026-12-14T14:15:00Z",
-      "usual_pattern": "Flyer dates now run Sunday to Friday (Dec 13-18). Its page may show slightly different dates than the flyer (page said Dec 12-18). Dec 6-13 flyer was up by Dec 5 morning; Dec 13-18 flyer was seen Dec 14 (not checked earlier). Flyer was 2 pages this week (was 4).",
+      "deal_count": 133,
+      "last_checked": "2026-12-20T14:15:00Z",
+      "usual_pattern": "Flyer runs Sunday to Friday (Dec 13-18, Dec 20-25). Its page shows slightly different dates than the flyer (page said Dec 19-25). Dec 6-13 flyer was up by Dec 5 morning; Dec 13-18 seen Dec 14; Dec 20-25 seen Sun Dec 20 morning (first check after the old sale ended; the page is dated Dec 19, so it was likely up Saturday night). 2 pages, about 130 items.",
       "history": [
         {
           "sale_start": "2026-11-28",
@@ -60,18 +60,25 @@
           "sale_end": "2026-12-18",
           "seen_new_at": "2026-12-14T14:15:00Z",
           "seen_time_is_rough": true
+        },
+        {
+          "sale_start": "2026-12-20",
+          "sale_end": "2026-12-25",
+          "seen_new_at": "2026-12-20T14:15:00Z",
+          "seen_time_is_rough": true,
+          "note": "133 items from both flyer pages. Not checked on Dec 19 (Shabbos), so it may have been up earlier."
         }
       ]
     },
     "kosher-village": {
       "name": "Kosher Village",
       "current_sale": {
-        "start": "2026-12-09",
-        "end": "2026-12-15"
+        "start": "2026-12-16",
+        "end": "2026-12-22"
       },
-      "deal_count": 213,
-      "last_checked": "2026-12-18T00:20:00Z",
-      "usual_pattern": "Wednesday to Tuesday. Dec 16: the new list went up slowly (12 items late morning, 27 at 3:15 PM ET, 43 at 7:15 PM ET, 48 at 9:15 AM ET Dec 17, 70 at 12:20 PM ET Dec 17, 112 at 3:15 PM ET Dec 17, about 116 at 7:20 PM ET Dec 17); keep checking until it looks full (about 200 items).",
+      "deal_count": 121,
+      "last_checked": "2026-12-18T14:15:00Z",
+      "usual_pattern": "Wednesday to Tuesday. Dec 16: the new list went up slowly over two days (12 items late morning Dec 16, 48 by 9:15 AM ET Dec 17, 112 by 3:15 PM ET Dec 17, about 116 at 7:20 PM ET Dec 17, 121 at 9:15 AM ET Dec 18, when it stopped growing). Start checking Wednesday, expect it to fill in by Thursday night or Friday morning; load it once the count stops growing.",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -87,7 +94,7 @@
         {
           "sale_start": "2026-12-16",
           "sale_end": "2026-12-22",
-          "seen_new_at": null,
+          "seen_new_at": "2026-12-18T14:15:00Z",
           "not_up_at": [
             "2026-12-16T16:40:00Z",
             "2026-12-16T20:15:00Z",
@@ -97,7 +104,7 @@
             "2026-12-17T20:15:00Z",
             "2026-12-18T00:20:00Z"
           ],
-          "note": "At 14:15 UTC new prices showed (clementines $4.99), but by 16:40 UTC the specials page had only 12 items (last week 213). Treated as not fully posted; not loaded yet. Check again later Dec 16. At 20:15 UTC the page had 27 items (new list, still far short of ~213). Still not loaded. At 00:15 UTC Dec 17 the page had 43 items, still growing. Still not loaded. At 14:15 UTC Dec 17 the page had 48 items, still far short. Still not loaded. At 17:20 UTC Dec 17 the page had 70 items (list ends there), still far short. Still not loaded. At 20:15 UTC Dec 17 the page had 112 items (list ends there), still growing and about half of last week. Still not loaded. At 00:20 UTC Dec 18 the page had about 116 items (list ends there; only 4 new in 4 hours: Frosted Flakes and 3 Mashke sodas). Growth has slowed. Still well short of last week, so not loaded. If the count is still about the same on the next morning check, treat it as the full sale and load it."
+          "note": "At 14:15 UTC new prices showed (clementines $4.99), but by 16:40 UTC the specials page had only 12 items (last week 213). Treated as not fully posted; not loaded yet. Check again later Dec 16. At 20:15 UTC the page had 27 items (new list, still far short of ~213). Still not loaded. At 00:15 UTC Dec 17 the page had 43 items, still growing. Still not loaded. At 14:15 UTC Dec 17 the page had 48 items, still far short. Still not loaded. At 17:20 UTC Dec 17 the page had 70 items (list ends there), still far short. Still not loaded. At 20:15 UTC Dec 17 the page had 112 items (list ends there), still growing and about half of last week. Still not loaded. At 00:20 UTC Dec 18 the page had about 116 items (list ends there; only 4 new in 4 hours: Frosted Flakes and 3 Mashke sodas). Growth has slowed. Still well short of last week, so not loaded. If the count is still about the same on the next morning check, treat it as the full sale and load it. At 14:15 UTC Dec 18 the page had 121 items (list loaded to the end, last item Tortinkles Spicy Pepper; only about 5 new overnight). Treated as the full sale and loaded: 121 items, Dec 16-22."
         }
       ]
     },
@@ -200,12 +207,12 @@
     "seasons": {
       "name": "Seasons",
       "current_sale": {
-        "start": "2026-12-13",
-        "end": "2026-12-18"
+        "start": "2026-12-20",
+        "end": "2026-12-25"
       },
-      "deal_count": 220,
-      "last_checked": "2026-12-13T16:00:00Z",
-      "usual_pattern": "New flyer runs Sunday to Friday; this one is a one-week flyer (Dec 13-18), the one before ran two weeks. Lakewood flyer is at seasonskosher.com/Lakewood/circular. The new one was up by Sunday morning after the old one ended Friday. Next flyer expected around Sunday Dec 20.",
+      "deal_count": 206,
+      "last_checked": "2026-12-21T14:15:00Z",
+      "usual_pattern": "New flyer runs Sunday to Friday (Dec 13-18, Dec 20-25). The flyer comes by email Saturday night, but the online Specials list (which has about 70 items the flyer lacks) changed to the new week only by Monday morning Dec 21 (still last week's through 7:15 PM ET Sunday). Check Sunday evening and Monday morning; load once the online list changes. seasonskosher.com/Lakewood/circular shows the flyer pages.",
       "history": [
         {
           "sale_start": "2026-11-29",
@@ -220,6 +227,19 @@
             "2026-12-10T02:30:00Z"
           ],
           "note": "Seen on the first check after the old sale ended (Dec 12 was Shabbos). 220 deals: both flyer pages plus the online Specials grid (first load had 147; 73 more found after scrolling each grid page to the end). Thursday & Friday Shabbos specials dated Dec 17-18."
+        },
+        {
+          "sale_start": "2026-12-20",
+          "sale_end": "2026-12-25",
+          "seen_new_at": "2026-12-21T14:15:00Z",
+          "flyer_email_at": "2026-12-20T00:30:00Z",
+          "not_up_at": [
+            "2026-12-20T14:15:00Z",
+            "2026-12-20T17:15:00Z",
+            "2026-12-20T20:15:00Z",
+            "2026-12-21T00:15:00Z"
+          ],
+          "note": "Dec 20-25 flyer (2 pages) came in the store's email Saturday night, but at 14:15 UTC Sunday the online Specials list still showed last week's items (Hod Golan turkey, Sunshine granola, Ner Mitzvah oil at last week's prices). Not loaded yet; check again later Sunday. At 17:15 UTC (12:15 PM ET) the online list still showed last week's items (same first six at the same prices); a View Circular button now shows on the Specials page. Still not loaded. At 20:15 UTC (3:15 PM ET) still last week's list. Plan: if it has not changed by Monday morning, load the Dec 20-25 flyer pages alone (from the store's View Circular) so Seasons is not left blank all week. At 00:15 UTC Dec 21 (7:15 PM ET Sunday) still last week's list. At 14:15 UTC Dec 21 (9:15 AM ET Monday) the online list had changed to the new week: 2 pages, 190 items after merging 3 double listings, plus 16 flyer-only items (Grab n' Go, Thursday-Friday Shabbos specials, bakery, clementines, volcano roll). Loaded: 206 items."
         }
       ]
     },
