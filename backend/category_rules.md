@@ -129,6 +129,11 @@ Only add a new section when items truly fit none of these.
 62. Every sushi roll is **Fish**, whatever its name (Sweet Potato Roll, Yummy Roll). Cafe drinks, sandwiches and grab-n-go cups at the store counters (Bread & Butter latte, Green Bowl) are **Prepared Foods**. Take-out matzo balls are **Prepared Foods**. (Dec 20)
 63. Packaged pastrami and corned beef (Meal Mart, Solomon's) are **Deli & Franks**, never Beef & Meat. Store-counter salads (Schwartz health salad, red potato salad) and Sonny & Joe's dips are **Dips, Salads & Sides**. (Dec 20)
 
+### Learned Dec 21 (Seasons Dec 20-25 flyer)
+64. Store Grab n' Go food (sauteed broccoli, stuffed cabbage, fried rice, meals) and Thursday-Friday Shabbos specials (soup with matzah balls, Captain Crunch chicken fingers, potato kugel) are **Prepared Foods**; guacamole and marinated eggplant are **Dips, Salads & Sides**. (Dec 21)
+65. Infant formula (Enfamil, Similac) is **Health & Beauty**; canned tuna is **Canned & Jarred**; Zazers mints and fruit candies are **Candy & Chocolate**, never Produce or Pantry; Skippy peanut butter is **Sauces & Condiments**. (Dec 21)
+66. Seasons' flyer Frozen box puts Haddar whipped topping and Gefen whole green beans in **Frozen**; KJ breaded cutlets and Alef Beis shapes, Ta'amti malawach and garlic bread are **Frozen** too. Pomegranate seeds and clipped string beans from the produce box are **Produce**. (Dec 21)
+
 ## Where the code for each rule lives
 
 - Rules 2, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25, 52-55: `FINAL_RULES` in `backend/category_refine.py`.
@@ -147,3 +152,4 @@ Only add a new section when items truly fit none of these.
 - Dec 17, 2026: Moisha's Dec 16-22 flyer read in full and hand-checked; 140 items, every section set by hand from the flyer's boxes; nothing needed moving.
 - Dec 18, 2026: Kosher Village Dec 16-22 specials read in full (121 items, list stopped growing) and hand-checked; every item already in the right section; nothing moved. Two produce items priced per pound are marked "(per lb)" in the name.
 - Dec 20, 2026: Gourmet Glatt Dec 20-25 flyer read in full (133 items) and hand-checked; 36 items set by hand in category_overrides.json; rules 60-63 added. Seasons Dec 20-25 flyer emailed but its online list not changed yet, so not loaded.
+- Dec 21, 2026: Seasons Dec 20-25 specials read in full (both online list pages plus flyer-only items, 206 items) and hand-checked; 47 Seasons items set by hand in category_overrides.json; rules 64-66 added.

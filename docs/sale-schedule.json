@@ -207,12 +207,12 @@
     "seasons": {
       "name": "Seasons",
       "current_sale": {
-        "start": "2026-12-13",
-        "end": "2026-12-18"
+        "start": "2026-12-20",
+        "end": "2026-12-25"
       },
-      "deal_count": 220,
-      "last_checked": "2026-12-21T00:15:00Z",
-      "usual_pattern": "New flyer runs Sunday to Friday (Dec 13-18, Dec 20-25). The flyer comes by email Saturday night (Dec 19 about 7:30 PM ET); seasonskosher.com/Lakewood/circular now just opens the Specials list. The online Specials list did not change to the new week until later Sunday (still last week's items at 9:15 AM ET Dec 20). Load once the online list changes, since it holds about 70 items the flyer does not.",
+      "deal_count": 206,
+      "last_checked": "2026-12-21T14:15:00Z",
+      "usual_pattern": "New flyer runs Sunday to Friday (Dec 13-18, Dec 20-25). The flyer comes by email Saturday night, but the online Specials list (which has about 70 items the flyer lacks) changed to the new week only by Monday morning Dec 21 (still last week's through 7:15 PM ET Sunday). Check Sunday evening and Monday morning; load once the online list changes. seasonskosher.com/Lakewood/circular shows the flyer pages.",
       "history": [
         {
           "sale_start": "2026-11-29",
@@ -231,7 +231,7 @@
         {
           "sale_start": "2026-12-20",
           "sale_end": "2026-12-25",
-          "seen_new_at": null,
+          "seen_new_at": "2026-12-21T14:15:00Z",
           "flyer_email_at": "2026-12-20T00:30:00Z",
           "not_up_at": [
             "2026-12-20T14:15:00Z",
@@ -239,7 +239,7 @@
             "2026-12-20T20:15:00Z",
             "2026-12-21T00:15:00Z"
           ],
-          "note": "Dec 20-25 flyer (2 pages) came in the store's email Saturday night, but at 14:15 UTC Sunday the online Specials list still showed last week's items (Hod Golan turkey, Sunshine granola, Ner Mitzvah oil at last week's prices). Not loaded yet; check again later Sunday. At 17:15 UTC (12:15 PM ET) the online list still showed last week's items (same first six at the same prices); a View Circular button now shows on the Specials page. Still not loaded. At 20:15 UTC (3:15 PM ET) still last week's list. Plan: if it has not changed by Monday morning, load the Dec 20-25 flyer pages alone (from the store's View Circular) so Seasons is not left blank all week. At 00:15 UTC Dec 21 (7:15 PM ET Sunday) still last week's list."
+          "note": "Dec 20-25 flyer (2 pages) came in the store's email Saturday night, but at 14:15 UTC Sunday the online Specials list still showed last week's items (Hod Golan turkey, Sunshine granola, Ner Mitzvah oil at last week's prices). Not loaded yet; check again later Sunday. At 17:15 UTC (12:15 PM ET) the online list still showed last week's items (same first six at the same prices); a View Circular button now shows on the Specials page. Still not loaded. At 20:15 UTC (3:15 PM ET) still last week's list. Plan: if it has not changed by Monday morning, load the Dec 20-25 flyer pages alone (from the store's View Circular) so Seasons is not left blank all week. At 00:15 UTC Dec 21 (7:15 PM ET Sunday) still last week's list. At 14:15 UTC Dec 21 (9:15 AM ET Monday) the online list had changed to the new week: 2 pages, 190 items after merging 3 double listings, plus 16 flyer-only items (Grab n' Go, Thursday-Friday Shabbos specials, bakery, clementines, volcano roll). Loaded: 206 items."
         }
       ]
     },
