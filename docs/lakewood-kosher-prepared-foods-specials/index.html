@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<base href="../">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lakewood Kosher Prepared Foods Specials This Week | The Weekly Specials</title>
+<meta name="description" content="This week's kosher prepared foods sales in Lakewood, NJ: 18 sale prices from 4 stores, compared side by side. Updated every week.">
+<link rel="canonical" href="https://ztkashering.github.io/Kart-Compare/lakewood-kosher-prepared-foods-specials/">
+<meta property="og:site_name" content="The Weekly Specials">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1D3FEB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lakewood Kosher Prepared Foods Specials This Week | The Weekly Specials">
+<meta property="og:description" content="This week's kosher prepared foods sales in Lakewood, NJ: 18 sale prices from 4 stores, compared side by side. Updated every week.">
+<meta property="og:image" content="https://ztkashering.github.io/Kart-Compare/og-image.png">
+<meta property="og:url" content="https://ztkashering.github.io/Kart-Compare/lakewood-kosher-prepared-foods-specials/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lakewood Kosher Prepared Foods Specials This Week | The Weekly Specials">
+<meta name="twitter:description" content="This week's kosher prepared foods sales in Lakewood, NJ: 18 sale prices from 4 stores, compared side by side. Updated every week.">
+<meta name="twitter:image" content="https://ztkashering.github.io/Kart-Compare/og-image.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/inter-ui/3.19.3/inter.min.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Bold electric-blue palette + pill shapes, inspired by Paze's checkout
+     branding (2026-08-11, at the founder's request) — swapped from the
+     original indigo/orange pairing. */
+  --brand: #1D3FEB;
+  --brand-dark: #1530B0;
+  --brand-darker: #0B1F7A;
+  --brand-light: #E9EDFF;
+  --accent: #06B6D4;
+  --accent-dark: #0891B2;
+  --error: #DC2626;
+  --success: #059669;
+  --success-light: #ECFDF5;
+  --bg: #F7F7FB;
+  --card-bg: #ffffff;
+  --border: #E5E7EB;
+  --text: #111827;
+  --muted: #6B7280;
+  --amber-bg: #FFFBEB;
+  --amber-border: #FDE68A;
+  --amber-text: #92600A;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .wordmark, .hero h1, .signup-card h2, .mission-card h2, .community-card h2,
+.section-title, .page-header h1 {
+  font-family: "Poppins", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+a { color: inherit; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Header (NOT sticky — see build_site.py notes on why) ---------- */
+.site-header {
+  background: var(--brand);
+  color: white;
+  box-shadow: 0 2px 10px rgba(17,24,39,0.12);
+}
+.header-top {
+  max-width: 1140px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand-row { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-row .wordmark { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: white; }
+.header-search {
+  flex: 1; min-width: 200px; max-width: 420px;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 10px; padding: 8px 12px;
+}
+.header-search input {
+  border: none; background: transparent; outline: none; color: white; font-size: 16px; width: 100%;
+}
+.header-search input::placeholder { color: rgba(255,255,255,0.75); }
+.header-search svg { flex-shrink: 0; opacity: 0.85; }
+.nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; }
+.nav-links a { text-decoration: none; opacity: 0.82; padding-bottom: 2px; }
+.nav-links a.current { opacity: 1; font-weight: 700; border-bottom: 2px solid var(--accent); }
+.nav-links a:hover { opacity: 1; }
+.header-bottom {
+  border-top: 1px solid rgba(255,255,255,0.14);
+}
+.header-bottom .wrap { padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.page-sub { font-size: 13px; opacity: 0.9; font-weight: 600; }
+
+/* ---------- Hero (homepage only) ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  /* Flat, bold electric blue rather than the old heavy gradient — closer
+     to Paze's solid-color hero blocks. */
+  background: var(--brand);
+  background: linear-gradient(170deg, var(--brand) 0%, var(--brand) 70%, var(--brand-dark) 100%);
+  color: white;
+  padding: 52px 20px 44px;
+}
+.hero::before {
+  content: ""; position: absolute; top: -70px; right: -60px;
+  width: 260px; height: 260px; border-radius: 50%;
+  background: var(--accent); opacity: 0.28; pointer-events: none;
+}
+.hero::after {
+  content: ""; position: absolute; bottom: -90px; left: -50px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: white; opacity: 0.08; pointer-events: none;
+}
+.hero .wrap { text-align: center; position: relative; z-index: 1; }
+.hero-logo {
+  width: 64px; height: 64px; margin: 0 auto 18px;
+  filter: drop-shadow(0 8px 18px rgba(17,24,39,0.25));
+}
+.hero-logo svg { width: 100%; height: 100%; display: block; }
+.hero h1 { margin: 0 0 10px; font-size: 36px; font-weight: 800; letter-spacing: -0.02em; }
+.hero p.sub { margin: 0 auto; max-width: 560px; font-size: 15px; opacity: 0.92; line-height: 1.5; }
+.stat-row { display: flex; justify-content: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.stat-chip {
+  background: white; border: none; color: var(--brand-darker);
+  box-shadow: 0 6px 16px rgba(17,24,39,0.14);
+  border-radius: 999px; padding: 10px 18px; font-size: 13px; font-weight: 600;
+}
+.stat-chip strong { font-weight: 800; color: var(--brand); }
+.stat-chip.fresh { background: var(--accent); color: white; box-shadow: 0 6px 16px rgba(6,182,212,0.35); }
+.stat-chip.fresh strong { color: white; }
+
+/* ---------- Deal-alert signup (homepage only) ---------- */
+.signup-section { padding: 0 20px; margin-top: -26px; position: relative; z-index: 2; }
+.signup-card {
+  max-width: 640px; margin: 0 auto; background: var(--card-bg);
+  border-radius: 18px; padding: 24px 26px; box-shadow: 0 10px 30px rgba(17,24,39,0.12);
+}
+.signup-card h2 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+.signup-card > p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+.signup-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.signup-row input[type="text"], .signup-row input[type="email"], .signup-row input[type="tel"] {
+  flex: 1; min-width: 160px; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 13.5px; font-family: inherit; background: white; color: var(--text);
+}
+.consent-row {
+  display: flex; align-items: flex-start; gap: 8px; margin: 10px 0;
+  font-size: 12.5px; color: var(--muted); line-height: 1.5; cursor: pointer;
+}
+.consent-row input[type="checkbox"] { margin-top: 3px; flex-shrink: 0; }
+.consent-row a { color: var(--brand); }
+.signup-btn {
+  border: none; background: var(--brand); color: white; border-radius: 999px;
+  padding: 12px 24px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  font-family: inherit; margin-top: 4px; transition: background .12s ease;
+}
+.signup-btn:hover { background: var(--brand-dark); }
+.signup-btn:disabled { opacity: 0.6; cursor: default; }
+.signup-result { margin-top: 10px; font-size: 13px; font-weight: 600; }
+.signup-result.ok { color: var(--success); }
+.signup-result.err { color: var(--error); }
+
+/* ---------- Community request card ---------- */
+.serving-badge {
+  display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.18);
+  color: white; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px;
+  margin-bottom: 10px;
+}
+.serving-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; display: inline-block; }
+.community-card {
+  max-width: 640px; margin: 28px auto 0; background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 18px; padding: 22px 26px;
+}
+.community-card h2 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+.community-card > p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+
+.mission-card {
+  max-width: 640px; margin: 28px auto 0; background: var(--card-bg); border: 1px solid var(--border);
+  border-left: 4px solid var(--brand); border-radius: 18px; padding: 22px 26px;
+}
+.mission-card h2 { margin: 0 0 10px; font-size: 17px; font-weight: 800; }
+.mission-card p { margin: 0 0 10px; font-size: 14px; line-height: 1.65; color: var(--text); }
+.mission-card p:last-of-type { margin-bottom: 0; }
+.mission-card .signoff { margin-top: 14px; font-size: 13px; color: var(--muted); font-style: italic; }
+
+/* ---------- Page header (store pages) ---------- */
+.page-header { background: var(--card-bg); border-bottom: 1px solid var(--border); padding: 22px 20px; }
+.page-header h1 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.page-header .sub { color: var(--text); font-size: 14px; font-weight: 600; }
+.page-header .sub .muted-part { color: var(--muted); font-weight: 400; }
+
+/* ---------- Date banner ---------- */
+.date-banner {
+  margin: 16px auto 0; padding: 12px 18px; border-radius: 10px; font-size: 13px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.date-banner.confirmed { background: var(--success-light); color: #036b4a; border: 1px solid #b8e6d2; }
+.date-banner.estimated { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+.date-banner .big { font-size: 15px; font-weight: 800; }
+
+/* ---------- Sticky toolbar: filters (the ONLY sticky element on the page) ---------- */
+.toolbar {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(247,247,251,0.95); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.toolbar-inner { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.toolbar select {
+  padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 13.5px; background: white; color: var(--text); font-family: inherit;
+}
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  border: 1px solid var(--border); background: white; color: var(--text);
+  border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all .12s ease;
+}
+.pill:hover { border-color: var(--brand); }
+.pill.active { background: var(--brand); border-color: var(--brand); color: white; }
+.count { padding: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+/* ---------- Deals grid ---------- */
+.grid {
+  margin: 14px 0 50px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  position: relative;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,24,39,0.10); }
+.card .icon-row { display: flex; align-items: center; justify-content: space-between; }
+.card .icon-badge {
+  width: 40px; height: 40px; border-radius: 50%; background: #ffffff;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.card .savings-badge {
+  background: rgba(255,255,255,0.7); color: var(--success);
+  font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+}
+.card .cat-tag {
+  font-size: 12px; font-weight: 700;
+}
+.card .name {
+  font-size: 14.5px; font-weight: 700; line-height: 1.35; min-height: 40px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card .store-tag {
+  font-size: 12px; color: var(--text); font-weight: 600; background: rgba(255,255,255,0.7);
+  display: inline-block; padding: 2px 8px; border-radius: 6px; width: fit-content;
+}
+.card .price-row { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+.card .price-pill {
+  display: inline-block; background: #ffffff; border-radius: 999px; padding: 5px 12px;
+}
+.card .sale-price { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.card .old-price { font-size: 13px; color: var(--muted); }
+.card .old-price s { text-decoration: line-through; }
+.card .save-line { font-size: 12px; font-weight: 600; color: var(--success, #059669); margin-top: 2px; }
+.card .unit-note { font-size: 12px; color: var(--muted); margin-top: -4px; }
+.card .kosher-flag {
+  font-size: 13px; font-weight: 800; color: #7A2E00; background: #FFD98E;
+  border: 1.5px solid #E08A00; border-radius: 8px; padding: 6px 9px;
+  line-height: 1.3;
+}
+.card .card-actions { display: flex; gap: 6px; margin-top: 4px; }
+.card .add-btn {
+  flex: 1; margin-top: 0; border: none; background: rgba(255,255,255,0.85); color: var(--text);
+  border-radius: 999px; padding: 10px 10px; font-size: 13px; cursor: pointer; font-weight: 700;
+  font-family: inherit; transition: all .12s ease;
+}
+.card .add-btn:hover { background: #ffffff; }
+.card .add-btn.added { background: var(--brand); color: white; }
+.card .report-btn {
+  flex-shrink: 0; width: 40px; display: flex; align-items: center; justify-content: center;
+  border: none; border-radius: 999px; background: rgba(255,255,255,0.85); color: var(--muted);
+  font-size: 15px; text-decoration: none; cursor: pointer; transition: all .12s ease;
+  font-family: inherit; padding: 0;
+}
+.card .report-btn:hover { background: #ffffff; color: var(--amber-text); }
+.card .report-btn.confirming {
+  width: auto; padding: 0 12px; background: #ffffff; color: var(--amber-text);
+  font-size: 12px; font-weight: 700;
+}
+.card .report-btn.reported {
+  background: var(--success-light); color: var(--success);
+}
+.empty { max-width: 1140px; margin: 60px auto; text-align: center; color: var(--muted); padding: 0 20px; line-height: 1.6; }
+
+/* ---------- Store cards (homepage browse section) ---------- */
+.store-grid {
+  margin: 16px 0 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px;
+}
+.store-card {
+  background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+  padding: 18px; text-decoration: none; display: flex; flex-direction: column; gap: 8px;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.store-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(17,24,39,0.08); }
+.store-card .avatar {
+  width: 38px; height: 38px; border-radius: 10px; background: var(--brand-light); color: var(--brand);
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
+}
+.store-card h3 { margin: 0; font-size: 16px; color: var(--text); font-weight: 700; }
+.store-card .n { font-size: 13px; color: var(--muted); }
+.store-card .d { font-size: 12px; font-weight: 600; }
+.store-card .d.confirmed { color: var(--success); }
+.store-card .d.estimated { color: var(--amber-text); }
+
+.section-title { margin: 34px 0 4px; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+.section-sub { margin: 0 0 4px; font-size: 13px; color: var(--muted); }
+
+.roadmap-banner {
+  margin: 28px 0 0; padding: 16px 18px;
+  background: var(--card-bg); border: 1px dashed #c7c9e0; border-radius: 12px;
+  font-size: 13px; color: var(--muted); line-height: 1.5;
+}
+.roadmap-banner strong { color: var(--text); }
+
+/* ---------- About page ---------- */
+.about-body { max-width: 720px; margin: 0 auto; padding: 36px 20px 60px; line-height: 1.7; font-size: 15px; }
+.about-body h1 { font-size: 28px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.02em; }
+.about-body h2 { font-size: 18px; font-weight: 800; margin: 32px 0 10px; }
+.about-body p { margin: 0 0 14px; color: var(--text); }
+.about-body .lead { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+.about-body a.btn {
+  display: inline-block; margin-top: 6px; background: var(--brand); color: white;
+  text-decoration: none; padding: 11px 22px; border-radius: 999px; font-weight: 700; font-size: 14px;
+}
+.disclaimer-box {
+  background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber-text);
+  border-radius: 10px; padding: 16px 18px; font-size: 13.5px; margin: 20px 0; line-height: 1.6;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 40px;
+  background: var(--brand-darker);
+  color: rgba(255,255,255,0.75);
+  padding: 30px 20px 24px;
+  font-size: 13px;
+}
+.site-footer .wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.site-footer .fb { font-weight: 800; color: white; font-size: 15px; }
+.site-footer .footer-links { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.site-footer .footer-links a { text-decoration: none; opacity: 0.85; }
+.site-footer .footer-links a:hover { opacity: 1; }
+.site-footer .fine-print { font-size: 11.5px; opacity: 0.6; margin-top: 10px; max-width: 560px; }
+
+/* ---------- Shopping list ---------- */
+.shopping-list-toggle {
+  position: fixed; bottom: 20px; right: 20px; z-index: 45;
+  background: var(--accent); color: white; border: none; border-radius: 999px;
+  padding: 14px 22px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit;
+  box-shadow: 0 6px 18px rgba(6,182,212,0.35);
+}
+.shopping-list-toggle:hover { background: var(--accent-dark); }
+.shopping-list-panel {
+  position: fixed; bottom: 0; right: 0; width: 380px; max-width: 94vw; max-height: 80vh;
+  background: white; border-radius: 16px 0 0 0; box-shadow: 0 -6px 24px rgba(17,24,39,0.18);
+  padding: 18px; overflow-y: auto; display: none; z-index: 46;
+}
+.shopping-list-panel.open { display: block; }
+.shopping-list-panel h3 { margin: 0 0 12px; font-size: 16px; font-weight: 800; }
+.shopping-list-panel .sl-item {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+.shopping-list-panel .sl-remove {
+  border: none; background: var(--brand-light); color: var(--brand); cursor: pointer;
+  font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px;
+}
+.shopping-list-panel .sl-empty { color: var(--muted); font-size: 13px; }
+.compare-btn {
+  width: 100%; margin-top: 14px; padding: 11px; border: none; border-radius: 999px;
+  background: var(--accent); color: white; font-weight: 700; font-size: 13.5px; cursor: pointer;
+  font-family: inherit;
+}
+.compare-btn:hover { background: var(--accent-dark); }
+.compare-results { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 10px; }
+.compare-results .store-result { display: flex; justify-content: space-between; font-size: 13px; padding: 7px 0; }
+.compare-results .store-result.best {
+  font-weight: 800; color: var(--success); background: var(--success-light);
+  margin: 0 -8px; padding: 7px 8px; border-radius: 8px;
+}
+.compare-results .coverage { color: var(--muted); font-size: 11px; font-weight: 400; }
+.compare-note { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+
+/* ============================================================
+   Mobile responsive rules — the site had NONE of these before
+   the launch-readiness audit; without a viewport tag + these
+   rules, phones were rendering a shrunk-down desktop layout.
+   ============================================================ */
+@media (max-width: 720px) {
+  .header-top { padding: 10px 14px; gap: 10px; }
+  .brand-row .wordmark { font-size: 17px; }
+  .header-search { order: 3; max-width: 100%; flex-basis: 100%; }
+  .nav-links { order: 2; font-size: 12.5px; gap: 12px; }
+  .header-bottom .wrap { padding: 7px 14px; }
+
+  .hero { padding: 28px 14px 26px; }
+  .hero h1 { font-size: 25px; }
+  .hero p.sub { font-size: 13.5px; }
+  .stat-row { gap: 8px; }
+  .stat-chip { font-size: 12px; padding: 7px 12px; }
+
+  .page-header { padding: 16px 14px; }
+  .page-header h1 { font-size: 20px; }
+
+  .wrap { padding: 0 14px; }
+  .toolbar-inner { gap: 8px; }
+  .toolbar select { flex: 1; min-width: 0; }
+  .pill-row { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+  .pill { flex-shrink: 0; }
+
+  .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .card { padding: 12px; }
+  .card .name { font-size: 13.5px; min-height: 36px; }
+  .card .sale-price { font-size: 18px; }
+
+  .shopping-list-toggle { bottom: 14px; right: 14px; padding: 12px 18px; font-size: 13px; }
+  .shopping-list-panel { width: 100%; max-width: 100vw; border-radius: 16px 16px 0 0; }
+
+  .about-body { padding: 24px 16px 48px; }
+  .about-body h1 { font-size: 23px; }
+}
+
+/* ============================================================
+   2026-12-09 redesign (phone first): compact header with the
+   store links as one sideways-scrolling row of chips, a short
+   hero with buttons, "Top deals" and "Shop by category" near
+   the top, store colors, and dates that read GREEN while a sale
+   is still on, YELLOW on its last day, RED when a store has no sale.
+   ============================================================ */
+.header-bottom { display: none; }
+.nav-links {
+  flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; max-width: 100%;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  flex-shrink: 0; white-space: nowrap; opacity: 1; padding: 6px 12px;
+  border-radius: 999px; background: rgba(255,255,255,0.14); font-weight: 600;
+}
+.nav-links a:hover { background: rgba(255,255,255,0.24); }
+.nav-links a.current { background: white; color: var(--brand); border-bottom: none; font-weight: 800; }
+
+.hero { padding: 34px 20px 30px; text-align: center; }
+.hero h1 { font-size: 32px; line-height: 1.15; max-width: 640px; margin: 0 auto 10px; }
+.hero-cta { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.hero-cta a {
+  text-decoration: none; font-weight: 800; font-size: 14.5px; border-radius: 999px;
+  padding: 12px 22px; transition: transform .12s ease;
+}
+.hero-cta a:hover { transform: translateY(-1px); }
+.hero-cta .btn-primary { background: white; color: var(--brand); box-shadow: 0 6px 16px rgba(17,24,39,0.18); }
+.hero-cta .btn-ghost { background: rgba(255,255,255,0.14); color: white; border: 1px solid rgba(255,255,255,0.4); }
+.stat-row { margin-top: 18px; }
+.stat-chip { background: rgba(255,255,255,0.14); color: white; box-shadow: none; }
+.stat-chip strong { color: white; }
+
+.section-title { scroll-margin-top: 80px; }
+
+/* Top deals: one sideways-scrolling row */
+.top-deals {
+  display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 10px 2px 12px; margin: 0 -2px; scrollbar-width: thin;
+}
+.td-card {
+  flex: 0 0 168px; scroll-snap-align: start; text-align: left; border: none; cursor: pointer;
+  border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
+  font-family: inherit; color: var(--text); box-shadow: 0 2px 8px rgba(17,24,39,0.06);
+}
+.td-card .td-top { display: flex; justify-content: space-between; align-items: center; }
+.td-card .td-icon {
+  width: 34px; height: 34px; border-radius: 50%; background: white;
+  display: flex; align-items: center; justify-content: center; font-size: 17px;
+}
+.td-card .td-off { background: var(--success); color: white; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+.td-card .td-name {
+  font-size: 13px; font-weight: 700; line-height: 1.3; min-height: 34px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.td-card .td-store { font-size: 11.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+.td-card .td-price { font-size: 17px; font-weight: 800; }
+.td-card .td-old { font-size: 12px; color: var(--muted); text-decoration: line-through; margin-left: 4px; font-weight: 500; }
+
+/* Shop by category tiles */
+.cat-tiles {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 8px; margin: 10px 0 0;
+}
+.cat-tile {
+  border: none; border-radius: 14px; padding: 10px 10px; cursor: pointer; font-family: inherit;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left;
+  transition: transform .12s ease;
+}
+.cat-tile:hover { transform: translateY(-1px); }
+.cat-tile .ct-icon { font-size: 20px; }
+.cat-tile .ct-name { font-size: 12.5px; font-weight: 800; line-height: 1.2; }
+.cat-tile .ct-n { font-size: 11.5px; opacity: 0.75; font-weight: 600; }
+
+/* Store colors */
+.sdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.card .store-tag { display: inline-flex; align-items: center; gap: 5px; }
+.store-card { border-top: 4px solid var(--store-color, var(--brand)); }
+.store-card .avatar { background: var(--store-color, var(--brand)); color: white; font-size: 14px; }
+.store-card .head { display: flex; align-items: center; gap: 10px; }
+
+/* Deal cards: a touch of depth */
+.card { box-shadow: 0 1px 3px rgba(17,24,39,0.06); border: 1px solid rgba(17,24,39,0.04); }
+
+/* Sale dates: GREEN while the sale is still on */
+.date-banner.valid { background: var(--success-light); color: #036b4a; border: 1px solid #b8e6d2; }
+.date-banner.today { background: #FEFCE8; color: #854D0E; border: 1px solid #FDE047; }
+.date-banner.notice { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+.date-banner.none { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+.store-card .d.valid { color: var(--success); }
+.store-card .d.today { color: #A16207; }
+.store-card .d.none { color: #DC2626; }
+
+/* Lower-page cards (signup etc.) no longer overlap the hero */
+.after-grid .signup-section { margin-top: 10px; padding: 0; }
+.after-grid .signup-card { box-shadow: none; border: 1px solid var(--border); }
+
+@media (max-width: 720px) {
+  .header-top { flex-wrap: wrap; }
+  .nav-links { order: 3; width: 100%; font-size: 12.5px; }
+  .header-search { order: 2; }
+  .hero { padding: 24px 14px 22px; }
+  .hero h1 { font-size: 24px; }
+  .hero-cta a { padding: 11px 18px; font-size: 13.5px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card .card-actions { gap: 4px; }
+  .card .report-btn { width: 30px; font-size: 13px; }
+  .card .add-btn { padding: 9px 6px; font-size: 12.5px; }
+  .section-title { margin-top: 26px; font-size: 17px; }
+}
+</style>
+
+<style>
+.sec-body{max-width:1100px;margin:0 auto;padding:16px}
+.sec-intro{font-size:.95rem;color:#334155;margin:8px 0 14px}
+.store-block{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 16px;margin:12px 0}
+.store-block h2{font-size:1.05rem;margin:0 0 4px}
+.store-block .meta{font-size:.8rem;color:#64748B;margin-bottom:6px}
+.deal-list{margin:0;padding-left:18px;font-size:.92rem;line-height:1.55}
+.deal-list s{color:#94A3B8}
+.deal-list .pct{color:#047857;font-weight:600;font-size:.8rem}
+.deal-list .u{color:#64748B;font-size:.8rem}
+.link-box{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 16px;margin:14px 0}
+.link-box h2{font-size:1rem;margin:0 0 8px}
+.link-row{display:flex;flex-wrap:wrap;gap:6px}
+.link-row a{font-size:.85rem;text-decoration:none;color:#1D3FEB;border:1px solid #C7D2FE;border-radius:999px;padding:3px 10px;background:#F5F7FF}
+.empty-note{background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:12px;margin:12px 0}
+.hub-store{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 16px;margin:12px 0}
+.hub-store h2{font-size:1.1rem;margin:0 0 4px}
+.hub-store h2 a{color:inherit}
+</style>
+</head>
+<body>
+<div class="site-header">
+  <div class="header-top">
+    <a class="brand-row" href="index.html">
+      
+<svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="44" height="44" rx="13" fill="var(--brand)"/>
+  <path d="M12 15h3l3.2 14.5a2 2 0 0 0 2 1.6h11a2 2 0 0 0 1.95-1.55L35.5 19H18" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="21" cy="35" r="2" fill="white"/>
+  <circle cx="30" cy="35" r="2" fill="white"/>
+  <circle cx="34" cy="14" r="7" fill="var(--accent)"/>
+  <path d="M31.6 14l1.6 1.6L36.6 12" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
+
+      <span class="wordmark">The Weekly Specials</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="current">Home</a><a href="about.html">About</a><a href="aisle-9-lakewood-weekly-specials/">Aisle 9</a><a href="aldi.html">Aldi</a><a href="bingo.html">Bingo</a><a href="gourmet-glatt-lakewood-weekly-specials/">Gourmet Glatt</a><a href="kosher-village-lakewood-weekly-specials/">Kosher Village</a><a href="kosher-west-lakewood-weekly-specials/">Kosher West</a><a href="moishas-howell-weekly-specials/">Moisha's (Howell)</a><a href="nutmeg-lakewood-weekly-specials/">Nutmeg</a><a href="seasons-lakewood-weekly-specials/">Seasons</a><a href="shoprite.html">ShopRite</a>
+    </div>
+  </div>
+</div>
+<div class="page-header">
+  <div class="wrap">
+    <h1>🍲 Lakewood kosher prepared foods specials this week</h1>
+    <div class="sub">Lakewood, NJ &middot; 18 specials &middot; updated Dec 21, 2026</div>
+  </div>
+</div>
+<div class="sec-body">
+<p class="sec-intro">Every prepared foods special this week at the kosher supermarkets in Lakewood, NJ, side by side: 18 sale prices from 4 stores, cheapest first in each store. Prices come from each store's own flyer or site. The Weekly Specials is not a store and is not run by any of them.</p><div class="store-block"><h2><a href="gourmet-glatt-lakewood-weekly-specials/">Gourmet Glatt</a></h2>
+<div class="meta">8 prepared foods specials &middot; Sun, Dec 20 – Fri, Dec 25</div>
+<ul class="deal-list"><li data-end="2026-12-25">Bread &amp; Butter Hot Latte, All Flavors (Madison only) &ndash; <b>$3.99</b></li><li data-end="2026-12-25">Green Bowl Grab N Go Yogurt Cup with Fruit (Jackson only) &ndash; <b>$4.49</b></li><li data-end="2026-12-25">Green Bowl Scrambled Egg Sandwich (Jackson only) &ndash; <b>$4.49</b></li><li data-end="2026-12-25">6 Pieces Matzo Balls (take-out) &ndash; <b>$5.99</b></li><li data-end="2026-12-25">Chicken, 1 Main Dish + 2 Side Dishes (Tuesday 12-6 PM, max 6 per person) &ndash; <b>$8.99</b> <span class="u">each</span></li><li data-end="2026-12-25">Cholent Combo (Thursday &amp; Friday only, from the hot table) &ndash; <b>$9.99</b></li><li data-end="2026-12-25">Fish, 1 Main Dish + 2 Side Dishes (Tuesday 12-6 PM, max 6 per person) &ndash; <b>$11.99</b> <span class="u">each</span></li><li data-end="2026-12-25">Green Bowl Grab N Go Lemon Zest Garden with Salmon (Jackson only) &ndash; <b>$14.99</b></li></ul></div><div class="store-block"><h2><a href="seasons-lakewood-weekly-specials/">Seasons</a></h2>
+<div class="meta">7 prepared foods specials &middot; Sun, Dec 20 – Fri, Dec 25</div>
+<ul class="deal-list"><li data-end="2026-12-25">Seasons Stuffed Cabbage (Grab n' Go) &ndash; <b>$4.49</b> <s>was $4.99</s> <span class="pct">10% off</span></li><li data-end="2026-12-25">Soup Lukshen &amp; Matzah Balls (Shabbos Special, Thursday &amp; Friday) &ndash; <b>$4.99</b> <s>was $5.49</s> <span class="pct">9% off</span></li><li data-end="2026-12-25">Overnight Potato Kugel (Shabbos Special, Thursday &amp; Friday) &ndash; <b>$7.49</b> <span class="u">lb</span> <s>was $7.99</s> <span class="pct">6% off</span></li><li data-end="2026-12-25">Seasons Fried Rice (Grab n' Go) &ndash; <b>$7.49</b> <span class="u">lb</span> <s>was $7.99</s> <span class="pct">6% off</span></li><li data-end="2026-12-25">Seasons Sauteed Broccoli (Grab n' Go) &ndash; <b>$7.99</b> <span class="u">lb</span> <s>was $8.99</s> <span class="pct">11% off</span></li><li data-end="2026-12-25">Seasons Grab n' Go Meal (Grab n' Go) &ndash; <b>$14.99</b></li><li data-end="2026-12-25">Captain Crunch Chicken Fingers (Shabbos Special, Thursday &amp; Friday) &ndash; <b>$16.99</b> <span class="u">lb</span> <s>was $17.99</s> <span class="pct">6% off</span></li></ul></div><div class="store-block"><h2><a href="moishas-howell-weekly-specials/">Moisha's (Howell)</a></h2>
+<div class="meta">2 prepared foods specials &middot; Wed, Dec 16 – Tue, Dec 22</div>
+<ul class="deal-list"><li data-end="2026-12-22">Pizza Lunch Special 2 Slices and French Fries (Mon-Thu, 11am-4pm) &ndash; <b>$6.99</b></li><li data-end="2026-12-22">Prime Gourmet Sweet Chili Baby Chicken &ndash; <b>$12.49</b> <span class="u">lb</span></li></ul></div><div class="store-block"><h2><a href="nutmeg-lakewood-weekly-specials/">Nutmeg</a></h2>
+<div class="meta">1 prepared foods specials &middot; Wed, Dec 16 – Tue, Dec 22</div>
+<ul class="deal-list"><li data-end="2026-12-22">Acai Bowl Med &ndash; <b>$7.99</b> <s>was $9.99</s> <span class="pct">20% off</span></li></ul></div><div class="link-box"><h2>Lakewood kosher specials by section</h2><div class="link-row"><a href="lakewood-kosher-produce-specials/">🍎 Produce</a><a href="lakewood-kosher-beef-and-meat-specials/">🥩 Beef & Meat</a><a href="lakewood-kosher-chicken-specials/">🍗 Chicken</a><a href="lakewood-kosher-deli-and-franks-specials/">🌭 Deli & Franks</a><a href="lakewood-kosher-fish-specials/">🐟 Fish</a><a href="lakewood-kosher-dips-salads-and-sides-specials/">🥙 Dips, Salads & Sides</a><a href="lakewood-kosher-dairy-specials/">🥛 Dairy</a><a href="lakewood-kosher-cheese-specials/">🧀 Cheese</a><a href="lakewood-kosher-bakery-specials/">🥐 Bakery</a><a href="lakewood-kosher-frozen-specials/">🧊 Frozen</a><a href="lakewood-kosher-ice-cream-and-frozen-treats-specials/">🍦 Ice Cream & Frozen Treats</a><a href="lakewood-kosher-beverages-specials/">🥤 Beverages</a><a href="lakewood-kosher-breakfast-and-cereal-specials/">🥣 Breakfast & Cereal</a><a href="lakewood-kosher-baking-specials/">🧁 Baking</a><a href="lakewood-kosher-pasta-rice-and-grains-specials/">🍝 Pasta, Rice & Grains</a><a href="lakewood-kosher-sauces-and-condiments-specials/">🥫 Sauces & Condiments</a><a href="lakewood-kosher-canned-and-jarred-specials/">🫙 Canned & Jarred</a><a href="lakewood-kosher-pantry-specials/">🫒 Pantry</a><a href="lakewood-kosher-candy-and-chocolate-specials/">🍫 Candy & Chocolate</a><a href="lakewood-kosher-chips-and-snacks-specials/">🍿 Chips & Snacks</a><a href="lakewood-kosher-cookies-and-crackers-specials/">🍪 Cookies & Crackers</a><a href="lakewood-kosher-paper-and-plastic-specials/">🍽️ Paper & Plastic</a><a href="lakewood-kosher-household-specials/">🧻 Household</a><a href="lakewood-kosher-health-and-beauty-specials/">🧴 Health & Beauty</a></div></div><div class="link-box"><h2>Weekly specials by store</h2><div class="link-row"><a href="aisle-9-lakewood-weekly-specials/">Aisle 9</a><a href="aldi.html">Aldi</a><a href="bingo.html">Bingo</a><a href="gourmet-glatt-lakewood-weekly-specials/">Gourmet Glatt</a><a href="kosher-village-lakewood-weekly-specials/">Kosher Village</a><a href="kosher-west-lakewood-weekly-specials/">Kosher West</a><a href="moishas-howell-weekly-specials/">Moisha's (Howell)</a><a href="nutmeg-lakewood-weekly-specials/">Nutmeg</a><a href="seasons-lakewood-weekly-specials/">Seasons</a><a href="shoprite.html">ShopRite</a><a href="lakewood-kosher-supermarkets/">Store hours and phone numbers</a></div></div>
+</div>
+
+<div class="site-footer">
+  <div class="wrap">
+    <div class="fb">The Weekly Specials</div>
+    <div>This week's grocery specials in Lakewood, all in one place.</div>
+    <div class="footer-links">
+      <a href="index.html" class="current">Home</a><a href="about.html">About</a><a href="aisle-9-lakewood-weekly-specials/">Aisle 9</a><a href="aldi.html">Aldi</a><a href="bingo.html">Bingo</a><a href="gourmet-glatt-lakewood-weekly-specials/">Gourmet Glatt</a><a href="kosher-village-lakewood-weekly-specials/">Kosher Village</a><a href="kosher-west-lakewood-weekly-specials/">Kosher West</a><a href="moishas-howell-weekly-specials/">Moisha's (Howell)</a><a href="nutmeg-lakewood-weekly-specials/">Nutmeg</a><a href="seasons-lakewood-weekly-specials/">Seasons</a><a href="shoprite.html">ShopRite</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">SMS terms</a>
+      <a href="mailto:practicer247@gmail.com?subject=Wrong%20price%20on%20The%20Weekly%20Specials">Report a wrong price</a>
+    </div>
+    <div class="footer-links footer-seo">
+      <a href="lakewood-kosher-supermarkets/">Lakewood kosher supermarkets: hours and phone</a>
+      <a href="lakewood-kosher-produce-specials/">Produce specials</a><a href="lakewood-kosher-beef-and-meat-specials/">Beef & Meat specials</a><a href="lakewood-kosher-chicken-specials/">Chicken specials</a><a href="lakewood-kosher-deli-and-franks-specials/">Deli & Franks specials</a><a href="lakewood-kosher-fish-specials/">Fish specials</a><a href="lakewood-kosher-prepared-foods-specials/">Prepared Foods specials</a><a href="lakewood-kosher-dips-salads-and-sides-specials/">Dips, Salads & Sides specials</a><a href="lakewood-kosher-dairy-specials/">Dairy specials</a><a href="lakewood-kosher-cheese-specials/">Cheese specials</a><a href="lakewood-kosher-bakery-specials/">Bakery specials</a><a href="lakewood-kosher-frozen-specials/">Frozen specials</a><a href="lakewood-kosher-ice-cream-and-frozen-treats-specials/">Ice Cream & Frozen Treats specials</a><a href="lakewood-kosher-beverages-specials/">Beverages specials</a><a href="lakewood-kosher-breakfast-and-cereal-specials/">Breakfast & Cereal specials</a><a href="lakewood-kosher-baking-specials/">Baking specials</a><a href="lakewood-kosher-pasta-rice-and-grains-specials/">Pasta, Rice & Grains specials</a><a href="lakewood-kosher-sauces-and-condiments-specials/">Sauces & Condiments specials</a><a href="lakewood-kosher-canned-and-jarred-specials/">Canned & Jarred specials</a><a href="lakewood-kosher-pantry-specials/">Pantry specials</a><a href="lakewood-kosher-candy-and-chocolate-specials/">Candy & Chocolate specials</a><a href="lakewood-kosher-chips-and-snacks-specials/">Chips & Snacks specials</a><a href="lakewood-kosher-cookies-and-crackers-specials/">Cookies & Crackers specials</a><a href="lakewood-kosher-paper-and-plastic-specials/">Paper & Plastic specials</a><a href="lakewood-kosher-household-specials/">Household specials</a><a href="lakewood-kosher-health-and-beauty-specials/">Health & Beauty specials</a>
+    </div>
+    <div class="fine-print">Prices and sale dates are pulled from each store's own site and updated regularly; they may change without notice. Always confirm at checkout. The Weekly Specials is an independent, unofficial project and is not affiliated with the stores listed.</div>
+  </div>
+</div>
+<script data-goatcounter="https://practicer247.goatcounter.com/count"
+  async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){var t=new Date(),d=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+document.querySelectorAll("li[data-end]").forEach(function(li){var e=li.getAttribute("data-end");if(e&&e<d)li.style.display="none";});})();
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
+</script>
+</body>
+</html>

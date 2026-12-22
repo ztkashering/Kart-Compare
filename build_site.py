@@ -52,6 +52,7 @@ standard library + HTML/CSS/JS. (gen_assets.py, run separately, does use
 Pillow to draw the placeholder icons/share image.)
 """
 
+import collections
 import json
 import os
 import re
@@ -200,6 +201,11 @@ def store_initials(name):
 KEYWORD_PAGES = {
     "gourmet-glatt": "gourmet-glatt-lakewood-weekly-specials",
     "kosher-west": "kosher-west-lakewood-weekly-specials",
+    "seasons": "seasons-lakewood-weekly-specials",
+    "nutmeg": "nutmeg-lakewood-weekly-specials",
+    "aisle-9": "aisle-9-lakewood-weekly-specials",
+    "kosher-village": "kosher-village-lakewood-weekly-specials",
+    "moishas": "moishas-howell-weekly-specials",
 }
 
 
@@ -245,7 +251,73 @@ STORE_INFO = {
                      "12 PM Thursday, 9 AM Friday. Minimum order $100 in Lakewood, $150 in Jackson and Toms River."),
         "sale_day": "Specials usually run Wednesday to Tuesday.",
     },
+    "seasons": {
+        "checked": "2026-12-22",
+        "source": "seasonskosher.com",
+        "locations": [
+            {"name": "Seasons", "address": "711 Cedarbridge Avenue, Lakewood, NJ 08701", "phone": "(732) 813-7700",
+             "hours": [("Sunday – Tuesday", "7:00 AM – 9:00 PM"), ("Wednesday", "7:00 AM – 11:00 PM"),
+                       ("Thursday", "7:00 AM – 12:00 AM"), ("Friday", "6:00 AM – 2 hours before Shabbos"),
+                       ("Shabbos", "Closed")]},
+        ],
+        "sale_day": "A new flyer usually comes out Saturday night, and the online list changes by Monday morning.",
+    },
+    "nutmeg": {
+        "checked": "2026-12-22",
+        "source": "nutmegkoshermarket.com",
+        "locations": [
+            {"name": "Nutmeg", "address": "485 Locust St, Unit 13, Lakewood, NJ 08701", "phone": "(732) 285-9400",
+             "hours": [("Sunday", "8:00 AM – 12:00 AM"), ("Monday – Wednesday", "7:00 AM – 12:00 AM"),
+                       ("Thursday", "7:00 AM – 1:00 AM"), ("Friday", "7:00 AM – 1 hour before Shabbos"),
+                       ("Motzei Shabbos", "9:00 PM – 12:00 AM")]},
+        ],
+        "sale_day": "Specials usually run Wednesday to Tuesday.",
+    },
+    "aisle-9": {
+        "checked": "2026-12-22",
+        "source": "aisle9market.com",
+        "locations": [
+            {"name": "Aisle 9", "address": "951 Madison Ave, Lakewood, NJ 08701", "phone": "(732) 592-4545",
+             "hours": [("Sunday – Thursday", "7:00 AM – 12:00 AM"), ("Friday", "7:00 AM – 1 hour before Shabbos"),
+                       ("Motzei Shabbos", "30 minutes after the zman – 12:00 AM")]},
+        ],
+        "sale_day": "Specials usually run Wednesday to Tuesday.",
+    },
+    "kosher-village": {
+        "checked": "2026-12-22",
+        "source": "koshervillage.com",
+        "locations": [
+            {"name": "Kosher Village", "address": "911 E County Line Rd, #108, Lakewood, NJ 08701", "phone": "(732) 905-1115",
+             "hours": [("Motzei Shabbos", "45 minutes after the zman – 12:00 AM"),
+                       ("Other days", "Not listed on the store's site, call to check")]},
+        ],
+        "delivery": "The store's site says it delivers.",
+        "sale_day": "Specials usually run Wednesday to Tuesday.",
+    },
+    "moishas": {
+        "checked": "2026-12-22",
+        "source": "howell.moishas.com",
+        "seo_name": "Moisha's",
+        "town": "Howell",
+        "locations": [
+            {"name": "Moisha's Supermarket", "address": "4861 US-9, Howell, NJ 07731", "phone": "(732) 913-1900",
+             "hours": [("Sunday", "8:00 AM – 10:00 PM"), ("Monday – Tuesday", "7:30 AM – 10:00 PM"),
+                       ("Wednesday", "7:30 AM – 11:00 PM"), ("Thursday", "7:00 AM – 12:00 AM"),
+                       ("Friday", "7:00 AM – 2 hours before Shabbos"), ("Shabbos", "Closed")]},
+        ],
+        "hechsher": "The whole store is under the KCL.",
+        "delivery": "The store's site says it delivers. EBT accepted.",
+        "sale_day": "Specials usually run Wednesday to Tuesday.",
+    },
 }
+
+
+def seo_name(slug, store_name):
+    return STORE_INFO.get(slug, {}).get("seo_name", store_name)
+
+
+def seo_town(slug):
+    return STORE_INFO.get(slug, {}).get("town", TOWN)
 
 
 def store_info_html(slug, store_name):
@@ -256,7 +328,7 @@ def store_info_html(slug, store_name):
     for loc in info["locations"]:
         tel = "+1" + re.sub(r"[^0-9]", "", loc["phone"])
         rows = "".join(f"<tr><th>{d}</th><td>{h}</td></tr>" for d, h in loc["hours"])
-        title = f"{store_name} {loc['name']}" if loc["name"] != store_name else store_name
+        title = loc["name"] if loc["name"].startswith(seo_name(slug, store_name)) else f"{store_name} {loc['name']}"
         blocks.append(f"""
       <div class="si-loc">
         <h3>{title}</h3>
@@ -267,11 +339,12 @@ def store_info_html(slug, store_name):
     checked = friendly_date(date.fromisoformat(info["checked"]))
     return f"""
     <section class="store-info" id="store-info">
-      <h2>{store_name} {TOWN} store info</h2>
+      <h2>{seo_name(slug, store_name)} {seo_town(slug)} store info: hours, phone and address</h2>
       <div class="si-grid">{''.join(blocks)}
       </div>
-      <p class="si-line"><strong>Delivery:</strong> {info['delivery']}</p>
-      <p class="si-line"><strong>Sale week:</strong> {info['sale_day']}</p>
+      {f'<p class="si-line"><strong>Kosher:</strong> {info["hechsher"]}</p>' if info.get("hechsher") else ""}
+      {f'<p class="si-line"><strong>Delivery:</strong> {info["delivery"]}</p>' if info.get("delivery") else ""}
+      {f'<p class="si-line"><strong>Sale week:</strong> {info["sale_day"]}</p>' if info.get("sale_day") else ""}
       <p class="si-note">Hours and phone numbers come from {info['source']}, checked {checked}. Yom Tov and Erev Yom Tov hours change, so call the store before you go.</p>
     </section>"""
 
@@ -1262,6 +1335,10 @@ def footer_html(stores, current_slug=None, about_current=False):
       <a href="terms.html">SMS terms</a>
       <a href="mailto:{CONTACT_EMAIL}?subject=Wrong%20price%20on%20{BRAND_NAME_URL}">Report a wrong price</a>
     </div>
+    <div class="footer-links footer-seo">
+      <a href="lakewood-kosher-supermarkets/">Lakewood kosher supermarkets: hours and phone</a>
+      {"".join(f'<a href="lakewood-kosher-{re.sub(r"[^a-z0-9]+", "-", c.lower().replace("&", "and")).strip("-")}-specials/">{c} specials</a>' for c in ICONS)}
+    </div>
     <div class="fine-print">Prices and sale dates are pulled from each store's own site and updated regularly; they may change without notice. Always confirm at checkout. {BRAND_NAME} is an independent, unofficial project and is not affiliated with the stores listed.</div>
   </div>
 </div>"""
@@ -2161,17 +2238,18 @@ def build_store_page(store_slug, store_name, deals, stores):
             f, t = date.fromisoformat(d_from), date.fromisoformat(d_to)
             dates = (f"{f.strftime('%b')} {f.day}–{t.day}" if f.month == t.month
                      else f"{f.strftime('%b')} {f.day} – {t.strftime('%b')} {t.day}")
-        page_title = (f"{store_name} {TOWN} Weekly Specials This Week"
+        nm, town = seo_name(store_slug, store_name), seo_town(store_slug)
+        page_title = (f"{nm} {town} Weekly Specials & Circular"
                       + (f" ({dates})" if dates else "") + f" | {BRAND_NAME}")
         description = (
-            f"{store_name} {TOWN}, NJ weekly specials and sale flyer"
+            f"{nm} {town}, NJ weekly specials, sale circular and weekly ad"
             + (f" for {dates}: all {len(deals)} sale prices" if deals else "")
-            + f", plus store hours, phone and delivery. Kosher only, updated every week."
+            + f", plus store hours and phone number. Kosher only, updated every week."
         )
         page_header = page_header.replace(
             f"<h1>{store_name} weekly specials</h1>",
-            f"<h1>{store_name} {TOWN} weekly specials</h1>")
-        extra_body = store_info_html(store_slug, store_name) + STORE_PAGE_EXTRA_CSS
+            f"<h1>{nm} {town} weekly specials</h1>")
+        extra_body = store_info_html(store_slug, store_name) + store_section_links(store_slug, store_name) + STORE_PAGE_EXTRA_CSS
         grid_static = static_deals_html(deals)
     html = PAGE_TEMPLATE.format(
         head_tags=head_tags(page_title, description, store_href(store_slug)),
@@ -2242,6 +2320,323 @@ def redirect_page(new_path, store_name):
 </body>
 </html>
 """
+
+
+# --- Section pages and the store list page (SEO plan, step 2, 2026-12-22) ---
+# One page per section across every store ("Lakewood kosher chicken
+# specials"), one per store + section where that store had 10 or more deals
+# in that section when these pages were made, and one page listing every
+# store with its hours and phone. The lists below are fixed on purpose: a
+# page Google already knows keeps its address even in a week with no deals
+# (it then says so and asks Google not to list it until deals come back).
+CATEGORY_LIST = list(ICONS.keys())
+HUB_PATH = "lakewood-kosher-supermarkets/"
+STORE_SECTION_PAGES = [
+    ('aisle-9', 'Candy & Chocolate'),
+    ('aisle-9', 'Chips & Snacks'),
+    ('aisle-9', 'Cookies & Crackers'),
+    ('aisle-9', 'Paper & Plastic'),
+    ('gourmet-glatt', 'Beef & Meat'),
+    ('gourmet-glatt', 'Fish'),
+    ('gourmet-glatt', 'Frozen'),
+    ('kosher-village', 'Beverages'),
+    ('kosher-village', 'Candy & Chocolate'),
+    ('kosher-village', 'Chips & Snacks'),
+    ('kosher-village', 'Paper & Plastic'),
+    ('kosher-west', 'Beef & Meat'),
+    ('kosher-west', 'Beverages'),
+    ('kosher-west', 'Breakfast & Cereal'),
+    ('kosher-west', 'Candy & Chocolate'),
+    ('kosher-west', 'Chips & Snacks'),
+    ('kosher-west', 'Cookies & Crackers'),
+    ('kosher-west', 'Dairy'),
+    ('kosher-west', 'Dips, Salads & Sides'),
+    ('kosher-west', 'Fish'),
+    ('kosher-west', 'Ice Cream & Frozen Treats'),
+    ('kosher-west', 'Pantry'),
+    ('kosher-west', 'Produce'),
+    ('moishas', 'Beef & Meat'),
+    ('moishas', 'Candy & Chocolate'),
+    ('moishas', 'Chicken'),
+    ('moishas', 'Frozen'),
+    ('nutmeg', 'Baking'),
+    ('nutmeg', 'Candy & Chocolate'),
+    ('nutmeg', 'Canned & Jarred'),
+    ('nutmeg', 'Cheese'),
+    ('nutmeg', 'Chicken'),
+    ('nutmeg', 'Chips & Snacks'),
+    ('nutmeg', 'Cookies & Crackers'),
+    ('nutmeg', 'Dairy'),
+    ('nutmeg', 'Deli & Franks'),
+    ('nutmeg', 'Dips, Salads & Sides'),
+    ('nutmeg', 'Fish'),
+    ('nutmeg', 'Frozen'),
+    ('nutmeg', 'Pantry'),
+    ('nutmeg', 'Paper & Plastic'),
+    ('nutmeg', 'Pasta, Rice & Grains'),
+    ('nutmeg', 'Produce'),
+    ('nutmeg', 'Sauces & Condiments'),
+    ('seasons', 'Baking'),
+    ('seasons', 'Breakfast & Cereal'),
+    ('seasons', 'Candy & Chocolate'),
+    ('seasons', 'Dairy'),
+    ('seasons', 'Deli & Franks'),
+    ('seasons', 'Frozen'),
+    ('seasons', 'Pantry'),
+    ('seasons', 'Sauces & Condiments'),
+]
+
+
+def cat_slug(cat):
+    return re.sub(r"[^a-z0-9]+", "-", cat.lower().replace("&", "and")).strip("-")
+
+
+def category_href(cat):
+    return f"lakewood-kosher-{cat_slug(cat)}-specials/"
+
+
+def store_section_href(slug, cat):
+    base = KEYWORD_PAGES[slug].replace("-weekly-specials", "")
+    return f"{base}-{cat_slug(cat)}-specials/"
+
+
+def store_section_links(slug, store_name):
+    cats = [c for (s2, c) in STORE_SECTION_PAGES if s2 == slug]
+    if not cats:
+        return ""
+    links = "".join(f'<a href="{store_section_href(slug, c)}">{ICONS.get(c, "")} {c}</a>' for c in cats)
+    return (f'<div class="link-box"><h2>{seo_name(slug, store_name)} specials by section</h2>'
+            f'<div class="link-row">{links}</div>'
+            f'<p class="si-note"><a href="{HUB_PATH}">All Lakewood kosher supermarkets: hours and phone numbers</a></p></div>')
+
+
+def _esc(t):
+    return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def deal_items_html(deals):
+    rows = []
+    for d in sorted(deals, key=lambda x: (x["sale_price"], x["item_name"].lower())):
+        was = ""
+        if d.get("original_price") and d["original_price"] > d["sale_price"]:
+            pct = round((1 - d["sale_price"] / d["original_price"]) * 100)
+            was = f' <s>was ${d["original_price"]:.2f}</s> <span class="pct">{pct}% off</span>'
+        unit = f' <span class="u">{_esc(d["unit"])}</span>' if d.get("unit") else ""
+        rows.append(f'<li data-end="{d.get("date_valid_to") or ""}">{_esc(d["item_name"])} &ndash; '
+                    f'<b>${d["sale_price"]:.2f}</b>{unit}{was}</li>')
+    return "<ul class=\"deal-list\">" + "".join(rows) + "</ul>"
+
+
+SECTION_PAGE_CSS = """
+<style>
+.sec-body{max-width:1100px;margin:0 auto;padding:16px}
+.sec-intro{font-size:.95rem;color:#334155;margin:8px 0 14px}
+.store-block{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 16px;margin:12px 0}
+.store-block h2{font-size:1.05rem;margin:0 0 4px}
+.store-block .meta{font-size:.8rem;color:#64748B;margin-bottom:6px}
+.deal-list{margin:0;padding-left:18px;font-size:.92rem;line-height:1.55}
+.deal-list s{color:#94A3B8}
+.deal-list .pct{color:#047857;font-weight:600;font-size:.8rem}
+.deal-list .u{color:#64748B;font-size:.8rem}
+.link-box{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 16px;margin:14px 0}
+.link-box h2{font-size:1rem;margin:0 0 8px}
+.link-row{display:flex;flex-wrap:wrap;gap:6px}
+.link-row a{font-size:.85rem;text-decoration:none;color:#1D3FEB;border:1px solid #C7D2FE;border-radius:999px;padding:3px 10px;background:#F5F7FF}
+.empty-note{background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:12px;margin:12px 0}
+.hub-store{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 16px;margin:12px 0}
+.hub-store h2{font-size:1.1rem;margin:0 0 4px}
+.hub-store h2 a{color:inherit}
+</style>"""
+
+# Hides any item whose sale has ended, in case the site isn't rebuilt the
+# day a sale ends (same rule as the main pages).
+SECTION_PAGE_JS = """<script>
+(function(){var t=new Date(),d=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+document.querySelectorAll("li[data-end]").forEach(function(li){var e=li.getAttribute("data-end");if(e&&e<d)li.style.display="none";});})();
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
+</script>"""
+
+
+def section_links_box(title, pairs):
+    links = "".join(f'<a href="{href}">{label}</a>' for href, label in pairs)
+    return f'<div class="link-box"><h2>{title}</h2><div class="link-row">{links}</div></div>'
+
+
+def all_category_links_box(current=None):
+    return section_links_box("Lakewood kosher specials by section",
+                             [(category_href(c), f"{ICONS.get(c, '')} {c}") for c in CATEGORY_LIST if c != current])
+
+
+def store_links_box(stores):
+    return section_links_box("Weekly specials by store",
+                             [(store_href(s["slug"]), s["name"]) for s in stores]
+                             + [(HUB_PATH, "Store hours and phone numbers")])
+
+
+def simple_page(stores, title, description, path, h1, sub, body, noindex=False):
+    head = head_tags(title, description, path)
+    if noindex:
+        head += '\n<meta name="robots" content="noindex,follow">'
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+{head}
+<style>{BASE_CSS}</style>
+{SECTION_PAGE_CSS}
+</head>
+<body>
+<div class="site-header">
+  <div class="header-top">
+    <a class="brand-row" href="index.html">
+      {LOGO_SVG}
+      <span class="wordmark">{BRAND_NAME}</span>
+    </a>
+    <div class="nav-links">
+      {nav_block(stores)}
+    </div>
+  </div>
+</div>
+<div class="page-header">
+  <div class="wrap">
+    <h1>{h1}</h1>
+    <div class="sub">{sub}</div>
+  </div>
+</div>
+<div class="sec-body">
+{body}
+</div>
+{footer_html(stores)}
+{ANALYTICS_SNIPPET}
+{SECTION_PAGE_JS}
+</body>
+</html>
+"""
+
+
+def date_span_text(deals):
+    if not deals:
+        return ""
+    d_from, d_to, _m = overall_date_span(deals)
+    return friendly_date_range(d_from, d_to)
+
+
+def build_category_page(cat, all_deals, stores):
+    deals = [d for d in all_deals if d["category"] == cat]
+    names = {s["slug"]: s["name"] for s in stores}
+    by_store = collections.defaultdict(list)
+    for d in deals:
+        by_store[d["store_slug"]].append(d)
+    blocks = []
+    for slug in sorted(by_store, key=lambda k: -len(by_store[k])):
+        sd = by_store[slug]
+        more = ""
+        if (slug, cat) in STORE_SECTION_PAGES:
+            more = f' &middot; <a href="{store_section_href(slug, cat)}">{names[slug]} {cat.lower()} page</a>'
+        blocks.append(f"""<div class="store-block"><h2><a href="{store_href(slug)}">{names[slug]}</a></h2>
+<div class="meta">{len(sd)} {cat.lower()} specials &middot; {date_span_text(sd)}{more}</div>
+{deal_items_html(sd)}</div>""")
+    cnt = len(deals)
+    intro = (f'<p class="sec-intro">Every {cat.lower()} special this week at the kosher supermarkets in {TOWN}, NJ, '
+             f'side by side: {cnt} sale prices from {len(by_store)} stores, cheapest first in each store. '
+             f'Prices come from each store\'s own flyer or site. {BRAND_NAME} is not a store and is not run by any of them.</p>')
+    if not deals:
+        intro = (f'<div class="empty-note">No {cat.lower()} specials are posted at the {TOWN} kosher stores we follow right now. '
+                 f'New sales usually come out Wednesday. See <a href="index.html">all this week\'s specials</a>.</div>')
+    body = intro + "".join(blocks) + all_category_links_box(cat) + store_links_box(stores)
+    return simple_page(
+        stores,
+        f"{TOWN} Kosher {cat} Specials This Week | {BRAND_NAME}",
+        f"This week's kosher {cat.lower()} sales in {TOWN}, NJ"
+        + (f": {cnt} sale prices from {len(by_store)} stores" if cnt else "")
+        + ", compared side by side. Updated every week.",
+        category_href(cat),
+        f"{ICONS.get(cat, '')} {TOWN} kosher {cat.lower()} specials this week",
+        f"{TOWN_FULL} &middot; {cnt} specials &middot; updated {friendly_date(UPDATED_ON)}",
+        body,
+        noindex=not deals,
+    )
+
+
+def build_store_section_page(slug, cat, all_deals, stores):
+    names = {s["slug"]: s["name"] for s in stores}
+    store_name = names[slug]
+    nm, town = seo_name(slug, store_name), seo_town(slug)
+    deals = [d for d in all_deals if d["store_slug"] == slug and d["category"] == cat]
+    span = date_span_text(deals)
+    if deals:
+        top = (f'<p class="sec-intro">This week\'s {cat.lower()} specials at {nm} in {town}, NJ: {len(deals)} sale prices'
+               f'{", " + span if span else ""}, cheapest first. Prices come from the store\'s own flyer or site. '
+               f'{BRAND_NAME} is not {nm} and is not run by the store.</p>'
+               f'<div class="store-block"><h2><a href="{store_href(slug)}">All {nm} specials this week</a></h2>{deal_items_html(deals)}</div>')
+    else:
+        top = (f'<div class="empty-note">{nm} has no {cat.lower()} specials posted right now. '
+               f'See <a href="{store_href(slug)}">all {nm} specials</a> or <a href="{category_href(cat)}">{cat.lower()} specials at every {TOWN} store</a>.</div>')
+    others = [(store_section_href(s2, c), f"{ICONS.get(c, '')} {c}") for (s2, c) in STORE_SECTION_PAGES if s2 == slug and c != cat]
+    body = (top
+            + section_links_box(f"More {nm} specials by section", others + [(store_href(slug), f"All {nm} specials")])
+            + section_links_box(f"{cat} specials at other stores", [(category_href(cat), f"Compare {cat.lower()} at every {TOWN} store")]
+                                + [(store_section_href(s2, c), names[s2]) for (s2, c) in STORE_SECTION_PAGES if c == cat and s2 != slug])
+            + store_info_html(slug, store_name) + STORE_PAGE_EXTRA_CSS)
+    return simple_page(
+        stores,
+        f"{nm} {town} {cat} Specials This Week | {BRAND_NAME}",
+        f"{nm} {town}, NJ {cat.lower()} specials this week"
+        + (f": {len(deals)} sale prices" if deals else "")
+        + f", with store hours and phone. Kosher only, updated every week.",
+        store_section_href(slug, cat),
+        f"{nm} {town} {cat.lower()} specials",
+        f"{town}, NJ &middot; {len(deals)} specials &middot; updated {friendly_date(UPDATED_ON)}",
+        body,
+        noindex=not deals,
+    )
+
+
+def build_hub_page(all_deals, stores):
+    counts = collections.Counter(d["store_slug"] for d in all_deals)
+    blocks = []
+    for s in stores:
+        slug = s["slug"]
+        info = STORE_INFO.get(slug)
+        sd = [d for d in all_deals if d["store_slug"] == slug]
+        sale = (f"{counts[slug]} specials this week ({date_span_text(sd)})" if sd else "No sale posted right now")
+        detail = ""
+        if info:
+            loc = info["locations"]
+            lines = []
+            for L in loc:
+                tel = "+1" + re.sub(r"[^0-9]", "", L["phone"])
+                hours = "; ".join(f"{d}: {h}" for d, h in L["hours"])
+                label = "" if len(loc) == 1 else f"<strong>{L['name']}:</strong> "
+                lines.append(f'<p class="si-line">{label}{L["address"]} &middot; <a class="si-call" href="tel:{tel}">Call {L["phone"]}</a></p>'
+                             f'<p class="si-note">{hours}</p>')
+            detail = "".join(lines)
+            if info.get("hechsher"):
+                detail += f'<p class="si-line"><strong>Kosher:</strong> {info["hechsher"]}</p>'
+        blocks.append(f'<div class="hub-store"><h2><a href="{store_href(slug)}">{s["name"]}</a></h2>'
+                      f'<p class="si-line">{sale} &middot; <a href="{store_href(slug)}">see the specials</a></p>{detail}</div>')
+    body = (f'<p class="sec-intro">The kosher supermarkets and grocery stores in {TOWN}, NJ (and Moisha\'s in Howell), '
+            f'with this week\'s specials, address, phone number and hours for each. Hours and phone numbers come from '
+            f'each store\'s own site; Yom Tov and Erev Yom Tov hours change, so call before you go. '
+            f'{BRAND_NAME} is not a store and is not run by any of them.</p>'
+            + "".join(blocks) + all_category_links_box())
+    return simple_page(
+        stores,
+        f"Kosher Supermarkets in {TOWN}, NJ: Weekly Specials, Hours & Phone | {BRAND_NAME}",
+        f"Every kosher supermarket and grocery store in {TOWN}, NJ with this week's specials, hours, phone numbers "
+        f"and addresses. Updated every week.",
+        HUB_PATH,
+        f"Kosher supermarkets in {TOWN}, NJ",
+        f"Weekly specials, hours and phone numbers &middot; updated {friendly_date(UPDATED_ON)}",
+        body,
+    )
+
+
+def extra_seo_pages(all_deals, stores):
+    """(path, html) for every section page and the store list page."""
+    pages = [(HUB_PATH, build_hub_page(all_deals, stores))]
+    pages += [(category_href(c), build_category_page(c, all_deals, stores)) for c in CATEGORY_LIST]
+    pages += [(store_section_href(sl, c), build_store_section_page(sl, c, all_deals, stores)) for sl, c in STORE_SECTION_PAGES]
+    return pages
 
 
 def build_homepage(all_deals, stores):
@@ -2600,6 +2995,13 @@ def main():
             (SITE_DIR / f"{slug}.html").write_text(html)
             print(f"Built site/{slug}.html ({len(store_deals)} deals)")
 
+    extra = extra_seo_pages(all_deals, stores)
+    for path, html in extra:
+        folder = SITE_DIR / path.rstrip("/")
+        folder.mkdir(exist_ok=True)
+        (folder / "index.html").write_text(html)
+    print(f"Built {len(extra)} section and store-list pages")
+
     homepage_html = build_homepage(all_deals, stores)
     (SITE_DIR / "index.html").write_text(homepage_html)
     print(f"Built site/index.html ({len(all_deals)} deals total)")
@@ -2616,16 +3018,17 @@ def main():
     (SITE_DIR / "terms.html").write_text(terms_html)
     print("Built site/terms.html")
 
-    write_google_files(stores)
+    write_google_files(stores, [p for p, h in extra if 'name="robots" content="noindex' not in h])
 
 
-def write_google_files(stores):
+def write_google_files(stores, extra_paths=()):
     """sitemap.xml lists every page so Google can find them all;
     robots.txt says crawlers are welcome and points to the sitemap.
     Both use SITE_URL, so they follow the site to a new domain."""
     today = date.today().isoformat()
     pages = [("", "daily", "1.0")]
     pages += [(store_href(s['slug']), "daily", "0.8") for s in stores]
+    pages += [(p, "weekly" if p == HUB_PATH else "daily", "0.7") for p in extra_paths]
     pages += [("about.html", "monthly", "0.4"), ("privacy.html", "yearly", "0.1"), ("terms.html", "yearly", "0.1")]
     urls = "".join(
         f"  <url><loc>{SITE_URL}/{path}</loc><lastmod>{today}</lastmod>"
