@@ -133,6 +133,7 @@ Only add a new section when items truly fit none of these.
 64. Store Grab n' Go food (sauteed broccoli, stuffed cabbage, fried rice, meals) and Thursday-Friday Shabbos specials (soup with matzah balls, Captain Crunch chicken fingers, potato kugel) are **Prepared Foods**; guacamole and marinated eggplant are **Dips, Salads & Sides**. (Dec 21)
 65. Infant formula (Enfamil, Similac) is **Health & Beauty**; canned tuna is **Canned & Jarred**; Zazers mints and fruit candies are **Candy & Chocolate**, never Produce or Pantry; Skippy peanut butter is **Sauces & Condiments**. (Dec 21)
 66. Seasons' flyer Frozen box puts Haddar whipped topping and Gefen whole green beans in **Frozen**; KJ breaded cutlets and Alef Beis shapes, Ta'amti malawach and garlic bread are **Frozen** too. Pomegranate seeds and clipped string beans from the produce box are **Produce**. (Dec 21)
+67. Givat Yogolite is **Dairy**; Mentos mints and gum are **Candy & Chocolate**; Shibolim Crisp Snax and kichel (even herring kichel) are **Cookies & Crackers**; Wheelies, rice cakes and thin rice/corn squares are **Chips & Snacks**; instant chocolate drink mix is **Beverages**; cucumbers in brine and applesauce are **Canned & Jarred**; boxed frozen pizza, knishes, falafel balls, corn riblets and breaded fish sticks are **Frozen**; plates, bowls, deli containers, tablecloths and storage bags are **Paper & Plastic**. (Dec 23)
 
 ## Where the code for each rule lives
 
@@ -153,3 +154,4 @@ Only add a new section when items truly fit none of these.
 - Dec 18, 2026: Kosher Village Dec 16-22 specials read in full (121 items, list stopped growing) and hand-checked; every item already in the right section; nothing moved. Two produce items priced per pound are marked "(per lb)" in the name.
 - Dec 20, 2026: Gourmet Glatt Dec 20-25 flyer read in full (133 items) and hand-checked; 36 items set by hand in category_overrides.json; rules 60-63 added. Seasons Dec 20-25 flyer emailed but its online list not changed yet, so not loaded.
 - Dec 21, 2026: Seasons Dec 20-25 specials read in full (both online list pages plus flyer-only items, 206 items) and hand-checked; 47 Seasons items set by hand in category_overrides.json; rules 64-66 added.
+- Dec 23, 2026: Kosher West, Nutmeg, Aisle 9, Kosher Village and Moisha's Dec 23-29 specials read in full and hand-checked; 535 new items read, 95 set by hand in category_overrides.json; rule 67 added.
