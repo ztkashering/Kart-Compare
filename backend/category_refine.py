@@ -59,6 +59,7 @@ def _rx(*words: str) -> re.Pattern:
 
 # Names that the word rules below would put in the wrong place.
 _EXACT = {
+    "meal mart chick'n pop-ems, 32 oz": "Frozen",
     "liebers chanukah jellies": "Candy & Chocolate",
     "pas mini noshkins, powdered or chocolate, 10 oz": "Bakery",
     "bloom's freeze a pop captain cool, 100 ct": "Ice Cream & Frozen Treats",
@@ -222,6 +223,21 @@ FINAL_RULES = [
     (_rx(r"fruit strips", r"fruit-a-peel"), "Candy & Chocolate", {"Produce"}),
     # Dec 16: Wissotzky is a tea brand.
     (_rx(r"wissotzky"), "Beverages", None),
+    # Dec 23: Yogolite is a Givat yogurt, not produce or drinks.
+    (_rx(r"yogolite"), "Dairy", None),
+    # Dec 23: Mentos mints and gum are candy.
+    (_rx(r"mentos"), "Candy & Chocolate", None),
+    # Dec 23: Shibolim Crisp Snax are crackers.
+    (_rx(r"crisp snax"), "Cookies & Crackers", None),
+    # Dec 23: Wheelies are a snack, whatever the flavor (ketchup, onion).
+    (_rx(r"wheelies"), "Chips & Snacks", None),
+    # Dec 23: rice cakes and thin rice/corn squares are snacks, not candy.
+    (_rx(r"rice cakes?\b(?!.*chocolate)", r"ultra.thin .*squares", r"thin spelt square",
+         r"rice cake thins"), "Chips & Snacks", {"Candy & Chocolate", "Pantry", "Produce"}),
+    # Dec 23: instant chocolate drink mix is a drink.
+    (_rx(r"instant chocolate"), "Beverages", {"Candy & Chocolate"}),
+    # Dec 23: cucumbers in brine and applesauce are jarred, not fresh.
+    (_rx(r"cucumbers in brine", r"apple ?sauce"), "Canned & Jarred", {"Produce", "Pantry"}),
 ]
 
 
