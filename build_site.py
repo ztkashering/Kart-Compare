@@ -1446,6 +1446,7 @@ def footer_html(stores, current_slug=None, about_current=False):
     </div>
     <div class="footer-links footer-seo">
       <a href="lakewood-kosher-supermarkets/">Lakewood kosher supermarkets: hours and phone</a>
+      <a href="lakewood-kosher-directory/">Lakewood kosher directory</a>
       <a href="best-kosher-grocery-deals-lakewood/">Best kosher deals this week</a>
       <a href="jackson-howell-nj-kosher-grocery-specials/">Jackson &amp; Howell kosher specials</a>
       {"".join(f'<a href="lakewood-kosher-{re.sub(r"[^a-z0-9]+", "-", c.lower().replace("&", "and")).strip("-")}-specials/">{c} specials</a>' for c in ICONS)}
@@ -2890,9 +2891,137 @@ def build_best_page(all_deals, stores):
     )
 
 
+DIRECTORY_PATH = "lakewood-kosher-directory/"
+DIR_CSS = """<style>
+.dir-card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:12px 16px;margin:12px 0}
+.dir-card h2,.dir-card h3{font-size:1.08rem;margin:0 0 4px}
+.dir-line{margin:4px 0;font-size:.93rem}
+.dir-call,.dir-map{display:inline-block;font-weight:700;color:#1D3FEB;text-decoration:none;border:1px solid #1D3FEB;border-radius:999px;padding:3px 12px;margin:4px 6px 0 0}
+.dir-hours{margin:6px 0 0;padding-left:18px;font-size:.9rem;color:#334155}
+.dir-src{font-size:.8rem;color:#64748B;margin-top:6px}
+.dir-cats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.dir-cats a{background:#EEF2FF;border-radius:999px;padding:6px 14px;text-decoration:none;color:#1E293B;font-weight:600}
+#dirq{width:100%;max-width:420px;padding:10px 12px;border:1px solid #CBD5E1;border-radius:10px;font-size:1rem;margin:6px 0 4px}
+</style>"""
+
+
+def _dir_data():
+    import datetime as _dt
+    d = json.loads((Path(__file__).parent / "backend" / "directory_listings.json").read_text())
+    for x in d["listings"]:
+        x["checked_d"] = _dt.date.fromisoformat(x["checked"])
+    return d
+
+
+def _dir_location_html(L, multi, name):
+    from urllib.parse import quote_plus
+    out = []
+    label = f"<strong>{_esc(L['label'])}:</strong> " if multi and L.get("label") else ""
+    out.append(f'<p class="dir-line">{label}{_esc(L["address"])}</p>')
+    btns = ""
+    if L.get("phone"):
+        tel = "+1" + re.sub(r"[^0-9]", "", L["phone"])
+        btns += f'<a class="dir-call" href="tel:{tel}">Call {_esc(L["phone"])}</a>'
+    q = quote_plus(f"{name}, {L['address']}")
+    btns += f'<a class="dir-map" href="https://www.google.com/maps/search/?api=1&amp;query={q}" rel="nofollow noopener" target="_blank">Map</a>'
+    out.append(f'<p class="dir-line">{btns}</p>')
+    if L.get("hours"):
+        out.append('<ul class="dir-hours">' + "".join(f"<li>{_esc(d)}: {_esc(h)}</li>" for d, h in L["hours"]) + "</ul>")
+    else:
+        out.append('<p class="dir-line muted">Hours are not shown on its own site. Call before you go.</p>')
+    return "".join(out)
+
+
+def _dir_src(x):
+    return (f'<p class="dir-src">Address, phone and hours from {_esc(x["source_kind"])} ({_esc(x["source"])}), '
+            f'checked {friendly_date(x["checked_d"])}. Hours change around Shabbos and Yom Tov, so call to confirm.</p>')
+
+
+def _dir_ld(x):
+    items = []
+    for L in x["locations"]:
+        street, rest = L["address"].split(", Lakewood")[0], "Lakewood"
+        it = {"@context": "https://schema.org", "@type": x["ld"],
+              "name": x["name"] + (f" ({L['label']})" if L.get("label") else ""),
+              "address": {"@type": "PostalAddress", "streetAddress": street, "addressLocality": rest,
+                          "addressRegion": "NJ", "postalCode": "08701", "addressCountry": "US"}}
+        if L.get("phone"):
+            it["telephone"] = "+1-" + "-".join(re.findall(r"\d+", L["phone"]))
+        items.append(it)
+    return '<script type="application/ld+json">' + json.dumps(items if len(items) > 1 else items[0], ensure_ascii=False) + "</script>"
+
+
+def directory_pages(stores):
+    """(path, html) for the Lakewood kosher directory: home, one page per
+    category and one page per listing. Data in backend/directory_listings.json."""
+    data = _dir_data()
+    cats = {c["key"]: c for c in data["categories"]}
+    pages = []
+    def card(x, heading="h2", link=True):
+        multi = len(x["locations"]) > 1
+        title = f'<a href="{x["slug"]}/">{_esc(x["name"])}</a>' if link else _esc(x["name"])
+        locs = "".join(_dir_location_html(L, multi, x["name"]) for L in x["locations"])
+        return (f'<div class="dir-card" data-q="{_esc((x["name"] + " " + cats[x["cat"]]["name"] + " " + " ".join(L["address"] for L in x["locations"])).lower())}">'
+                f'<{heading}>{title}</{heading}><p class="dir-line muted">{_esc(cats[x["cat"]]["name"])} &middot; Lakewood, NJ</p>{locs}</div>')
+    cat_links = ('<div class="dir-cats">' + "".join(f'<a href="{c["path"]}">{c["icon"]} {_esc(c["name"])}</a>' for c in data["categories"])
+                 + f'<a href="{HUB_PATH}">🛒 Kosher supermarkets</a></div>')
+    back = f'<p class="dir-line"><a href="{DIRECTORY_PATH}">&larr; Lakewood kosher directory</a></p>'
+    by_cat = collections.defaultdict(list)
+    for x in data["listings"]:
+        by_cat[x["cat"]].append(x)
+    # listing pages
+    for x in data["listings"]:
+        c = cats[x["cat"]]
+        L0 = x["locations"][0]
+        more = "".join(f'<li><a href="{y["slug"]}/">{_esc(y["name"])}</a></li>' for y in by_cat[x["cat"]] if y is not x)
+        body = (DIR_CSS + back + card(x, "h2", link=False) + _dir_src(x)
+                + (f'<div class="dir-card"><h2>More {c["plural"].lower()} in {TOWN}</h2><ul>{more}</ul>'
+                   f'<p class="dir-line"><a href="{c["path"]}">All {c["plural"].lower()}</a></p></div>' if more else "")
+                + _dir_ld(x) + store_links_box(stores))
+        hrs = " hours," if any(L["hours"] for L in x["locations"]) else ""
+        pages.append((x["slug"] + "/", simple_page(
+            stores,
+            f"{x['name']} {TOWN} NJ:{hrs.rstrip(',') and ' Hours,'} Phone & Address",
+            f"{x['name']} in {TOWN}, NJ: address, phone number{',' if hrs else ''}{' hours' if hrs else ''} and a map link"
+            f"{', for all ' + str(len(x['locations'])) + ' locations' if len(x['locations']) > 1 else ''}. "
+            f"From {'its own site' if x['source_kind'] == 'its own website' else 'its own ordering page'}, checked {friendly_date(x['checked_d'])}.",
+            x["slug"] + "/", f"{x['name']}, {TOWN} NJ",
+            f"{c['name']} &middot; {'address, phone and hours' if hrs else 'address and phone'}", body)))
+    # category pages
+    for c in data["categories"]:
+        xs = sorted(by_cat[c["key"]], key=lambda x: x["name"].lower())
+        body = (DIR_CSS + back + f'<p class="sec-intro">{c["plural"]} in {TOWN}, NJ, with address, tap-to-call phone, hours '
+                f'and a map link for each. Every detail comes from the business\'s own website or its own online-ordering page; '
+                f'anything it doesn\'t show is left out. {BRAND_NAME} is not run by any of them.</p>'
+                + "".join(card(x) for x in xs) + cat_links + store_links_box(stores))
+        pages.append((c["path"], simple_page(
+            stores, c["title"],
+            f"{c['plural']} in {TOWN}, NJ: {', '.join(x['name'] for x in xs)}. Address, phone, hours and map for each.",
+            c["path"], f"{c['plural']} in {TOWN}, NJ",
+            f"{len(xs)} places &middot; checked {friendly_date(max(x['checked_d'] for x in xs))}", body)))
+    # directory home with a simple search box
+    allc = sorted(data["listings"], key=lambda x: (x["cat"], x["name"].lower()))
+    body = (DIR_CSS + f'<p class="sec-intro">Kosher places in {TOWN}, NJ: pizza shops, bakeries and bagel stores, and the kosher supermarkets, '
+            f'with address, tap-to-call phone and hours. Details come from each business\'s own website or online-ordering page. '
+            f'More kinds of places are coming.</p>' + cat_links
+            + '<label for="dirq" class="dir-line">Search the directory</label><br><input id="dirq" type="search" placeholder="Try pizza, bagel, River Ave" autocomplete="off">'
+            + '<div id="dirlist">' + "".join(card(x) for x in allc) + "</div>"
+            + '<p class="dir-line muted" id="dirnone" hidden>Nothing matches. Try another word.</p>'
+            + """<script>(function(){var q=document.getElementById('dirq'),cs=document.querySelectorAll('#dirlist .dir-card'),n=document.getElementById('dirnone');
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),k=0;cs.forEach(function(c){var m=!v||c.dataset.q.indexOf(v)>-1;c.hidden=!m;if(m)k++;});n.hidden=k>0;});})();</script>"""
+            + store_links_box(stores))
+    pages.append((DIRECTORY_PATH, simple_page(
+        stores, f"{TOWN} Kosher Directory: Pizza, Bakeries & Supermarkets",
+        f"Kosher pizza shops, bakeries, bagel stores and supermarkets in {TOWN}, NJ, with address, phone and hours for each, "
+        f"from each business's own site.",
+        DIRECTORY_PATH, f"{TOWN} kosher directory",
+        f"{len(allc)} places plus the kosher supermarkets &middot; updated {friendly_date(UPDATED_ON)}", body)))
+    return pages
+
+
 def extra_seo_pages(all_deals, stores):
     """(path, html) for every section page and the store list page."""
-    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores)), (BEST_PATH, build_best_page(all_deals, stores))]
+    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores)), (BEST_PATH, build_best_page(all_deals, stores))] + directory_pages(stores)
     pages += [(category_href(c), build_category_page(c, all_deals, stores)) for c in CATEGORY_LIST]
     pages += [(store_section_href(sl, c), build_store_section_page(sl, c, all_deals, stores)) for sl, c in STORE_SECTION_PAGES]
     return pages

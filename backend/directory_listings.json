@@ -1,0 +1,259 @@
+{
+ "_about": "Lakewood kosher directory. Every field comes from the business's own website or its own online-ordering page, read on the 'checked' date. A field the business doesn't show is left out, never guessed. Hechsher is only filled in when the business's own site names it in words.",
+ "categories": [
+  {
+   "key": "pizza",
+   "name": "Pizza",
+   "plural": "Kosher pizza shops",
+   "path": "lakewood-kosher-pizza/",
+   "icon": "🍕",
+   "title": "Kosher Pizza in Lakewood NJ: Hours, Phone & Address"
+  },
+  {
+   "key": "bakery",
+   "name": "Bakeries & Bagels",
+   "plural": "Kosher bakeries and bagel stores",
+   "path": "lakewood-kosher-bakeries/",
+   "icon": "🥯",
+   "title": "Kosher Bakeries & Bagel Stores in Lakewood NJ: Hours & Phone"
+  }
+ ],
+ "listings": [
+  {
+   "slug": "pizza-plus-lakewood",
+   "name": "Pizza Plus",
+   "cat": "pizza",
+   "ld": "Restaurant",
+   "checked": "2026-12-25",
+   "source": "pizzapluslakewood.com",
+   "source_kind": "its own website",
+   "locations": [
+    {
+     "address": "241 4th St, Lakewood, NJ 08701",
+     "phone": "(732) 367-0711",
+     "hours": [
+      [
+       "Sun to Wed",
+       "Opens 11 AM (closing time not shown on its site)"
+      ],
+      [
+       "Thursday",
+       "11 AM to 8 PM"
+      ],
+      [
+       "Friday",
+       "11 AM to 2 PM"
+      ],
+      [
+       "Motzei Shabbos",
+       "7 PM to 12 AM"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "presto-pizza-lakewood",
+   "name": "Presto Pizza",
+   "cat": "pizza",
+   "ld": "Restaurant",
+   "checked": "2026-12-25",
+   "source": "prestopies.com",
+   "source_kind": "its own website",
+   "locations": [
+    {
+     "address": "911 E County Line Rd, Lakewood, NJ 08701",
+     "phone": "(732) 905-0955",
+     "hours": []
+    }
+   ]
+  },
+  {
+   "slug": "the-pizza-place-lakewood",
+   "name": "The Pizza Place",
+   "cat": "pizza",
+   "ld": "Restaurant",
+   "checked": "2026-12-25",
+   "source": "pizzaplacelakewood.com",
+   "source_kind": "its own website",
+   "locations": [
+    {
+     "address": "100 Hillside Blvd (Westgate Plaza), Lakewood, NJ 08701",
+     "phone": "(732) 730-1144",
+     "hours": [
+      [
+       "Sun to Wed",
+       "10:45 AM to 7 PM"
+      ],
+      [
+       "Thursday",
+       "10:45 AM to 8 PM"
+      ],
+      [
+       "Friday",
+       "10:45 AM to 1:45 PM"
+      ],
+      [
+       "Motzei Shabbos",
+       "Closes 11:30 PM"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "j2-pizza-south-lakewood",
+   "name": "J2 Pizza South",
+   "cat": "pizza",
+   "ld": "Restaurant",
+   "checked": "2026-12-25",
+   "source": "J2 Pizza South's online ordering page",
+   "source_kind": "its own online ordering page",
+   "locations": [
+    {
+     "address": "945 River Ave, Lakewood, NJ 08701",
+     "phone": "(732) 364-9119",
+     "hours": [
+      [
+       "Sun to Wed",
+       "10:30 AM to 7 PM"
+      ],
+      [
+       "Thursday",
+       "10:30 AM to 8 PM"
+      ],
+      [
+       "Friday",
+       "10:30 AM to 3 PM"
+      ],
+      [
+       "Motzei Shabbos",
+       "10 PM to 1 AM"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "four-corners-bagel-lakewood",
+   "name": "Four Corners Bagel",
+   "cat": "bakery",
+   "ld": "Bakery",
+   "checked": "2026-12-25",
+   "source": "fcbagel.com",
+   "source_kind": "its own website",
+   "locations": [
+    {
+     "label": "County Line",
+     "address": "600 E County Line Rd, Lakewood, NJ 08701",
+     "phone": "(732) 730-2380",
+     "hours": [
+      [
+       "Sunday",
+       "7 AM to 6 PM"
+      ],
+      [
+       "Mon to Wed",
+       "6 AM to 6 PM"
+      ],
+      [
+       "Thursday",
+       "6 AM to 7 PM"
+      ],
+      [
+       "Friday",
+       "6 AM to 2 PM"
+      ],
+      [
+       "Motzei Shabbos",
+       "Opens 1 hour after 72, until 11 PM"
+      ]
+     ]
+    },
+    {
+     "label": "James St",
+     "address": "150 James St, Lakewood, NJ 08701",
+     "phone": "(732) 730-2381",
+     "hours": [
+      [
+       "Sun to Thu",
+       "7 AM to 6 PM"
+      ],
+      [
+       "Friday",
+       "6 AM to 2 PM"
+      ],
+      [
+       "Motzei Shabbos",
+       "Closed"
+      ]
+     ]
+    },
+    {
+     "label": "River Ave",
+     "address": "1203 River Ave (Chestnut Center), Lakewood, NJ 08701",
+     "phone": "(732) 806-9898",
+     "hours": [
+      [
+       "Sun to Thu",
+       "7 AM to 6 PM"
+      ],
+      [
+       "Friday",
+       "7 AM to 2 PM"
+      ],
+      [
+       "Motzei Shabbos",
+       "Closed"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "hot-bagels-river-ave-lakewood",
+   "name": "Hot Bagels (River Ave)",
+   "cat": "bakery",
+   "ld": "Bakery",
+   "checked": "2026-12-25",
+   "source": "Hot Bagels' online ordering page",
+   "source_kind": "its own online ordering page",
+   "locations": [
+    {
+     "address": "681 River Ave, Lakewood, NJ 08701",
+     "phone": "(732) 772-3444",
+     "hours": [
+      [
+       "Sun to Thu",
+       "7 AM to 4:30 PM"
+      ],
+      [
+       "Friday",
+       "7 AM to 3:30 PM"
+      ],
+      [
+       "Shabbos",
+       "Closed"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-cookie-corner-lakewood",
+   "name": "The Cookie Corner",
+   "cat": "bakery",
+   "ld": "Bakery",
+   "checked": "2026-12-25",
+   "source": "The Cookie Corner's online ordering page",
+   "source_kind": "its own online ordering page",
+   "locations": [
+    {
+     "address": "101 Stonewall Ct, Unit 1, Lakewood, NJ 08701",
+     "phone": "(848) 245-0533",
+     "hours": []
+    }
+   ]
+  }
+ ]
+}
