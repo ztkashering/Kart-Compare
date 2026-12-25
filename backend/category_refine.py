@@ -59,6 +59,7 @@ def _rx(*words: str) -> re.Pattern:
 
 # Names that the word rules below would put in the wrong place.
 _EXACT = {
+    "hummus spices": "Pantry",
     "meal mart chick'n pop-ems, 32 oz": "Frozen",
     "liebers chanukah jellies": "Candy & Chocolate",
     "pas mini noshkins, powdered or chocolate, 10 oz": "Bakery",
