@@ -1,6 +1,6 @@
 {
   "about": "When each store's sale runs and when its new flyer has shown up. Kept by hand on every refresh. Times are when the site was checked and the new sale was SEEN (it may have gone up earlier). All times UTC; New York is UTC-5 in December. seen_time_is_rough means only the day is sure.",
-  "updated_at": "2026-12-24T15:20:00Z",
+  "updated_at": "2026-12-25T01:45:00Z",
   "rule": "The day after a store's sale ends (or its last day if the next sale usually starts then), check the store. If the new sale is up, load all of it. If not, check again a few hours later.",
   "stores": {
     "aisle-9": {
@@ -196,6 +196,25 @@
           "sale_end": "2026-12-29",
           "seen_new_at": "2026-12-23T14:15:00Z",
           "note": "2-page flyer, 138 kosher deals loaded (tulips left out). Seen Wednesday morning, on the sale's first day."
+        }
+      ]
+    },
+    "foodex": {
+      "name": "Foodex",
+      "current_sale": {
+        "start": "2026-12-01",
+        "end": "2026-12-31"
+      },
+      "deal_count": 357,
+      "last_checked": "2026-12-25T01:45:00Z",
+      "usual_pattern": "New store, added Dec 25. Each special on foodexsupermarket.com/specials shows its own dates: most run the whole month (Dec 1-31), some run one week (Wed-Tue, e.g. Dec 23-29), and deli items are sometimes one day only. Recheck weekly on Wednesday and when the month changes.",
+      "history": [
+        {
+          "sale_start": "2026-12-01",
+          "sale_end": "2026-12-31",
+          "seen_new_at": "2026-12-25T01:45:00Z",
+          "seen_time_is_rough": true,
+          "note": "357 priced items loaded. Left out about 110 one-day 50%-off deli items with no price, one spend-$30 offer and 3 Hebrew-only names."
         }
       ]
     },

@@ -182,6 +182,7 @@ STORE_COLORS = {
     "kosher-village": "#7C3AED",
     "aisle-9": "#0E7490",
     "moishas": "#BE185D",
+    "foodex": "#C2410C",
     "bingo": "#CA8A04",
     "aldi": "#1E3A8A",
     "shoprite": "#DC2626",
@@ -206,6 +207,7 @@ KEYWORD_PAGES = {
     "aisle-9": "aisle-9-lakewood-weekly-specials",
     "kosher-village": "kosher-village-lakewood-weekly-specials",
     "moishas": "moishas-howell-weekly-specials",
+    "foodex": "foodex-lakewood-weekly-specials",
 }
 
 
@@ -308,6 +310,18 @@ STORE_INFO = {
         "hechsher": "The whole store is under the KCL.",
         "delivery": "The store's site says it delivers. EBT accepted.",
         "sale_day": "Specials usually run Wednesday to Tuesday.",
+    },
+    "foodex": {
+        "checked": "2026-12-25",
+        "source": "foodexsupermarket.com",
+        "locations": [
+            {"name": "Foodex Supermarket", "address": "407 Princeton Ave, Lakewood, NJ 08701", "phone": "(732) 364-3300",
+             "hours": [("Sunday", "8:00 AM – 10:00 PM"), ("Monday – Wednesday", "8:00 AM – 11:00 PM"),
+                       ("Thursday", "8:00 AM – 12:00 AM"), ("Friday", "8:00 AM – 1 hour before Shabbos"),
+                       ("Shabbos", "Closed")]},
+        ],
+        "delivery": "Order online on the store's own site for delivery or pickup. EBT accepted.",
+        "sale_day": "Each special shows its own dates. Many run the whole month, some run one week.",
     },
 }
 
@@ -481,6 +495,16 @@ STORE_META = {
             "sale price only; where the flyer gives a regular price, it is "
             "shown too. The sale runs Wednesday to Tuesday. The whole "
             "store is under the KCL."
+        ),
+    },
+    "foodex": {
+        "dates_confirmed": True,
+        "note": (
+            "Copied from Foodex's own public Specials page (407 Princeton "
+            "Ave). Every item shows the dates Foodex printed for it: many "
+            "run the whole month, some only one week. Foodex shows the sale "
+            "price only, not the regular price. One-day deli items marked "
+            "only \"50% off\" are left out, because no price is shown."
         ),
     },
 }
@@ -2178,8 +2202,18 @@ def overall_date_span(deals) -> tuple[str, str, bool]:
     """
     froms = [d["date_valid_from"] for d in deals if d["date_valid_from"]]
     tos = [d["date_valid_to"] for d in deals if d["date_valid_to"]]
-    has_multiple = len({(d["date_valid_from"], d["date_valid_to"]) for d in deals}) > 1
-    return min(froms), max(tos), has_multiple
+    windows = [(d["date_valid_from"], d["date_valid_to"]) for d in deals
+               if d["date_valid_from"] and d["date_valid_to"]]
+    has_multiple = len(set(windows)) > 1
+    lo, hi = min(froms), max(tos)
+    # Dec 25, 2026: Foodex prints its own dates on every item, and they
+    # range from a one-week sale to specials that started in May. The outer
+    # range ("May 13 – Feb 1") would be true but useless, so when it runs
+    # longer than two weeks, show the window most of the items share.
+    if windows and (date.fromisoformat(hi) - date.fromisoformat(lo)).days > 14:
+        from collections import Counter
+        lo, hi = Counter(windows).most_common(1)[0][0]
+    return lo, hi, has_multiple
 
 
 def render_date_banner(store_slug, deals):
@@ -2340,6 +2374,17 @@ STORE_SECTION_PAGES = [
     ('aisle-9', 'Chips & Snacks'),
     ('aisle-9', 'Cookies & Crackers'),
     ('aisle-9', 'Paper & Plastic'),
+    ('foodex', 'Baking'),
+    ('foodex', 'Beverages'),
+    ('foodex', 'Breakfast & Cereal'),
+    ('foodex', 'Candy & Chocolate'),
+    ('foodex', 'Canned & Jarred'),
+    ('foodex', 'Chips & Snacks'),
+    ('foodex', 'Cookies & Crackers'),
+    ('foodex', 'Frozen'),
+    ('foodex', 'Pantry'),
+    ('foodex', 'Pasta, Rice & Grains'),
+    ('foodex', 'Sauces & Condiments'),
     ('gourmet-glatt', 'Beef & Meat'),
     ('gourmet-glatt', 'Fish'),
     ('gourmet-glatt', 'Frozen'),
