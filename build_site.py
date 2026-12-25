@@ -2951,6 +2951,67 @@ def _dir_ld(x):
     return '<script type="application/ld+json">' + json.dumps(items if len(items) > 1 else items[0], ensure_ascii=False) + "</script>"
 
 
+ADD_BIZ_PATH = "add-your-business-lakewood/"
+
+
+def build_add_business_page(stores):
+    """'Add your business' form for the directory (Dec 25, owner said "Add the
+    form"). Sends the entry to the owner's inbox through the same Web3Forms
+    relay as the report button. Nothing is published automatically: each
+    entry is checked against the business's own site before it's listed.
+    Spam guard: Web3Forms' hidden 'botcheck' box plus a too-fast check."""
+    data = _dir_data()
+    opts = "".join(f'<option>{_esc(c["name"])}</option>' for c in data["categories"]) + "<option>Butcher</option><option>Grocery</option><option>Other</option>"
+    key = WEB3FORMS_ACCESS_KEY
+    form = f"""<style>
+.ab-form label{{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}}
+.ab-form input,.ab-form select,.ab-form textarea{{width:100%;max-width:520px;padding:10px 12px;border:1px solid #CBD5E1;border-radius:10px;font-size:1rem;font-family:inherit;box-sizing:border-box}}
+.ab-form textarea{{min-height:70px}}
+.ab-btn{{margin-top:16px;background:#1D3FEB;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700;font-size:1rem;cursor:pointer}}
+.ab-btn:disabled{{opacity:.6}}
+.ab-note{{font-size:.85rem;color:#475569}}
+.ab-hp{{position:absolute;left:-9999px}}
+#abResult{{margin-top:12px;font-weight:600}}
+</style>
+<div class="dir-card">
+<h2>Add your business to the Lakewood kosher directory</h2>
+<p class="ab-note">It's free. We check every entry against your own website or call you before it goes on the site, so nothing is posted automatically. Your contact email is only for us to reach you; it is never shown on the site.</p>
+<form id="abForm" class="ab-form" novalidate>
+<label for="ab_name">Business name *</label><input id="ab_name" name="name" required maxlength="120">
+<label for="ab_cat">Kind of business *</label><select id="ab_cat" name="category" required><option value="">Pick one</option>{opts}</select>
+<label for="ab_addr">Address *</label><input id="ab_addr" name="address" required maxlength="200" placeholder="Street, Lakewood, NJ">
+<label for="ab_phone">Business phone</label><input id="ab_phone" name="phone" type="tel" maxlength="40">
+<label for="ab_hours">Hours</label><textarea id="ab_hours" name="hours" maxlength="600" placeholder="Sun to Thu 9 to 6, Fri 9 to 2, Motzei Shabbos..."></textarea>
+<label for="ab_web">Website or online ordering page</label><input id="ab_web" name="website" type="url" maxlength="200" placeholder="https://">
+<label for="ab_hech">Hechsher</label><input id="ab_hech" name="hechsher" maxlength="120">
+<label for="ab_email">Your contact email *</label><input id="ab_email" name="email" type="email" required maxlength="160">
+<label for="ab_note">Anything else</label><textarea id="ab_note" name="note" maxlength="800"></textarea>
+<input type="checkbox" name="botcheck" class="ab-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" class="ab-btn">Send for review</button>
+<div id="abResult" role="status"></div>
+</form></div>
+<script>(function(){{
+var f=document.getElementById('abForm'),r=document.getElementById('abResult'),t0=Date.now();
+f.addEventListener('submit',function(e){{
+e.preventDefault();var d=new FormData(f),g=function(k){{return (d.get(k)||'').toString().trim();}};
+if(d.get('botcheck')||Date.now()-t0<4000){{r.textContent='Please wait a few seconds and try again.';return;}}
+if(!g('name')||!g('category')||!g('address')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email'))){{r.textContent='Please fill in the business name, kind, address and a working email.';r.style.color='#B91C1C';return;}}
+var msg=['Business: '+g('name'),'Kind: '+g('category'),'Address: '+g('address'),'Phone: '+(g('phone')||'-'),'Hours: '+(g('hours')||'-'),'Website: '+(g('website')||'-'),'Hechsher: '+(g('hechsher')||'-'),'Contact email: '+g('email'),'Note: '+(g('note')||'-'),'Sent: '+new Date().toISOString()].join('\\n');
+var b=f.querySelector('.ab-btn');b.disabled=true;b.textContent='Sending\\u2026';
+fetch('https://api.web3forms.com/submit',{{method:'POST',headers:{{'Content-Type':'application/json','Accept':'application/json'}},
+body:JSON.stringify({{access_key:'{key}',subject:'Directory request: '+g('name'),from_name:'{BRAND_NAME} directory form',replyto:g('email'),message:msg,botcheck:false}})}})
+.then(function(x){{if(!x.ok)throw 0;r.style.color='#047857';r.textContent='Thanks! We got it. We\\u2019ll check the details and add it soon.';f.reset();b.textContent='Sent';}})
+.catch(function(){{b.disabled=false;b.textContent='Send for review';r.style.color='#B91C1C';
+r.innerHTML='That didn\\u2019t go through. You can <a href="mailto:{CONTACT_EMAIL}?subject='+encodeURIComponent('Directory request: '+g('name'))+'&body='+encodeURIComponent(msg)+'">email it to us instead</a>.';}});
+}});}})();</script>"""
+    body = DIR_CSS + f'<p class="dir-line"><a href="{DIRECTORY_PATH}">&larr; {TOWN} kosher directory</a></p>' + form
+    return simple_page(
+        stores, f"Add Your Business to the {TOWN} Kosher Directory",
+        f"Own a kosher pizza shop, bakery, takeout, fish store, butcher or grocery in {TOWN}, NJ? Send your details to be listed free "
+        f"in the {TOWN} kosher directory.",
+        ADD_BIZ_PATH, "Add your business", f"Free listing in the {TOWN} kosher directory", body, noindex=True)
+
+
 def directory_pages(stores):
     """(path, html) for the Lakewood kosher directory: home, one page per
     category and one page per listing. Data in backend/directory_listings.json."""
@@ -2963,6 +3024,7 @@ def directory_pages(stores):
         locs = "".join(_dir_location_html(L, multi, x["name"]) for L in x["locations"])
         return (f'<div class="dir-card" data-q="{_esc((x["name"] + " " + cats[x["cat"]]["name"] + " " + " ".join(L["address"] for L in x["locations"])).lower())}">'
                 f'<{heading}>{title}</{heading}><p class="dir-line muted">{_esc(cats[x["cat"]]["name"])} &middot; Lakewood, NJ</p>{locs}</div>')
+    add_cta = f'<p class="dir-line"><strong>Own a kosher business in {TOWN}?</strong> <a href="{ADD_BIZ_PATH}">Add it to the directory</a>, free.</p>'
     cat_links = ('<div class="dir-cats">' + "".join(f'<a href="{c["path"]}">{c["icon"]} {_esc(c["name"])}</a>' for c in data["categories"])
                  + f'<a href="{HUB_PATH}">🛒 Kosher supermarkets</a></div>')
     back = f'<p class="dir-line"><a href="{DIRECTORY_PATH}">&larr; Lakewood kosher directory</a></p>'
@@ -2997,7 +3059,7 @@ def directory_pages(stores):
         body = (DIR_CSS + back + f'<p class="sec-intro">{c["plural"]} in {TOWN}, NJ, with address, tap-to-call phone, hours '
                 f'and a map link for each. Every detail comes from the business\'s own website or its own online-ordering page; '
                 f'anything it doesn\'t show is left out. {BRAND_NAME} is not run by any of them.</p>'
-                + "".join(card(x) for x in xs) + cat_links + store_links_box(stores))
+                + "".join(card(x) for x in xs) + add_cta + cat_links + store_links_box(stores))
         pages.append((c["path"], simple_page(
             stores, c["title"],
             f"{c['plural']} in {TOWN}, NJ: {', '.join(x['name'] for x in xs)}. Address, phone, hours and map where each shows them.",
@@ -3010,7 +3072,7 @@ def directory_pages(stores):
             f'More kinds of places are coming.</p>' + cat_links
             + '<label for="dirq" class="dir-line">Search the directory</label><br><input id="dirq" type="search" placeholder="Try pizza, sushi, River Ave" autocomplete="off">'
             + '<div id="dirlist">' + "".join(card(x) for x in allc) + "</div>"
-            + '<p class="dir-line muted" id="dirnone" hidden>Nothing matches. Try another word.</p>'
+            + '<p class="dir-line muted" id="dirnone" hidden>Nothing matches. Try another word.</p>' + add_cta
             + """<script>(function(){var q=document.getElementById('dirq'),cs=document.querySelectorAll('#dirlist .dir-card'),n=document.getElementById('dirnone');
 q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),k=0;cs.forEach(function(c){var m=!v||c.dataset.q.indexOf(v)>-1;c.hidden=!m;if(m)k++;});n.hidden=k>0;});})();</script>"""
             + store_links_box(stores))
@@ -3020,6 +3082,7 @@ q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),k=0;cs.
         f"from each business's own site.",
         DIRECTORY_PATH, f"{TOWN} kosher directory",
         f"{len(allc)} places plus the kosher supermarkets &middot; updated {friendly_date(UPDATED_ON)}", body)))
+    pages.append((ADD_BIZ_PATH, build_add_business_page(stores)))
     return pages
 
 
