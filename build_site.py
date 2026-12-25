@@ -366,7 +366,26 @@ def store_info_html(slug, store_name):
         <table class="si-hours">{rows}</table>
       </div>""")
     checked = friendly_date(date.fromisoformat(info["checked"]))
-    return f"""
+    # Structured data (Dec 25 site check): tells Google each location's name,
+    # address and phone, the same facts shown in the box below.
+    ld_items = []
+    for loc in info["locations"]:
+        parts = [x.strip() for x in loc["address"].split(",")]
+        region_zip = parts[-1].split() if parts else []
+        title = loc["name"] if loc["name"].startswith(seo_name(slug, store_name)) else f"{seo_name(slug, store_name)} {loc['name']}"
+        if len(info["locations"]) == 1:
+            title = seo_name(slug, store_name)
+        ld_items.append({
+            "@context": "https://schema.org", "@type": "GroceryStore", "name": title,
+            "telephone": "+1" + re.sub(r"[^0-9]", "", loc["phone"]),
+            "address": {"@type": "PostalAddress", "streetAddress": ", ".join(parts[:-2]),
+                        "addressLocality": parts[-2] if len(parts) >= 2 else "",
+                        "addressRegion": region_zip[0] if region_zip else "NJ",
+                        "postalCode": region_zip[1] if len(region_zip) > 1 else "",
+                        "addressCountry": "US"},
+        })
+    ld = '<script type="application/ld+json">' + json.dumps(ld_items if len(ld_items) > 1 else ld_items[0], ensure_ascii=False) + "</script>"
+    return ld + f"""
     <section class="store-info" id="store-info">
       <h2>{seo_name(slug, store_name)} {seo_town(slug)} store info: hours, phone and address</h2>
       <div class="si-grid">{''.join(blocks)}
@@ -568,7 +587,26 @@ FONT_LINK = (
 )
 
 # --- Shared <head> tags: favicon, mobile viewport, SEO + share previews, PWA ---
+def fit_title(t, limit=65):
+    """Keep titles short enough for Google to show whole (Dec 25 site check):
+    drop the brand name first, then 'This Week', when a title runs long."""
+    if len(t) > limit and t.endswith(f" | {BRAND_NAME}"):
+        t = t[: -len(f" | {BRAND_NAME}")]
+    if len(t) > limit:
+        t = t.replace(" This Week", "")
+    return t
+
+
+def fit_desc(d, limit=160):
+    """Drop trailing sentences from a long meta description so Google shows
+    the important part (store, dates, count) instead of cutting mid-word."""
+    while len(d) > limit and ". " in d.rstrip(". "):
+        d = d.rstrip(". ").rsplit(". ", 1)[0] + "."
+    return d
+
+
 def head_tags(page_title, page_description, page_url_path):
+    page_title, page_description = fit_title(page_title), fit_desc(page_description)
     og_image = f"{SITE_URL}/og-image.png"
     canonical = f"{SITE_URL}/" if page_url_path == "index.html" else f"{SITE_URL}/{page_url_path}"
     # A page in its own folder (keyword pages) points every relative link
@@ -2274,6 +2312,8 @@ def build_store_page(store_slug, store_name, deals, stores):
       <span>{meta['kosher_note']}</span>
     </div>"""
     date_note = "confirmed sale dates" if meta["dates_confirmed"] else "an estimated sale window"
+    if not deals:
+        date_note = "no specials posted right now"
     page_header = f"""
     <div class="page-header">
       <div class="wrap">
@@ -2299,10 +2339,10 @@ def build_store_page(store_slug, store_name, deals, stores):
             dates = (f"{f.strftime('%b')} {f.day}–{t.day}" if f.month == t.month
                      else f"{f.strftime('%b')} {f.day} – {t.strftime('%b')} {t.day}")
         nm, town = seo_name(store_slug, store_name), seo_town(store_slug)
-        page_title = (f"{nm} {town} Weekly Specials & Circular"
-                      + (f" ({dates})" if dates else "") + f" | {BRAND_NAME}")
+        page_title = (f"{store_name.split(' (')[0]} {town} Weekly Specials"
+                      + (f" ({dates})" if dates else "") + " & Hours")
         description = (
-            f"{nm} {town}, NJ weekly specials, sale circular and weekly ad"
+            f"{nm} {town}, NJ weekly specials and sale circular"
             + (f" for {dates}: all {len(deals)} sale prices" if deals else "")
             + f", plus store hours and phone number. Kosher only, updated every week."
         )
@@ -2312,7 +2352,10 @@ def build_store_page(store_slug, store_name, deals, stores):
         extra_body = store_info_html(store_slug, store_name) + store_section_links(store_slug, store_name) + STORE_PAGE_EXTRA_CSS
         grid_static = static_deals_html(deals)
     html = PAGE_TEMPLATE.format(
-        head_tags=head_tags(page_title, description, store_href(store_slug)),
+        # A store with no specials posted asks Google not to list it until
+        # deals come back (Dec 25 site check), like the section pages do.
+        head_tags=head_tags(page_title, description, store_href(store_slug))
+        + ("" if deals else '\n<meta name="robots" content="noindex,follow">'),
         css=BASE_CSS,
         logo=LOGO_SVG,
         brand_name=BRAND_NAME,
@@ -2666,7 +2709,7 @@ def build_store_section_page(slug, cat, all_deals, stores):
             + store_info_html(slug, store_name) + STORE_PAGE_EXTRA_CSS)
     return simple_page(
         stores,
-        f"{nm} {town} {cat} Specials This Week | {BRAND_NAME}",
+        f"{store_name.split(' (')[0]} {town} {cat} Specials This Week | {BRAND_NAME}",
         f"{nm} {town}, NJ {cat.lower()} specials this week"
         + (f": {len(deals)} sale prices" if deals else "")
         + f", with store hours and phone. Kosher only, updated every week.",
@@ -2708,7 +2751,7 @@ def build_hub_page(all_deals, stores):
             + "".join(blocks) + all_category_links_box())
     return simple_page(
         stores,
-        f"Kosher Supermarkets in {TOWN}, NJ: Weekly Specials, Hours & Phone | {BRAND_NAME}",
+        f"{TOWN} Kosher Supermarkets: Weekly Specials, Hours & Phone",
         f"Every kosher supermarket and grocery store in {TOWN}, NJ with this week's specials, hours, phone numbers "
         f"and addresses. Updated every week.",
         HUB_PATH,
@@ -2750,14 +2793,14 @@ def build_homepage(all_deals, stores):
       <div class="wrap">
         <span class="serving-badge"><span class="dot"></span>{TOWN_FULL} &middot; updated {friendly_date(UPDATED_ON)}</span>
         <h1>This week's kosher grocery sales in {TOWN}, all in one place</h1>
-        <p class="sub">{len(all_deals)} specials from {len(stores)} stores. Search, compare and build your shopping list.</p>
+        <p class="sub">{len(all_deals)} specials from {len({d["store_slug"] for d in all_deals})} stores. Search, compare and build your shopping list.</p>
         <div class="hero-cta">
           <a class="btn-primary" href="#deals">See this week's deals</a>
           <a class="btn-ghost" href="#stores">Browse by store</a>
         </div>
         <div class="stat-row">
           <span class="stat-chip"><strong>{len(all_deals)}</strong> deals</span>
-          <span class="stat-chip"><strong>{len(stores)}</strong> stores</span>
+          <span class="stat-chip"><strong>{len({d["store_slug"] for d in all_deals})}</strong> stores</span>
           <span class="stat-chip"><strong>Kosher</strong> only</span>
         </div>
       </div>
@@ -2861,12 +2904,16 @@ def build_homepage(all_deals, stores):
     ]
     html = PAGE_TEMPLATE.format(
         head_tags=head_tags(
-            f"{TOWN} Grocery Specials This Week | {BRAND_NAME}",
-            f"This week's sale prices from {len(stores)} {TOWN_FULL} grocery stores, "
+            f"{TOWN} Kosher Grocery Specials This Week | {BRAND_NAME}",
+            f"This week's kosher sale prices from {len({d['store_slug'] for d in all_deals})} {TOWN}-area grocery stores, "
             f"including {', '.join(busiest_store_names[:4])} and more, all in one place. "
             "Search, compare and build a shopping list.",
             "index.html",
-        ),
+        ) + '\n<script type="application/ld+json">' + json.dumps({
+            "@context": "https://schema.org", "@type": "WebSite", "name": BRAND_NAME,
+            "url": f"{SITE_URL}/",
+            "description": f"This week's kosher grocery specials from every {TOWN}, NJ supermarket in one place.",
+        }) + "</script>",
         css=BASE_CSS,
         logo=LOGO_SVG,
         brand_name=BRAND_NAME,
@@ -3114,7 +3161,10 @@ def write_google_files(stores, extra_paths=()):
     Both use SITE_URL, so they follow the site to a new domain."""
     today = date.today().isoformat()
     pages = [("", "daily", "1.0")]
-    pages += [(store_href(s['slug']), "daily", "0.8") for s in stores]
+    def _listed(path):
+        f = SITE_DIR / (path + "index.html" if path.endswith("/") else path)
+        return not (f.exists() and 'name="robots" content="noindex' in f.read_text(errors="ignore"))
+    pages += [(store_href(s['slug']), "daily", "0.8") for s in stores if _listed(store_href(s['slug']))]
     pages += [(p, "weekly" if p == HUB_PATH else "daily", "0.7") for p in extra_paths]
     pages += [("about.html", "monthly", "0.4"), ("privacy.html", "yearly", "0.1"), ("terms.html", "yearly", "0.1")]
     urls = "".join(
