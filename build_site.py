@@ -1589,7 +1589,7 @@ def site_menu_html(stores):
     stats = [("lakewood-kosher-grocery-stats/", "This week's stats"), ("lakewood-kosher-sales-by-section/", "Sales by section"),
              ("lakewood-grocery-sales-report/", "Weekly sales report"), ("lakewood-grocery-store-leaderboard/", "Leaderboard"),
              ("lakewood-kosher-grocery-data/", "Data for press")]
-    dirl = [("lakewood-kosher-directory/", "Kosher directory"), ("lakewood-kosher-pizza/", "Pizza"), ("lakewood-kosher-takeout/", "Takeout"),
+    dirl = [("lakewood-kosher-directory/", "Kosher directory"), ("new-in-lakewood/", "New in Lakewood"), ("lakewood-kosher-pizza/", "Pizza"), ("lakewood-kosher-takeout/", "Takeout"),
             ("lakewood-kosher-bakeries/", "Bakeries &amp; bagels"), ("lakewood-kosher-wine-stores/", "Wine &amp; liquor"),
             ("add-your-business-lakewood/", "Add your business"), ("about.html", "About this site")]
     idle_note = (f'<p class="sm-note">No online sale this week: '
@@ -1628,7 +1628,8 @@ def footer_groups_html(stores):
             + grp("Stats &amp; reports", [("lakewood-kosher-grocery-stats/", "Grocery stats"), ("lakewood-kosher-sales-by-section/", "Sales by section"),
                                          ("lakewood-grocery-sales-report/", "Weekly report"), ("lakewood-grocery-store-leaderboard/", "Leaderboard"),
                                          ("lakewood-kosher-grocery-data/", "Data for press")])
-            + grp("Directory", [("lakewood-kosher-directory/", "Kosher directory"), ("add-your-business-lakewood/", "Add your business")])
+            + grp("Directory", [("lakewood-kosher-directory/", "Kosher directory"), ("new-in-lakewood/", "New in Lakewood"),
+                                ("new-restaurants-lakewood/", "New restaurants"), ("add-your-business-lakewood/", "Add your business")])
             + grp("About", [("about.html", "About"), ("privacy.html", "Privacy policy"), ("terms.html", "SMS terms"),
                             (f"mailto:{CONTACT_EMAIL}?subject=Wrong%20price%20on%20{BRAND_NAME_URL}", "Report a wrong price")])
             + "</div>"
@@ -3317,7 +3318,7 @@ def directory_pages(stores):
                 f'<{heading}>{title}</{heading}><p class="dir-line muted">{_esc(cats[x["cat"]]["name"])} &middot; Lakewood, NJ</p>{locs}</div>')
     add_cta = f'<p class="dir-line"><strong>Own a kosher business in {TOWN}?</strong> <a href="{ADD_BIZ_PATH}">Add it to the directory</a>, free.</p>'
     cat_links = ('<div class="dir-cats">' + "".join(f'<a href="{c["path"]}">{c["icon"]} {_esc(c["name"])}</a>' for c in data["categories"])
-                 + f'<a href="{HUB_PATH}">🛒 Kosher supermarkets</a></div>')
+                 + f'<a href="{HUB_PATH}">🛒 Kosher supermarkets</a><a href="new-in-lakewood/">✨ New in Lakewood</a></div>')
     back = f'<p class="dir-line"><a href="{DIRECTORY_PATH}">&larr; Lakewood kosher directory</a></p>'
     by_cat = collections.defaultdict(list)
     for x in data["listings"]:
@@ -3374,6 +3375,137 @@ q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),k=0;cs.
         DIRECTORY_PATH, f"{TOWN} kosher directory",
         f"{len(allc)} places plus the kosher supermarkets &middot; updated {friendly_date(UPDATED_ON)}", body)))
     pages.append((ADD_BIZ_PATH, build_add_business_page(stores)))
+    return pages
+
+
+NEW_PATH = "new-in-lakewood/"
+NEW_CSS = """<style>
+.nw-meta{margin:2px 0 6px;font-size:.88rem;color:#475569}
+.nw-vid{display:inline-block;font-weight:700;color:#B91C1C;text-decoration:none;border:1px solid #FCA5A5;background:#FEF2F2;border-radius:999px;padding:3px 12px;margin:6px 6px 0 0;font-size:.9rem}
+.nw-web{display:inline-block;font-weight:700;color:#1D3FEB;text-decoration:none;border:1px solid #1D3FEB;border-radius:999px;padding:3px 12px;margin:4px 6px 0 0}
+.nw-town{font-size:1rem;margin:18px 0 4px;color:#334155}
+</style>"""
+
+
+def _nw_data():
+    import datetime as _dt
+    d = json.loads((Path(__file__).parent / "backend" / "new_in_lakewood.json").read_text())
+    for x in d["listings"]:
+        x["checked_d"] = _dt.date.fromisoformat(x["checked"])
+        y, m = x["video_month"].split("-")
+        x["month_txt"] = _dt.date(int(y), int(m), 1).strftime("%B %Y")
+    return d
+
+
+def _nw_card(x, cats, heading="h3"):
+    from urllib.parse import quote_plus
+    c = cats[x["cat"]]
+    btns = ""
+    if x.get("phone"):
+        tel = "+1" + re.sub(r"[^0-9]", "", x["phone"])
+        btns += f'<a class="dir-call" href="tel:{tel}">Call {_esc(x["phone"])}</a>'
+    q = quote_plus(f"{x['name']}, {x['address']}")
+    btns += f'<a class="dir-map" href="https://www.google.com/maps/search/?api=1&amp;query={q}" rel="nofollow noopener" target="_blank">Map</a>'
+    if x.get("website"):
+        btns += f'<a class="nw-web" href="{_esc(x["website"])}" rel="nofollow noopener" target="_blank">Website</a>'
+    if x["hours"]:
+        hrs = ('<details class="dir-hd"><summary>Hours</summary><ul class="dir-hours">'
+               + "".join(f"<li>{_esc(d)}: {_esc(h)}</li>" for d, h in x["hours"]) + "</ul></details>")
+    else:
+        hrs = '<p class="dir-line muted">Hours aren\'t listed where we checked. Call before you go.</p>'
+    vid = (f'<a class="nw-vid" href="{_esc(x["video"])}" rel="noopener" target="_blank">&#9654; Watch Efraim Feder\'s video</a>'
+           f'<span class="nw-meta"> featured {x["month_txt"]}</span>')
+    q2 = (x["name"] + " " + x["kind"] + " " + c["name"] + " " + x["town"] + " " + x["address"]).lower()
+    return (f'<div class="dir-card" data-q="{_esc(q2)}"><{heading}>{_esc(x["name"])}</{heading}>'
+            f'<p class="nw-meta">{_esc(x["kind"])} &middot; {_esc(x["town"])}, NJ</p>'
+            f'<p class="dir-line">{_esc(x["address"])}</p><p class="dir-line">{btns}</p>{hrs}'
+            f'<p class="dir-line">{vid}</p>'
+            f'<p class="dir-src">Details from {_esc(x["source"])}, checked {friendly_date(x["checked_d"])}.</p></div>')
+
+
+def _nw_ld(xs, name):
+    items = []
+    for i, x in enumerate(xs, 1):
+        parts = [p.strip() for p in x["address"].split(" (")[0].split(",")]
+        street = ", ".join(parts[:-2]) if len(parts) > 2 else parts[0]
+        zipc = re.findall(r"\b\d{5}\b", x["address"])
+        it = {"@type": x["ld"], "name": x["name"],
+              "address": {"@type": "PostalAddress", "streetAddress": street, "addressLocality": x["town"],
+                          "addressRegion": "NJ", "postalCode": zipc[0] if zipc else "", "addressCountry": "US"}}
+        if x.get("phone"):
+            it["telephone"] = "+1-" + "-".join(re.findall(r"\d+", x["phone"]))
+        if x.get("website"):
+            it["url"] = x["website"]
+        items.append({"@type": "ListItem", "position": i, "item": it})
+    return ('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "ItemList",
+            "name": name, "itemListElement": items}, ensure_ascii=False) + "</script>")
+
+
+def new_in_lakewood_pages(stores):
+    """'New in Lakewood': places that opened in and around Lakewood in 2026,
+    found in Efraim Feder's videos (Dec 25, owner asked for it). Each place
+    was checked on its Google Maps listing, its own site, its ordering page or a
+    news article; anything not shown there is left out, and places that show as
+    closed were left off. Data in backend/new_in_lakewood.json."""
+    data = _nw_data()
+    cats = {c["key"]: c for c in data["categories"]}
+    by_cat = collections.defaultdict(list)
+    for x in data["listings"]:
+        by_cat[x["cat"]].append(x)
+    chips = ('<div class="dir-cats">' + "".join(f'<a href="{c["path"]}">{c["icon"]} {_esc(c["name"])} ({len(by_cat[c["key"]])})</a>'
+                                               for c in data["categories"]) + "</div>")
+    back = f'<p class="dir-line"><a href="{NEW_PATH}">&larr; New in {TOWN}</a> &middot; <a href="{DIRECTORY_PATH}">{TOWN} kosher directory</a></p>'
+    how = (f'<p class="dir-src">How this list is made: we go through Efraim Feder\'s videos about new places in and around {TOWN}, '
+           f'then check each place on its own website, its Google Maps listing, its online-ordering page or a news article. '
+           f'Anything we couldn\'t confirm is left out, and places that show as closed are not listed. {BRAND_NAME} is not paid by '
+           f'any of these places and doesn\'t rate them. Know a new place we missed? <a href="{ADD_BIZ_PATH}">Tell us about it</a>.</p>')
+    def grouped(xs):
+        order = lambda x: (x["town"] != TOWN, x["town"], x["name"].lower())
+        xs = sorted(xs, key=order)
+        out, last = [], None
+        for x in xs:
+            grp = f"In {TOWN}" if x["town"] == TOWN else f"Nearby: {x['town']}"
+            if grp != last:
+                out.append(f'<h3 class="nw-town">{_esc(grp)}</h3>')
+                last = grp
+            out.append(_nw_card(x, cats, "h4"))
+        return "".join(out)
+    pages = []
+    for c in data["categories"]:
+        xs = by_cat[c["key"]]
+        n_l = sum(1 for x in xs if x["town"] == TOWN)
+        others = "".join(f'<a href="{o["path"]}">{o["icon"]} {_esc(o["name"])}</a>' for o in data["categories"] if o is not c)
+        body = (DIR_CSS + NEW_CSS + back + f'<p class="sec-intro">{c["blurb"]} Each one has its address, tap-to-call phone, a map link, '
+                f'and a link to the Efraim Feder video it was featured in.</p>'
+                + f'<h2>{len(xs)} new {c["name"].lower()}</h2>' + grouped(xs)
+                + f'<div class="dir-cats">{others}</div>' + how + _nw_ld(xs, c["h1"]) + store_links_box(stores))
+        names = ", ".join(x["name"] for x in sorted(xs, key=lambda x: (x["town"] != TOWN, x["name"].lower()))[:4])
+        pages.append((c["path"], simple_page(
+            stores, c["title"],
+            f"{c['blurb']} {names} and more, with address, phone and map. Checked {friendly_date(max(x['checked_d'] for x in xs))}.",
+            c["path"], c["h1"],
+            f"{len(xs)} places, {n_l} in {TOWN} &middot; from Efraim Feder's videos", body)))
+    allx = data["listings"]
+    sections = "".join(f'<h2 id="{c["key"]}">{c["icon"]} {_esc(c["name"])}</h2>' + grouped(by_cat[c["key"]])
+                       + f'<p class="dir-line"><a href="{c["path"]}">See just new {c["name"].lower()}</a></p>' for c in data["categories"])
+    n_l = sum(1 for x in allx if x["town"] == TOWN)
+    body = (DIR_CSS + NEW_CSS + f'<p class="dir-line"><a href="{DIRECTORY_PATH}">&larr; {TOWN} kosher directory</a></p>'
+            + f'<p class="sec-intro">New restaurants, cafes, stores and halls that opened in and around {TOWN}, NJ in 2026, '
+            f'found in Efraim Feder\'s videos and checked one by one. {n_l} are in {TOWN} and {len(allx) - n_l} are close by in Toms River and Jackson.</p>'
+            + chips
+            + '<label for="dirq" class="dir-line">Search new places</label><br><input id="dirq" type="search" placeholder="Try pizza, River Ave, Toms River" autocomplete="off">'
+            + f'<div id="dirlist">{sections}</div>'
+            + '<p class="dir-line muted" id="dirnone" hidden>Nothing matches. Try another word.</p>'
+            + how + _nw_ld(allx, f"New in {TOWN}")
+            + """<script>(function(){var q=document.getElementById('dirq'),cs=document.querySelectorAll('#dirlist .dir-card'),n=document.getElementById('dirnone');
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),k=0;cs.forEach(function(c){var m=!v||c.dataset.q.indexOf(v)>-1;c.hidden=!m;if(m)k++;});n.hidden=k>0;});})();</script>"""
+            + store_links_box(stores))
+    pages.append((NEW_PATH, simple_page(
+        stores, f"New in {TOWN} NJ (2026): New Restaurants, Stores & More",
+        f"New restaurants, cafes, stores and event halls in and around {TOWN}, NJ in 2026, from Efraim Feder's videos. "
+        f"Address, phone and map for each, checked {friendly_date(max(x['checked_d'] for x in allx))}.",
+        NEW_PATH, f"New in {TOWN}: new businesses and restaurants",
+        f"{len(allx)} new places &middot; updated {friendly_date(max(x['checked_d'] for x in allx))}", body)))
     return pages
 
 
@@ -4288,7 +4420,7 @@ def build_stats_v3(all_deals, stores):
 
 def extra_seo_pages(all_deals, stores):
     """(path, html) for every section page and the store list page."""
-    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores)), (BEST_PATH, build_best_page(all_deals, stores))] + directory_pages(stores) + build_stats_pages(all_deals, stores) + build_stats_v2(all_deals, stores)[0] + build_stats_v3(all_deals, stores)
+    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores)), (BEST_PATH, build_best_page(all_deals, stores))] + directory_pages(stores) + new_in_lakewood_pages(stores) + build_stats_pages(all_deals, stores) + build_stats_v2(all_deals, stores)[0] + build_stats_v3(all_deals, stores)
     pages += [(category_href(c), build_category_page(c, all_deals, stores)) for c in CATEGORY_LIST]
     pages += [(store_section_href(sl, c), build_store_section_page(sl, c, all_deals, stores)) for sl, c in STORE_SECTION_PAGES]
     return pages
