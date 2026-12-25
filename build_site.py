@@ -1589,7 +1589,7 @@ def site_menu_html(stores):
     stats = [("lakewood-kosher-grocery-stats/", "This week's stats"), ("lakewood-kosher-sales-by-section/", "Sales by section"),
              ("lakewood-grocery-sales-report/", "Weekly sales report"), ("lakewood-grocery-store-leaderboard/", "Leaderboard"),
              ("lakewood-kosher-grocery-data/", "Data for press")]
-    dirl = [("lakewood-kosher-directory/", "Kosher directory"), ("new-in-lakewood/", "New in Lakewood"), ("lakewood-kosher-pizza/", "Pizza"), ("lakewood-kosher-takeout/", "Takeout"),
+    dirl = [("lakewood-kosher-directory/", "Kosher directory"), ("new-in-lakewood/", "New in Lakewood"), ("lakewood-simcha-vendors/", "Simcha vendors"), ("lakewood-kosher-pizza/", "Pizza"), ("lakewood-kosher-takeout/", "Takeout"),
             ("lakewood-kosher-bakeries/", "Bakeries &amp; bagels"), ("lakewood-kosher-wine-stores/", "Wine &amp; liquor"),
             ("add-your-business-lakewood/", "Add your business"), ("about.html", "About this site")]
     idle_note = (f'<p class="sm-note">No online sale this week: '
@@ -1629,7 +1629,8 @@ def footer_groups_html(stores):
                                          ("lakewood-grocery-sales-report/", "Weekly report"), ("lakewood-grocery-store-leaderboard/", "Leaderboard"),
                                          ("lakewood-kosher-grocery-data/", "Data for press")])
             + grp("Directory", [("lakewood-kosher-directory/", "Kosher directory"), ("new-in-lakewood/", "New in Lakewood"),
-                                ("new-restaurants-lakewood/", "New restaurants"), ("add-your-business-lakewood/", "Add your business")])
+                                ("new-restaurants-lakewood/", "New restaurants"), ("lakewood-simcha-vendors/", "Simcha vendors"),
+                                ("lakewood-wedding-halls/", "Wedding halls"), ("add-your-business-lakewood/", "Add your business")])
             + grp("About", [("about.html", "About"), ("privacy.html", "Privacy policy"), ("terms.html", "SMS terms"),
                             (f"mailto:{CONTACT_EMAIL}?subject=Wrong%20price%20on%20{BRAND_NAME_URL}", "Report a wrong price")])
             + "</div>"
@@ -3318,7 +3319,7 @@ def directory_pages(stores):
                 f'<{heading}>{title}</{heading}><p class="dir-line muted">{_esc(cats[x["cat"]]["name"])} &middot; Lakewood, NJ</p>{locs}</div>')
     add_cta = f'<p class="dir-line"><strong>Own a kosher business in {TOWN}?</strong> <a href="{ADD_BIZ_PATH}">Add it to the directory</a>, free.</p>'
     cat_links = ('<div class="dir-cats">' + "".join(f'<a href="{c["path"]}">{c["icon"]} {_esc(c["name"])}</a>' for c in data["categories"])
-                 + f'<a href="{HUB_PATH}">🛒 Kosher supermarkets</a><a href="new-in-lakewood/">✨ New in Lakewood</a></div>')
+                 + f'<a href="{HUB_PATH}">🛒 Kosher supermarkets</a><a href="new-in-lakewood/">✨ New in Lakewood</a><a href="lakewood-simcha-vendors/">💍 Simcha vendors</a></div>')
     back = f'<p class="dir-line"><a href="{DIRECTORY_PATH}">&larr; Lakewood kosher directory</a></p>'
     by_cat = collections.defaultdict(list)
     for x in data["listings"]:
@@ -3412,15 +3413,15 @@ def _nw_card(x, cats, heading="h3"):
         hrs = ('<details class="dir-hd"><summary>Hours</summary><ul class="dir-hours">'
                + "".join(f"<li>{_esc(d)}: {_esc(h)}</li>" for d, h in x["hours"]) + "</ul></details>")
     else:
-        hrs = '<p class="dir-line muted">Hours aren\'t listed where we checked. Call before you go.</p>'
+        hrs = '' if x.get("no_hours_line") else '<p class="dir-line muted">Hours aren\'t listed where we checked. Call before you go.</p>'
     vid = (f'<a class="nw-vid" href="{_esc(x["video"])}" rel="noopener" target="_blank">&#9654; Watch Efraim Feder\'s video</a>'
-           f'<span class="nw-meta"> featured {x["month_txt"]}</span>')
+           f'<span class="nw-meta"> featured {x["month_txt"]}</span>') if x.get("video") else ""
     q2 = (x["name"] + " " + x["kind"] + " " + c["name"] + " " + x["town"] + " " + x["address"]).lower()
     return (f'<div class="dir-card" data-q="{_esc(q2)}"><{heading}>{_esc(x["name"])}</{heading}>'
             f'<p class="nw-meta">{_esc(x["kind"])} &middot; {_esc(x["town"])}, NJ</p>'
             f'<p class="dir-line">{_esc(x["address"])}</p><p class="dir-line">{btns}</p>{hrs}'
-            f'<p class="dir-line">{vid}</p>'
-            f'<p class="dir-src">Details from {_esc(x["source"])}, checked {friendly_date(x["checked_d"])}.</p></div>')
+            + (f'<p class="dir-line">{vid}</p>' if vid else "")
+            + f'<p class="dir-src">Details from {_esc(x["source"])}, checked {friendly_date(x["checked_d"])}.</p></div>')
 
 
 def _nw_ld(xs, name):
@@ -3506,6 +3507,86 @@ q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),k=0;cs.
         f"Address, phone and map for each, checked {friendly_date(max(x['checked_d'] for x in allx))}.",
         NEW_PATH, f"New in {TOWN}: new businesses and restaurants",
         f"{len(allx)} new places &middot; updated {friendly_date(max(x['checked_d'] for x in allx))}", body)))
+    return pages
+
+
+SIMCHA_PATH = "lakewood-simcha-vendors/"
+
+
+def simcha_vendor_pages(stores):
+    """Lakewood simcha vendors directory (Dec 25, owner picked "Simchas"):
+    halls, caterers, photographers, music, sheitel machers, florists and party
+    rentals. Every listing comes from the business's own Google Maps listing
+    (or own site / ordering page), checked by hand; we only show what's there
+    and make no quality or ranking claims. A category gets its own page only
+    when it has 3+ listings. Data in backend/simcha_vendors.json."""
+    import datetime as _dt
+    data = json.loads((Path(__file__).parent / "backend" / "simcha_vendors.json").read_text())
+    for x in data["listings"]:
+        x["checked_d"] = _dt.date.fromisoformat(x["checked"])
+        x["no_hours_line"] = True
+        if x.get("video_month"):
+            y, m = x["video_month"].split("-")
+            x["month_txt"] = _dt.date(int(y), int(m), 1).strftime("%B %Y")
+    cats = {c["key"]: c for c in data["categories"]}
+    by_cat = collections.defaultdict(list)
+    for x in data["listings"]:
+        by_cat[x["cat"]].append(x)
+    paged = [c for c in data["categories"] if c.get("path") and len(by_cat[c["key"]]) >= 3]
+    chips = ('<div class="dir-cats">' + "".join(
+        (f'<a href="{c["path"]}">' if c in paged else f'<a href="{SIMCHA_PATH}#{c["key"]}">')
+        + f'{c["icon"]} {_esc(c["name"])} ({len(by_cat[c["key"]])})</a>' for c in data["categories"]) + "</div>")
+    how = (f'<p class="dir-src">How this list is made: every place here is checked by hand on its own Google Maps listing '
+           f'(or its own website or ordering page), and we only show the details listed there. Places are in A to Z order. '
+           f'{BRAND_NAME} doesn\'t rate or rank them, and none of them paid to be here. Call to check dates, prices and hechsher. '
+           f'Own a simcha business in {TOWN}? <a href="{ADD_BIZ_PATH}">Ask to be listed</a>, free.</p>')
+    back = f'<p class="dir-line"><a href="{SIMCHA_PATH}">&larr; {TOWN} simcha vendors</a> &middot; <a href="{DIRECTORY_PATH}">{TOWN} kosher directory</a></p>'
+    def cards(xs):
+        xs = sorted(xs, key=lambda x: (x["town"] != TOWN, x["name"].lower()))
+        out, last = [], None
+        for x in xs:
+            if x["town"] != TOWN and last != x["town"]:
+                out.append(f'<h3 class="nw-town">Nearby: {_esc(x["town"])}</h3>')
+                last = x["town"]
+            out.append(_nw_card(x, cats, "h3"))
+        return "".join(out)
+    pages = []
+    for c in paged:
+        xs = by_cat[c["key"]]
+        others = "".join(f'<a href="{o["path"]}">{o["icon"]} {_esc(o["name"])}</a>' for o in paged if o is not c)
+        body = (DIR_CSS + NEW_CSS + back + f'<p class="sec-intro">{c["blurb"]} Each has its address and a map link, '
+                f'plus a tap-to-call phone and website where its listing shows one.</p>'
+                + f'<h2>{len(xs)} {c["name"].lower()} in {TOWN}</h2>' + cards(xs)
+                + f'<div class="dir-cats">{others}</div>' + how + _nw_ld(xs, c["h1"]) + store_links_box(stores))
+        names = ", ".join(x["name"] for x in sorted(xs, key=lambda x: x["name"].lower())[:4])
+        pages.append((c["path"], simple_page(
+            stores, c["title"],
+            f"{c['blurb']} {names} and more. Checked {friendly_date(max(x['checked_d'] for x in xs))}.",
+            c["path"], c["h1"], f"{len(xs)} places &middot; part of the {TOWN} simcha vendors list", body)))
+    allx = data["listings"]
+    sections = "".join(f'<h2 id="{c["key"]}">{c["icon"]} {_esc(c["name"])}</h2>' + cards(by_cat[c["key"]])
+                       + (f'<p class="dir-line"><a href="{c["path"]}">See just {c["name"].lower()}</a></p>' if c in paged else "")
+                       for c in data["categories"])
+    nn = len({(x["name"], x["address"]) for x in allx})
+    body = (DIR_CSS + NEW_CSS + f'<p class="dir-line"><a href="{DIRECTORY_PATH}">&larr; {TOWN} kosher directory</a> &middot; '
+            f'<a href="{NEW_PATH}">New in {TOWN}</a></p>'
+            + f'<p class="sec-intro">Planning a wedding, bar mitzvah, sheva brachos or vort in {TOWN}, NJ? Here are halls, caterers, '
+            f'photographers, music, sheitel machers, florists and party rentals, each with its address and a map link, '
+            f'and a phone number and website where its listing shows one.</p>'
+            + chips
+            + '<label for="dirq" class="dir-line">Search simcha vendors</label><br><input id="dirq" type="search" placeholder="Try hall, flowers, Oak St" autocomplete="off">'
+            + f'<div id="dirlist">{sections}</div>'
+            + '<p class="dir-line muted" id="dirnone" hidden>Nothing matches. Try another word.</p>'
+            + how + _nw_ld(allx, f"{TOWN} simcha vendors")
+            + """<script>(function(){var q=document.getElementById('dirq'),cs=document.querySelectorAll('#dirlist .dir-card'),n=document.getElementById('dirnone');
+q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),k=0;cs.forEach(function(c){var m=!v||c.dataset.q.indexOf(v)>-1;c.hidden=!m;if(m)k++;});n.hidden=k>0;});})();</script>"""
+            + store_links_box(stores))
+    pages.append((SIMCHA_PATH, simple_page(
+        stores, f"{TOWN} Simcha Vendors: Halls, Caterers, Photographers & More",
+        f"Simcha vendors in {TOWN}, NJ: wedding halls, kosher caterers, photographers, music, sheitel machers, florists and "
+        f"party rentals, with address, phone and map.",
+        SIMCHA_PATH, f"{TOWN} simcha vendors",
+        f"{nn} places in {len(data['categories'])} groups &middot; checked {friendly_date(max(x['checked_d'] for x in allx))}", body)))
     return pages
 
 
@@ -4420,7 +4501,7 @@ def build_stats_v3(all_deals, stores):
 
 def extra_seo_pages(all_deals, stores):
     """(path, html) for every section page and the store list page."""
-    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores)), (BEST_PATH, build_best_page(all_deals, stores))] + directory_pages(stores) + new_in_lakewood_pages(stores) + build_stats_pages(all_deals, stores) + build_stats_v2(all_deals, stores)[0] + build_stats_v3(all_deals, stores)
+    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores)), (BEST_PATH, build_best_page(all_deals, stores))] + directory_pages(stores) + new_in_lakewood_pages(stores) + simcha_vendor_pages(stores) + build_stats_pages(all_deals, stores) + build_stats_v2(all_deals, stores)[0] + build_stats_v3(all_deals, stores)
     pages += [(category_href(c), build_category_page(c, all_deals, stores)) for c in CATEGORY_LIST]
     pages += [(store_section_href(sl, c), build_store_section_page(sl, c, all_deals, stores)) for sl, c in STORE_SECTION_PAGES]
     return pages
