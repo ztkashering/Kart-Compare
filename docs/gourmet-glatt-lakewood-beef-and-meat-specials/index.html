@@ -622,6 +622,18 @@ a { color: inherit; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .shopping-list-toggle { min-height: 46px; }
+.sl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.sl-head h2 { margin: 0 !important; }
+.sl-close {
+  width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--bg);
+  font-size: 24px; line-height: 1; cursor: pointer; color: var(--text);
+}
+.sl-total { font-size: 13.5px; font-weight: 700; margin-top: 10px; }
+.shopping-list-panel .sl-remove { min-height: 32px; padding: 0 10px; }
+.sl-clear {
+  display: block; margin: 12px auto 0; background: none; border: none; color: var(--muted);
+  font-size: 13px; text-decoration: underline; cursor: pointer; font-family: inherit; min-height: 36px;
+}
 .si-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
 .si-quick a {
   text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 10px 16px;
@@ -713,7 +725,7 @@ a { color: inherit; }
 </div>
 <div class="sec-body">
 <p class="sec-intro">This week's beef & meat specials at Gourmet Glatt in Lakewood, NJ: 14 sale prices, Sun, Dec 20 – Fri, Dec 25, cheapest first. Prices come from the store's own flyer or site. The Weekly Specials is not Gourmet Glatt and is not run by the store.</p><div class="store-block"><h2><a href="gourmet-glatt-lakewood-weekly-specials/">All Gourmet Glatt specials this week</a></h2><ul class="deal-list"><li data-end="2026-12-25">Pickled Top of the Rib &ndash; <b>$7.99</b> <span class="u">lb</span></li><li data-end="2026-12-25">American Beef Extra Lean Beef Stew, Family Pack &ndash; <b>$8.49</b> <span class="u">lb</span></li><li data-end="2026-12-25">Ground Chuck, Super Family Pack &ndash; <b>$8.49</b> <span class="u">lb</span></li><li data-end="2026-12-25">Imported Beef Top of the Rib &ndash; <b>$8.49</b> <span class="u">lb</span></li><li data-end="2026-12-25">Whole Brisket, Untrimmed &ndash; <b>$8.99</b> <span class="u">lb</span></li><li data-end="2026-12-25">Imported Beef Large Kolichel &ndash; <b>$9.99</b> <span class="u">lb</span></li><li data-end="2026-12-25">Imported Beef Shoulder London Broil &ndash; <b>$9.99</b> <span class="u">lb</span></li><li data-end="2026-12-25">Imported Beef Tender Chuck Stew, Family Pack &ndash; <b>$9.99</b> <span class="u">lb</span></li><li data-end="2026-12-25">Imported Boneless Rib Eye Roast, Vacuum Packed (Madison &amp; Jackson only) &ndash; <b>$10.99</b> <span class="u">lb</span></li><li data-end="2026-12-25">Imported Beef Rib Steak, Family Pack &ndash; <b>$14.49</b> <span class="u">lb</span></li><li data-end="2026-12-25">American Beef 1st Cut Brisket &ndash; <b>$14.99</b> <span class="u">lb</span></li><li data-end="2026-12-25">American Beef Shabbos Meat &ndash; <b>$14.99</b> <span class="u">lb</span></li><li data-end="2026-12-25">Imported Beef Boneless Rib Eye Steak &ndash; <b>$16.99</b> <span class="u">lb</span></li><li data-end="2026-12-25">American Beef Boneless Fillet Steak, Family Pack &ndash; <b>$19.99</b> <span class="u">lb</span></li></ul></div><div class="link-box"><h2>More Gourmet Glatt specials by section</h2><div class="link-row"><a href="gourmet-glatt-lakewood-fish-specials/">🐟 Fish</a><a href="gourmet-glatt-lakewood-frozen-specials/">🧊 Frozen</a><a href="gourmet-glatt-lakewood-weekly-specials/">All Gourmet Glatt specials</a></div></div><div class="link-box"><h2>Beef & Meat specials at other stores</h2><div class="link-row"><a href="lakewood-kosher-beef-and-meat-specials/">Compare beef & meat at every Lakewood store</a><a href="kosher-west-lakewood-beef-and-meat-specials/">Kosher West</a><a href="moishas-howell-beef-and-meat-specials/">Moisha's (Howell)</a></div></div><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "GroceryStore", "name": "Gourmet Glatt Lakewood North", "telephone": "+17329611700", "address": {"@type": "PostalAddress", "streetAddress": "1700 Madison Ave", "addressLocality": "Lakewood", "addressRegion": "NJ", "postalCode": "08701", "addressCountry": "US"}}, {"@context": "https://schema.org", "@type": "GroceryStore", "name": "Gourmet Glatt Lakewood South", "telephone": "+17329611750", "address": {"@type": "PostalAddress", "streetAddress": "1328 River Ave", "addressLocality": "Lakewood", "addressRegion": "NJ", "postalCode": "08701", "addressCountry": "US"}}, {"@context": "https://schema.org", "@type": "GroceryStore", "name": "Gourmet Glatt Jackson", "telephone": "+17329611710", "address": {"@type": "PostalAddress", "streetAddress": "2275 W County Line Rd", "addressLocality": "Jackson Township", "addressRegion": "NJ", "postalCode": "08527", "addressCountry": "US"}}]</script>
-    <div class="si-quick"><a class="si-call" href="tel:+17329611700">Call (732) 961-1700</a><a class="si-jump" href="#store-info">Hours &amp; address</a><a class="si-jump" href="#grid">Jump to deals</a></div>
+    <div class="si-quick"><a class="si-call" href="tel:+17329611700">Call (732) 961-1700</a><a class="si-jump" href="#grid">Jump to deals</a></div>
     <details class="store-info-d" id="store-info"><summary>Store hours, phone and address</summary>
     <section class="store-info">
       <h2>Gourmet Glatt Lakewood store info: hours, phone and address</h2>
