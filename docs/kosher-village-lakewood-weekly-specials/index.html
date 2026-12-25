@@ -622,6 +622,18 @@ a { color: inherit; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .shopping-list-toggle { min-height: 46px; }
+.sl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.sl-head h2 { margin: 0 !important; }
+.sl-close {
+  width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--bg);
+  font-size: 24px; line-height: 1; cursor: pointer; color: var(--text);
+}
+.sl-total { font-size: 13.5px; font-weight: 700; margin-top: 10px; }
+.shopping-list-panel .sl-remove { min-height: 32px; padding: 0 10px; }
+.sl-clear {
+  display: block; margin: 12px auto 0; background: none; border: none; color: var(--muted);
+  font-size: 13px; text-decoration: underline; cursor: pointer; font-family: inherit; min-height: 36px;
+}
 .si-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
 .si-quick a {
   text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 10px 16px;
@@ -706,7 +718,7 @@ a { color: inherit; }
       <span>This store doesn't publish an exact valid-through date online. Dates below reflect the same Wednesday-to-Tuesday sale week as the other estimated stores, not a store-published exact date.</span>
     </div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "GroceryStore", "name": "Kosher Village", "telephone": "+17329051115", "address": {"@type": "PostalAddress", "streetAddress": "911 E County Line Rd, #108", "addressLocality": "Lakewood", "addressRegion": "NJ", "postalCode": "08701", "addressCountry": "US"}}</script>
-    <div class="si-quick"><a class="si-call" href="tel:+17329051115">Call (732) 905-1115</a><a class="si-jump" href="#store-info">Hours &amp; address</a><a class="si-jump" href="#grid">Jump to deals</a></div>
+    <div class="si-quick"><a class="si-call" href="tel:+17329051115">Call (732) 905-1115</a><a class="si-jump" href="#grid">Jump to deals</a></div>
     <details class="store-info-d" id="store-info"><summary>Store hours, phone and address</summary>
     <section class="store-info">
       <h2>Kosher Village Lakewood store info: hours, phone and address</h2>
@@ -763,11 +775,13 @@ a { color: inherit; }
 </div>
 
 <button class="shopping-list-toggle" onclick="toggleListPanel()">Shopping List (<span id="slCount">0</span>)</button>
-<div class="shopping-list-panel" id="slPanel">
-  <h2>My Shopping List</h2>
+<div class="shopping-list-panel" id="slPanel" role="dialog" aria-label="My shopping list">
+  <div class="sl-head"><h2>My Shopping List</h2><button type="button" class="sl-close" onclick="toggleListPanel()" aria-label="Close shopping list">&times;</button></div>
   <div class="sl-body"></div>
-  <button class="compare-btn" onclick="compareCheapestStores()">Find cheapest store for this list</button>
+  <div class="sl-total" id="slTotal"></div>
+  <button class="compare-btn" id="slCompare" onclick="compareCheapestStores()">Find cheapest store for this list</button>
   <div class="compare-results" id="compareResults"></div>
+  <button type="button" class="sl-clear" id="slClear" onclick="clearShoppingList()">Clear list</button>
 </div>
 
 
@@ -1024,7 +1038,7 @@ function renderShoppingListPanel() {
   if (!panel) return;
   const body = panel.querySelector(".sl-body");
   if (list.length === 0) {
-    body.innerHTML = '<div class="sl-empty">No items saved yet. Click "+ Add" on any deal.</div>';
+    body.innerHTML = '<div class="sl-empty">Nothing here yet. Tap "+ Add to list" on any deal, then come back here to see which store has the most of your items on sale.</div>';
   } else {
     body.innerHTML = list.map(item => `
       <div class="sl-item">
@@ -1043,7 +1057,23 @@ function renderShoppingListPanel() {
   }
   const resultsEl = document.getElementById("compareResults");
   if (resultsEl) resultsEl.innerHTML = "";
+  const totalEl = document.getElementById("slTotal");
+  const total = list.reduce((t, x) => t + (Number(x.sale_price) || 0), 0);
+  if (totalEl) totalEl.textContent = list.length ? `${list.length} item${list.length === 1 ? "" : "s"} · $${total.toFixed(2)} at sale prices` : "";
+  ["slCompare", "slClear"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = list.length ? "" : "none";
+  });
 }
+function clearShoppingList() {
+  saveList([]);
+  document.querySelectorAll(".add-btn.added").forEach(b => { b.classList.remove("added"); b.textContent = "+ Add to list"; });
+  renderShoppingListPanel();
+}
+document.addEventListener("keydown", e => {
+  const p = document.getElementById("slPanel");
+  if (e.key === "Escape" && p && p.classList.contains("open")) p.classList.remove("open");
+});
 document.addEventListener("DOMContentLoaded", renderShoppingListPanel);
 
 

@@ -622,6 +622,18 @@ a { color: inherit; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .shopping-list-toggle { min-height: 46px; }
+.sl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.sl-head h2 { margin: 0 !important; }
+.sl-close {
+  width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--bg);
+  font-size: 24px; line-height: 1; cursor: pointer; color: var(--text);
+}
+.sl-total { font-size: 13.5px; font-weight: 700; margin-top: 10px; }
+.shopping-list-panel .sl-remove { min-height: 32px; padding: 0 10px; }
+.sl-clear {
+  display: block; margin: 12px auto 0; background: none; border: none; color: var(--muted);
+  font-size: 13px; text-decoration: underline; cursor: pointer; font-family: inherit; min-height: 36px;
+}
 .si-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
 .si-quick a {
   text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 10px 16px;
@@ -713,7 +725,7 @@ a { color: inherit; }
 </div>
 <div class="sec-body">
 <p class="sec-intro">This week's fish specials at Gourmet Glatt in Lakewood, NJ: 12 sale prices, Sun, Dec 20 – Fri, Dec 25, cheapest first. Prices come from the store's own flyer or site. The Weekly Specials is not Gourmet Glatt and is not run by the store.</p><div class="store-block"><h2><a href="gourmet-glatt-lakewood-weekly-specials/">All Gourmet Glatt specials this week</a></h2><ul class="deal-list"><li data-end="2026-12-25">Ossie's Herring (Seagull &amp; Jackson) &ndash; <b>$5.99</b> <span class="u">each</span></li><li data-end="2026-12-25">Tilapia, Family Pack (Madison only) &ndash; <b>$6.99</b> <span class="u">lb</span></li><li data-end="2026-12-25">Sweet Potato Roll (sushi) &ndash; <b>$7.45</b></li><li data-end="2026-12-25">Ossie's Tilapia, Family Pack (Seagull &amp; Jackson) &ndash; <b>$7.99</b> <span class="u">lb</span></li><li data-end="2026-12-25">Breaded Tilapia Fish Nuggets (Madison only) &ndash; <b>$8.49</b> <span class="u">lb</span></li><li data-end="2026-12-25">Spicy Tuna Roll (sushi) &ndash; <b>$8.95</b></li><li data-end="2026-12-25">Salmon Fillet, Family Pack (Madison only) &ndash; <b>$11.99</b> <span class="u">lb</span></li><li data-end="2026-12-25">Ossie's 8 Oz Lox (Seagull &amp; Jackson) &ndash; <b>$13.99</b> <span class="u">each</span></li><li data-end="2026-12-25">Yummy Roll (sushi) &ndash; <b>$15.45</b></li><li data-end="2026-12-25">Ossie's Cured Salmon Plates (Seagull &amp; Jackson) &ndash; <b>$17.99</b> <span class="u">each</span></li><li data-end="2026-12-25">Turbot Fillet (Madison only) &ndash; <b>$18.99</b> <span class="u">lb</span></li><li data-end="2026-12-25">6 Roll Vegetable Sushi Platter, Shabbos Special, Friday Only &ndash; <b>$43.95</b></li></ul></div><div class="link-box"><h2>More Gourmet Glatt specials by section</h2><div class="link-row"><a href="gourmet-glatt-lakewood-beef-and-meat-specials/">🥩 Beef & Meat</a><a href="gourmet-glatt-lakewood-frozen-specials/">🧊 Frozen</a><a href="gourmet-glatt-lakewood-weekly-specials/">All Gourmet Glatt specials</a></div></div><div class="link-box"><h2>Fish specials at other stores</h2><div class="link-row"><a href="lakewood-kosher-fish-specials/">Compare fish at every Lakewood store</a><a href="evergreen-lakewood-fish-specials/">Evergreen</a><a href="kosher-west-lakewood-fish-specials/">Kosher West</a><a href="nutmeg-lakewood-fish-specials/">Nutmeg</a></div></div><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "GroceryStore", "name": "Gourmet Glatt Lakewood North", "telephone": "+17329611700", "address": {"@type": "PostalAddress", "streetAddress": "1700 Madison Ave", "addressLocality": "Lakewood", "addressRegion": "NJ", "postalCode": "08701", "addressCountry": "US"}}, {"@context": "https://schema.org", "@type": "GroceryStore", "name": "Gourmet Glatt Lakewood South", "telephone": "+17329611750", "address": {"@type": "PostalAddress", "streetAddress": "1328 River Ave", "addressLocality": "Lakewood", "addressRegion": "NJ", "postalCode": "08701", "addressCountry": "US"}}, {"@context": "https://schema.org", "@type": "GroceryStore", "name": "Gourmet Glatt Jackson", "telephone": "+17329611710", "address": {"@type": "PostalAddress", "streetAddress": "2275 W County Line Rd", "addressLocality": "Jackson Township", "addressRegion": "NJ", "postalCode": "08527", "addressCountry": "US"}}]</script>
-    <div class="si-quick"><a class="si-call" href="tel:+17329611700">Call (732) 961-1700</a><a class="si-jump" href="#store-info">Hours &amp; address</a><a class="si-jump" href="#grid">Jump to deals</a></div>
+    <div class="si-quick"><a class="si-call" href="tel:+17329611700">Call (732) 961-1700</a><a class="si-jump" href="#grid">Jump to deals</a></div>
     <details class="store-info-d" id="store-info"><summary>Store hours, phone and address</summary>
     <section class="store-info">
       <h2>Gourmet Glatt Lakewood store info: hours, phone and address</h2>
