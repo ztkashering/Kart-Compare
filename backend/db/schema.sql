@@ -95,4 +95,5 @@ INSERT OR IGNORE INTO stores (name, slug, source_type, source_url) VALUES
     ('Aldi',            'aldi',            'html', 'https://www.aldi.us/en/weekly-specials/'),
     ('Aisle 9',         'aisle-9',         'html', 'https://aisle9market.com/lakewood/category/specials'),
     ('Moisha''s (Howell)', 'moishas',       'pdf',  'https://howell.moishas.com/specials/'),
-    ('Foodex',          'foodex',          'html', 'https://www.foodexsupermarket.com/specials');
+    ('Foodex',          'foodex',          'html', 'https://www.foodexsupermarket.com/specials'),
+    ('Evergreen',       'evergreen',       'html', 'https://www.shopevergreenkosher.com/specials');

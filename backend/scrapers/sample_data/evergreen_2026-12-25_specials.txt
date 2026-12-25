@@ -1,0 +1,328 @@
+# Evergreen Kosher Supermarket (945 River Ave, Lakewood) — read from shopevergreenkosher.com/specials on Dec 25, 2026,
+# with the Lakewood store picked (the site also serves Monsey and Pomona, NY).
+# name|||sale price|||regular price|||multi-buy text|||valid from|||valid to
+# The site shows only each special's END date, so 'valid from' is the day we read it.
+# 'Buy N for $X' deals: sale price is the price of one when you buy N; regular price is the store's one-item price.
+# Left out: 3 items whose names are in Hebrew only, and 1 item (Sunrio Sunflower Oil) with no real end date (shown as 2099).
+Vegi Chef Vegetable Blintzes 4 ct|||4.99|||5.99||||||2026-12-25|||2027-01-03
+Plastico Microwavable Deli Containers 24 ct|||3.00|||5.79|||2 for $6.00|||2026-12-25|||2027-01-03
+Plastico 16 oz Clear Round Deli Containers|||3.00|||5.79|||2 for $6.00|||2026-12-25|||2027-01-03
+Mr. Clean 5 x Stronger Extra Durable Magic Eraser 1 pk|||1.00|||1.99|||3 for $3.00|||2026-12-25|||2027-01-17
+Palmolive Peach Blossom|||2.50|||3.99|||2 for $5.00|||2026-12-25|||2027-01-03
+Kitchen Collection White Plastic Forks|||4.29|||5.29||||||2026-12-25|||2027-01-03
+Hertel Biodegradable Glass Cleaner w/ Streak Free Fresh Ambiance|||9.99|||10.99||||||2026-12-25|||2027-01-03
+Herbal Essences Honey Daily Moisture Sulphate Free Shampoo w/ Aloe & Camellia 20.2 fl oz|||6.99|||7.29||||||2026-12-25|||2027-01-03
+Herbal Essences Coconut Oil Hydrating Conditioner w/ Aloe & Camellia 20.2 fl oz|||4.99|||7.99||||||2026-12-25|||2027-01-03
+Herbal Essences Honey Daily Moisture Sulphate Free Conditioner w/ Aloe & Camellia 20.2 fl oz|||4.99|||7.99||||||2026-12-25|||2027-01-03
+Old Spice Man Of Tomorrow Shampoo w/ Bright Citrus & Cosmos Scent 21.9 fl oz|||5.99|||8.99||||||2026-12-25|||2027-01-03
+Evergreen Pure Madagascar Vanilla Extract 8 fl oz|||8.99|||14.99||||||2026-12-25|||2027-01-03
+Plastico 32 oz Soup Containers w/ Lid 15 ct|||3.00|||5.79|||2 for $6.00|||2026-12-25|||2027-01-03
+Shwartz Jiggle Jellos w/ Kiwi Strawberry Flavor 4 ct|||2.19|||2.69||||||2026-12-25|||2027-01-03
+Shwartz Jiggle Jellos w/ Strawberry Flavor 4 ct|||2.19|||2.69||||||2026-12-25|||2027-01-03
+Kitchen Collection White Plastic Soup Spoons|||4.29|||5.29||||||2026-12-25|||2027-01-03
+Kitchen Collection White Plastic Tea Spoons|||4.29|||5.29||||||2026-12-25|||2027-01-03
+Kitchen Collection White Plastic Knives|||4.29|||5.29||||||2026-12-25|||2027-01-03
+Unger's Chunk Light Tuna in Water [KFP]|||1.43|||1.99|||7 for $10.00|||2026-12-25|||2027-01-03
+Shwartz Honey Barbecue Flavored Potato Chips 8 oz|||3.89|||4.29||||||2026-12-25|||2027-01-17
+Mehadrin Natural Shredded Mozzarella Cheese 2 lb|||8.99|||14.49||||||2026-12-25|||2027-01-03
+Poptime Sweet & Spicy Jalapeno Flavored Pop Corn 0.67 oz|||0.67|||0.99|||3 for $2.00|||2026-12-25|||2027-01-03
+Original Granola 12 oz|||4.79|||5.69||||||2026-12-25|||2027-01-03
+Dark Chocolate Flavored Granola 12 oz|||4.79|||5.69||||||2026-12-25|||2027-01-03
+Near East Roasted Garlic & Olive Oil Couscous Mix|||1.99|||2.79||||||2026-12-25|||2027-01-03
+Gefen Cranberry & Pecan Flavored Granola 12 oz|||4.79|||5.69||||||2026-12-25|||2027-01-03
+Boulder Canyon Avocado Oil Classic Sea Salt Kettle Style Potato Chips 6 pk|||6.99|||7.99||||||2026-12-25|||2027-01-03
+Poptime Gluten Free Sweet N Salty Popcorn 0.67 oz|||0.67|||0.99|||3 for $2.00|||2026-12-25|||2027-01-03
+Poptime Gluten Free Movie Theatre Butter Flavored Popcorn 0.63 oz|||0.67|||0.99|||3 for $2.00|||2026-12-25|||2027-01-03
+Poptime Gluten Free White Cheddar Flavored Popcorn 0.63 oz|||0.67|||0.99|||3 for $2.00|||2026-12-25|||2027-01-03
+Poptime Gluten Free Sea Salt Flavored Popcorn 0.35 oz|||0.67|||0.99|||3 for $2.00|||2026-12-25|||2027-01-03
+Shwartz Broken Segments Mandarin Oranges 11 oz|||1.00|||1.39|||3 for $3.00|||2026-12-25|||2027-01-03
+Kitov Crunchy Corn Sticks Original Flavor|||0.40|||0.69|||5 for $2.00|||2026-12-25|||2027-01-03
+Plastic House 18 oz Clear Salad Bowls with Lids 20 ct|||6.89|||8.19||||||2026-12-25|||2027-01-03
+Mr. Clean Magic Eraser Ultra Foamy Moussant Pads 3 ct|||3.00|||6.49|||2 for $6.00|||2026-12-25|||2027-01-03
+Near East Spanish Rice Pilaf Mix|||1.99|||2.79||||||2026-12-25|||2027-01-03
+Chosen Foods Classic Avocado Oil Based Mayonnaise|||11.99|||12.99||||||2026-12-25|||2027-01-03
+Plastic House 32 oz Deli Containers|||3.00|||5.79|||2 for $6.00|||2026-12-25|||2027-01-03
+Plastic House 16 oz Deli Containers with Lids|||3.00|||5.79|||2 for $6.00|||2026-12-25|||2027-01-03
+Golden Fluff Sourdough Pretzels|||2.50|||4.79|||2 for $5.00|||2026-12-25|||2027-01-03
+Paskesz Popples Candy Coated Milk Chocolates|||6.99|||8.69||||||2026-12-25|||2027-01-03
+Goldbaum's Dairy Free Oat & Almond Bliss|||3.00|||4.19|||2 for $6.00|||2026-12-25|||2027-01-03
+Sonny & Joe's Rich and Healthy Mild Guacamole|||2.99|||4.49||||||2026-12-25|||2027-01-03
+Golden Fluff All Natural Microwave Popcorn 3 ct|||2.50|||2.79|||2 for $5.00|||2026-12-25|||2027-01-03
+Paskesz Whole Grain Chocolate Rice Squares|||2.50|||3.19|||2 for $5.00|||2026-12-25|||2027-01-03
+Golden Fluff Slightly Sweet Slightly Salty Microwave Kettle Corn Popcorn 3 ct|||2.50|||2.79|||2 for $5.00|||2026-12-25|||2027-01-03
+Golden Fluff Butter Flavor Microwave Popcorn 3 ct|||2.50|||2.79|||2 for $5.00|||2026-12-25|||2027-01-03
+Near East Garlic & Herb Rice Pilaf Mix|||1.99|||2.79||||||2026-12-25|||2027-01-03
+Sonny & Joe's Rich and Healthy Classic Guacamole|||2.99|||4.49||||||2026-12-25|||2027-01-03
+Golden Fluff Light Natural 50% Less Fat Microwave Popcorn 3 Ct|||2.50|||2.79|||2 for $5.00|||2026-12-25|||2027-01-03
+Balabusta Whole Wheat Matzos|||2.00|||3.59|||2 for $4.00|||2026-12-25|||2027-01-03
+Oxi Clean Versatile Stain Remover 108 Loads|||8.49|||15.49||||||2026-12-25|||2027-01-03
+Oxi Clean White Revive Laundry Stain Remover 45 Loads|||8.49|||10.69||||||2026-12-25|||2027-01-03
+Arm & Hammer Clean Burst Detergent 105 Loads|||9.99|||13.89||||||2026-12-25|||2027-01-03
+General Mills Chex Party Mix Veriety Pack|||6.89|||9.99||||||2026-12-25|||2027-01-03
+Old Williamsburg Potato Knishes Mini 12 Ct|||4.00|||5.89|||2 for $8.00|||2026-12-25|||2027-02-01
+Yerek Frozen Green Peas|||2.00|||2.39|||2 for $4.00|||2026-12-25|||2027-01-03
+Romi's Real Baked Sea Salt Pita Chips 6 oz|||3.49|||4.79||||||2026-12-25|||2027-01-03
+Finetouch Facial Tissues 5pk|||2.50|||3.59|||2 for $5.00|||2026-12-25|||2027-01-03
+Mount Ridge Pizza Bagels w/ Flavorful Pizza Sauce & Mozzarella Cheese 6Pk|||4.39|||6.69||||||2026-12-25|||2027-01-03
+Ricola Throat Care Extra Menthol Chewy Drops 34 ct|||3.00|||7.59|||2 for $6.00|||2026-12-25|||2027-01-03
+Mr. Beast Feastables Assorted Flavors Sour Gummy Candy|||5.99|||6.99||||||2026-12-25|||2027-01-01
+AirHeads Assorted Flavors Mini Bars Candy|||3.00|||4.89|||2 for $6.00|||2026-12-25|||2027-02-01
+Quality Choice Mini Soup Mandel Croutons|||2.50|||3.89|||2 for $5.00|||2026-12-25|||2027-01-03
+AirHeads Assorted Flavor Mini Sour Candy Bars|||3.00|||4.89|||2 for $6.00|||2026-12-25|||2027-02-01
+Yerek Fresh Frozen Diced Butternut Squash|||2.00|||2.39|||2 for $4.00|||2026-12-25|||2027-01-03
+7th Heaven Oat Milk Hazelnut Creme Puff w/ Chocolate Coating|||3.00|||3.99|||2 for $6.00|||2026-12-25|||2027-01-03
+7th Heaven Oat Milk Cereal Bites w/ Chocolate Coating|||3.00|||3.99|||2 for $6.00|||2026-12-25|||2027-01-03
+7th Heaven Oat Milk Cereal Bites w/ Cookies & Creme Coating|||3.00|||3.99|||2 for $6.00|||2026-12-25|||2027-01-03
+Lieber's Kruncher Grill Flavored Spiral Potato Snacks|||0.50|||0.69|||6 for $3.00|||2026-12-25|||2027-01-03
+Osem Apropo Tubes Corn Snack w/ Onion Flavor|||1.00|||1.89|||5 for $5.00|||2026-12-25|||2027-01-03
+Bloom's Rippled Potato Chips Family Pack 12 ct|||4.49|||5.69||||||2026-12-25|||2027-01-03
+Bloom's BBQ Flavor Potato Chips Bags 12 ct|||4.49|||5.69||||||2026-12-25|||2027-01-03
+Sonny & Joe's Classic Hummus Sonny 1st Recipe|||3.29|||4.39||||||2026-12-25|||2027-01-03
+Softsoap Antibacterial Liquid Hand Soap w/ Kitchen Fresh & White Tea Berry Scented 4 pack|||7.99|||11.99||||||2026-12-25|||2027-01-01
+Simcha Collection 6.3" White & Gold B&B Plates|||2.00|||2.99|||2 for $4.00|||2026-12-25|||2027-01-03
+Simcha Collection Garden Dinnerware 8.6" Lunch Plates 10 ct|||3.00|||4.99|||2 for $6.00|||2026-12-25|||2027-01-03
+Snack Delite Marshmallow Crisp Rice Treats Birthday Cake|||3.50|||4.29|||2 for $7.00|||2026-12-25|||2027-01-03
+Old Williamsburg Jumbo Gherkins|||4.99|||6.49||||||2026-12-25|||2027-01-03
+Bakers Choice Quick & Easy Fluffy Vanilla Cake Mix|||4.29|||4.89||||||2026-12-25|||2027-01-03
+Bakers Choice Classic Chocolate Cake Mix|||4.29|||4.89||||||2026-12-25|||2027-01-03
+KJ Poultry Pretzel Crumb Coated Chicken Leg Tenders|||11.99|||14.99||||||2026-12-25|||2027-01-03
+Beleaves Checked Insect Free Pearl Barley|||2.69|||3.19||||||2026-12-25|||2027-01-03
+Quality Choice Cholent Beans Mixed|||4.99|||6.29||||||2026-12-25|||2027-01-03
+Quality Choice Basmati Rice|||4.79|||5.69||||||2026-12-25|||2027-01-03
+Bloom's Spiced Onion Potato Chips 12pk|||4.49|||5.69||||||2026-12-25|||2027-01-03
+Bloom's Potato Chips Family Pk Honey BBQ|||4.49|||5.69||||||2026-12-25|||2027-01-03
+Bloom's Potato Chips Original Family Pack 12pk|||4.49|||5.69||||||2026-12-25|||2027-01-03
+Elite Kif Kaf Chocolate Bar|||0.67|||1.89|||21 for $13.99|||2026-12-25|||2027-01-14
+Heaven & Earth Berry Patch Real Fruit Snacks 10 ct|||4.99|||5.89||||||2026-12-25|||2027-01-03
+Heaven & Earth Real Fruit Snack Pouches 10 ct|||4.99|||5.89||||||2026-12-25|||2027-01-03
+Heaven & Earth Real Mixed Fruit Snacks Pouches 10 ct|||4.99|||5.89||||||2026-12-25|||2027-01-03
+Imperial Vegan Parchment Onion Crackers|||2.50|||4.49|||2 for $5.00|||2026-12-25|||2027-01-03
+Imperial Vegan Garlic & Rosemary Parchment Crackers|||2.50|||4.49|||2 for $5.00|||2026-12-25|||2027-01-03
+Lieber's BBQ Flavored Kruncher|||0.50|||0.69|||6 for $3.00|||2026-12-25|||2027-01-03
+Lieber's Pizza Kruncher|||0.50|||0.69|||6 for $3.00|||2026-12-25|||2027-01-03
+Lieber's Kruncher Falafel Flavor|||0.50|||0.69|||6 for $3.00|||2026-12-25|||2027-01-03
+Lieber's Onion Kruncher|||0.50|||0.69|||6 for $3.00|||2026-12-25|||2027-01-03
+Paskesz Unsalted Tops Crackers 8 pks|||2.89|||3.29||||||2026-12-25|||2027-01-03
+McCain Quick Cook Tasti Taters|||3.99|||4.69||||||2026-12-25|||2027-01-03
+Mehadrin Fit 'n Free Plain Greek Light Yogurt|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Unger's 100% Pure Canola Oil w/ 0% Trans Fat|||7.99|||10.99||||||2026-12-25|||2027-01-03
+Tnuva Chocolate Pudding Cups 4 pk|||5.49|||7.49||||||2026-12-25|||2027-01-03
+Schtark Gourmet Select 3 Cheese Blend|||3.39|||3.69||||||2026-12-25|||2027-01-01
+Haolam Feta Cheese in Brine|||4.49|||4.99||||||2026-12-25|||2027-01-03
+Lieber's Hot Chocolate Mix|||6.99|||9.59||||||2026-12-25|||2027-01-03
+Plastic House 48 oz Salad Bowls with Lids 12 ct|||6.89|||8.19||||||2026-12-25|||2027-01-03
+Chasadim Premium Quality Bee Blossom Honey|||3.99|||7.99||||||2026-12-25|||2027-02-01
+Lieber's Jelly Jewels Soft Candy|||2.90|||3.89||||||2026-12-25|||2027-01-03
+Quality Choice Caesar Whole Wheat Croutons|||6.79|||8.39||||||2026-12-25|||2027-01-03
+Quality Choice Whole Wheat Croutons Onion & Garlic|||6.79|||8.39||||||2026-12-25|||2027-01-03
+Bakol Way Better Hint of Lime Tortilla Chips|||1.33|||1.49|||3 for $4.00|||2026-12-25|||2027-01-03
+Capilano 100% Authentic Raw Honey Manuka|||2.99|||4.99||||||2026-12-25|||2027-01-01
+Bakol Organic Original Apple Chips|||2.99|||3.39||||||2026-12-25|||2027-01-03
+Haddar Sliced Manzanilla Olives|||2.99|||3.59||||||2026-12-25|||2027-01-03
+Flaum Pepper Crust Matjes Herring|||4.00|||4.99|||2 for $8.00|||2026-12-25|||2027-01-03
+Kitchen Selection Clear Cutlery Tray 240 ct|||5.99|||6.99||||||2026-12-25|||2027-01-03
+Sweet Bites Gluten Free Roasted Chickpeas|||1.33|||2.99|||3 for $4.00|||2026-12-25|||2027-01-31
+Sweet Bites Roasted Chickpeas|||1.33|||2.99|||3 for $4.00|||2026-12-25|||2027-01-31
+Sweet Bites Roasted Chickpeas Coated in Dark Chocolate|||1.33|||2.99|||3 for $4.00|||2026-12-25|||2027-01-31
+Unger's Kosher Gherkins|||4.99|||6.29||||||2026-12-25|||2027-01-03
+Heaven & Earth Gluten Free Sweet & Salty Popcorn|||0.50|||0.55|||4 for $2.00|||2026-12-25|||2027-01-03
+Heaven & Earth Vegan Sea Salt Popcorn|||0.50|||0.55|||4 for $2.00|||2026-12-25|||2027-01-03
+Lieber's 12" Non Stick Parchment Paper|||2.00|||2.69|||2 for $4.00|||2026-12-25|||2027-01-03
+Unger's Navy Beans|||1.00|||1.79|||3 for $3.00|||2026-12-25|||2027-01-03
+Unger's Chulent Mix|||1.00|||1.79|||3 for $3.00|||2026-12-25|||2027-01-03
+Tide Original Liquid Detergent|||22.99|||29.99||||||2026-12-25|||2027-01-03
+Klik La-Hit Bar Original|||1.67|||2.19|||6 for $10.00|||2026-12-25|||2027-01-03
+Haddar Rice Cake Multigrain Himalayan Salted|||1.00|||1.49|||3 for $3.00|||2026-12-25|||2027-01-01
+Macabee Mini Pizza Bagels|||6.99|||8.99||||||2026-12-25|||2027-01-03
+Osem Bissli Onion Flavor 2.5 oz|||0.80|||1.49|||10 for $8.00|||2026-12-25|||2027-01-03
+Gefen Canola Oil Cooking Spray|||3.99|||5.49||||||2026-12-25|||2027-01-03
+Cheerios Twin Pack|||6.99|||9.99||||||2026-12-25|||2027-01-03
+Sonny & Joe's Homestyle Hummus with Tahini|||2.99|||4.49||||||2026-12-25|||2027-01-03
+Sonny & Joe's Homestyle Hummus with Chickpeas|||2.99|||4.49||||||2026-12-25|||2027-01-03
+Sonny & Joe's Jerusalem Spicy Homestyle Hummus with Hot Pepper|||2.99|||4.49||||||2026-12-25|||2027-01-03
+Sonny & Joe's Hummus Spread with Hot Peppers|||2.99|||4.49||||||2026-12-25|||2027-01-03
+Sonny & Joe's Garlic Addiction Hummus Spread|||2.99|||4.49||||||2026-12-25|||2027-01-03
+Sonny & Joe's Just Hummus|||2.99|||4.49||||||2026-12-25|||2027-01-03
+Sonny & Joe's Hummus with Galilee Olives|||2.99|||4.49||||||2026-12-25|||2027-01-03
+Sonny & Joe's Hummus with Pinoli Nuts|||2.99|||4.49||||||2026-12-25|||2027-01-03
+Paper House Parchment Paper Precut Sheets 30 ct|||3.69|||4.99||||||2026-12-25|||2027-01-03
+Natural & Kosher Sliced Muenster Cheese|||3.00|||4.99|||2 for $6.00|||2026-12-25|||2026-12-31
+Tide Dishwasher Liquid|||22.99|||30.99||||||2026-12-25|||2027-01-03
+Shwartz Honey Wheat Braided Pretzels|||0.43|||0.50|||7 for $3.00|||2026-12-25|||2027-01-03
+Lieber's Semi Sweet Chocolate Chips|||7.49|||9.99||||||2026-12-25|||2027-01-03
+Paskesz Fruit Snacks Medley 22 ct|||6.99|||7.99||||||2026-12-25|||2027-01-03
+Schtark Oven Smoked Mozzarella Slices|||3.39|||3.69||||||2026-12-25|||2027-01-01
+Schtark Sliced Smoked Gouda Cheese|||3.39|||3.69||||||2026-12-25|||2027-01-01
+Schtark Muenster Cheese Slices|||3.39|||3.69||||||2026-12-25|||2027-01-01
+Schtark Oven Smoked Muenster|||3.39|||3.69||||||2026-12-25|||2027-01-01
+Schtark Mozzarella Cheese Slices|||3.39|||3.69||||||2026-12-25|||2027-01-01
+Schtark Cheddar Cheese Slices|||3.39|||3.69||||||2026-12-25|||2027-01-01
+Schtark White Munster Cheese Slices|||3.39|||3.69||||||2026-12-25|||2027-01-01
+Reese's Plant Based Peanut Butter Cups|||0.83|||3.59|||12 for $9.99|||2026-12-25|||2027-01-01
+Kahan's French Vanilla Cappuccino Cups|||6.49|||7.99||||||2026-12-25|||2027-01-03
+Kahan's Small Cup Hot Chocolate 12 Cups|||6.49|||7.99||||||2026-12-25|||2027-01-03
+Tnuva Edam Sliced Cheese|||6.29|||8.69||||||2026-12-25|||2027-01-03
+Tnuva Emek Classic Edam Cheese Sliced|||6.29|||8.69||||||2026-12-25|||2027-01-03
+Lieber's Peanut Butter Pretzel|||6.99|||8.79||||||2026-12-25|||2027-01-03
+Bloom's Ketchup Potato Chips|||3.39|||4.19||||||2026-12-25|||2027-01-03
+Paskesz Whole Grain Chocolate Corn Rounds|||2.50|||3.19|||2 for $5.00|||2026-12-25|||2027-01-03
+Biscoff Lotus Sandwich|||3.33|||4.79|||3 for $10.00|||2026-12-25|||2027-01-03
+Lieber's Hot Sauce Potato Chips|||0.40|||0.59|||10 for $4.00|||2026-12-25|||2027-01-03
+Gefen White Vinegar|||1.69|||2.19||||||2026-12-25|||2027-01-03
+Unger's Mayonnaise|||4.49|||6.19||||||2026-12-25|||2027-01-03
+Unger's Lite Mayonnaise|||4.49|||6.19||||||2026-12-25|||2027-01-03
+FinerFin Smoked Yellowfin Tuna Fillet in Olive Oil|||3.50|||4.29|||2 for $7.00|||2026-12-25|||2027-01-03
+Bloom's Hot Potato Chips|||3.39|||4.19||||||2026-12-25|||2027-01-03
+Flaum Schmaltz Herring Salad|||4.00|||4.99|||2 for $8.00|||2026-12-25|||2027-01-03
+Flaum Herring Tidbits in Cream|||4.00|||4.99|||2 for $8.00|||2026-12-25|||2027-01-03
+Flaum The Herring of Ruzhin Lox & Matjas|||4.00|||4.99|||2 for $8.00|||2026-12-25|||2027-01-03
+Flaum The Herring of Kotzk Spicy Matjes|||4.00|||4.99|||2 for $8.00|||2026-12-25|||2027-01-03
+Flaum Herring & Lox Tidbits in Cream|||4.00|||4.99|||2 for $8.00|||2026-12-25|||2027-01-03
+Flaum Lox Tidbits in Cream|||4.00|||4.99|||2 for $8.00|||2026-12-25|||2027-01-03
+Flaum Herring Tidbits in Cream Spicy|||4.00|||4.99|||2 for $8.00|||2026-12-25|||2027-01-03
+Flaum Herring Matjas Classic|||4.00|||4.99|||2 for $8.00|||2026-12-25|||2027-01-03
+Bakers Choice Everything Mix|||4.19|||4.69||||||2026-12-25|||2027-01-03
+Similac Formula Advanced 0-12 Months|||10.99|||32.59||||||2026-12-25|||2027-01-03
+Gefen Creamy Blanched Almond Butter|||10.99|||13.19||||||2026-12-25|||2027-01-03
+Gefen Creamy Roasted Almond Butter|||10.99|||11.99||||||2026-12-25|||2027-01-03
+Snack Delite Snack Delight Crisp Rice Treats Fruity|||3.50|||4.29|||2 for $7.00|||2026-12-25|||2027-01-03
+Gratify Pretzels Everything Thins Gluten Free|||3.50|||5.79|||2 for $7.00|||2026-12-25|||2027-01-24
+Snack Delite Marshmallow Crisp Rice Treats 8 ct|||3.50|||4.29|||2 for $7.00|||2026-12-25|||2027-01-03
+Snack Delite Marshmallow Crisp Rice Treats Rainbow Chip 8 Ct|||3.50|||4.29|||2 for $7.00|||2026-12-25|||2027-01-03
+Cuisine 7" Plastic Plates Durable Microwavable 100 ct|||2.50|||3.49|||2 for $5.00|||2026-12-25|||2027-01-03
+Lieber's Wheat Thins Reduce Fat|||3.19|||3.89||||||2026-12-25|||2027-01-03
+ZeTov Super Remix Snack Family Pack 12 ct|||6.49|||7.59||||||2026-12-25|||2027-01-03
+ZeTov Pizza Wheels Snack Family Pack 12 pk|||6.49|||7.59||||||2026-12-25|||2027-01-03
+ZeTov Super Snack Falafel Bits Family Pack|||6.49|||7.59||||||2026-12-25|||2027-01-03
+ZeTov Barbecue Twist|||6.49|||7.59||||||2026-12-25|||2027-01-03
+Shwartz Party Mix Sweet BBQ|||0.57|||0.69|||7 for $4.00|||2026-12-25|||2027-01-03
+Shwartz Party Mix Original|||0.57|||0.69|||7 for $4.00|||2026-12-25|||2027-01-03
+Lieber's Thin Wheat Crackers|||3.19|||3.89||||||2026-12-25|||2027-01-03
+Way Better Snacks Sweet Chili Whole Grain Corn Tortilla Chips|||1.33|||1.49|||3 for $4.00|||2026-12-25|||2027-01-03
+Bakol Way Better Sweet Potato Whole Grain Corn Tortilla Chips|||1.33|||1.49|||3 for $4.00|||2026-12-25|||2027-01-03
+Bakol Way Better Multigrain Tortilla Chips|||1.33|||1.49|||3 for $4.00|||2026-12-25|||2027-01-03
+Haolam Shredded Mozzarella/Cheddar|||3.50|||4.29|||2 for $7.00|||2026-12-25|||2027-01-03
+Sonny & Joe's Original Homestyle Hummus Jerusalem Style|||3.29|||4.39||||||2026-12-25|||2027-01-03
+Sonny & Joe's Jerusalem Homestyle Extra Spicy Matbucha|||3.29|||4.39||||||2026-12-25|||2027-01-03
+Sonny & Joe's Matbucha Dip|||3.29|||4.39||||||2026-12-25|||2027-01-03
+Sonny & Joe's Turkish Dip|||3.29|||4.39||||||2026-12-25|||2027-01-03
+Sonny & Joe's Hummus|||3.29|||4.39||||||2026-12-25|||2027-01-03
+Sonny & Joe's Sauteed Eggplant|||3.29|||4.39||||||2026-12-25|||2027-01-03
+Sonny & Joe's Grilled Eggplant|||3.29|||4.39||||||2026-12-25|||2027-01-03
+Sonny & Joe's Babaganush|||3.29|||4.39||||||2026-12-25|||2027-01-03
+Sonny & Joe's Tehini Dip|||3.29|||4.39||||||2026-12-25|||2027-01-03
+Galil Mushrooms Pieces & Stems|||1.67|||2.69|||3 for $5.00|||2026-12-25|||2027-01-03
+Cuisine Clear Plastic Plates 7" 40 ct|||1.67|||2.79|||3 for $5.00|||2026-12-25|||2027-01-03
+Cuisine Clear Plastic Plates 9" 40 ct|||3.00|||3.79|||2 for $6.00|||2026-12-25|||2027-01-03
+Shneider's Delinut Original Chocolate Spread|||7.69|||8.69||||||2026-12-25|||2027-01-03
+Macabee 50 Count Pizza Snacks|||5.99|||7.99||||||2026-12-25|||2027-01-03
+Shneider's Delinut Duo Spread|||7.69|||8.69||||||2026-12-25|||2027-01-03
+Shneider's Delinut Milk Chocolate Spread|||7.69|||8.69||||||2026-12-25|||2027-01-03
+Shneider's Choco Rolls|||2.99|||3.69||||||2026-12-25|||2027-01-03
+Beleaves Mango Diced|||3.39|||4.39||||||2026-12-25|||2027-01-01
+Haolam Slims Natural Cheddar Cheese Slices 12 ct|||3.50|||3.79|||2 for $7.00|||2026-12-25|||2027-01-03
+Old Williamsburg Pizza 8 Slices Classic|||11.99|||13.99||||||2026-12-25|||2027-01-03
+Shwartz Raspberry Flavored Jam|||3.29|||3.89||||||2026-12-25|||2027-01-03
+Shwartz Strawberry Flavored Jam [Kfp]|||3.29|||3.89||||||2026-12-25|||2027-01-03
+Shwartz Apricot Flavored Jam|||3.29|||3.89||||||2026-12-25|||2027-01-03
+Always Handy Gloves Single Use Large|||2.33|||2.79|||3 for $7.00|||2026-12-25|||2027-01-03
+Always Handy Small Vinyl Powder Free Gloves|||2.33|||2.79|||3 for $7.00|||2026-12-25|||2027-01-03
+Always Handy Vinyl Gloves Medium|||2.33|||2.79|||3 for $7.00|||2026-12-25|||2027-01-03
+Gefen Peeled Chestnut Roasted|||1.33|||1.99|||3 for $4.00|||2026-12-25|||2027-01-03
+Klik Party Mix Chocolate|||2.50|||3.19|||4 for $10.00|||2026-12-25|||2027-01-03
+Klik Chocolate Coated Mini Biscuits|||2.50|||3.19|||4 for $10.00|||2026-12-25|||2027-01-03
+Klik Malt Chocolate Balls|||2.50|||3.19|||4 for $10.00|||2026-12-25|||2027-01-03
+Klik Cornflakes|||2.50|||3.19|||4 for $10.00|||2026-12-25|||2027-01-03
+Klik Chocolate Chip|||2.50|||3.19|||4 for $10.00|||2026-12-25|||2027-01-03
+Klik Vanilla Fudge Chocolate Balls|||2.50|||3.19|||4 for $10.00|||2026-12-25|||2027-01-03
+Klik Kariot Pillows|||2.50|||3.19|||4 for $10.00|||2026-12-25|||2027-01-03
+Lieber's Lolly Fizz|||0.40|||0.50|||50 for $19.99|||2026-12-25|||2027-01-01
+Best Bev 10oz Brown Ripple Cups 20 ct|||2.19|||2.79||||||2026-12-25|||2027-01-17
+Pure Bites Fruit A Peel Cherry Berry|||2.33|||2.99|||3 for $7.00|||2026-12-25|||2027-01-03
+Salad Mate Truffle Mayo Dressing|||5.49|||6.69||||||2026-12-25|||2027-01-03
+Pure Bites Fruit A Peel Tangy Orange Cream|||2.33|||2.99|||3 for $7.00|||2026-12-25|||2027-01-03
+Pure Bites Fruit a Peel Zesty Pink Lemonade|||2.33|||2.99|||3 for $7.00|||2026-12-25|||2027-01-03
+Pure Bites Fruit-a-Peel Sweet Melon Medley|||2.33|||2.99|||3 for $7.00|||2026-12-25|||2027-01-03
+Pure Bites Fruit-a-Peel Zesty Lime|||2.33|||2.99|||3 for $7.00|||2026-12-25|||2027-01-03
+Fruit a Peel Tangy Hawaiian Fusion Handmade Fruit Flats|||2.33|||2.99|||3 for $7.00|||2026-12-25|||2027-01-03
+Cuisine Plastic Bowls 100 ct|||1.62|||2.79|||8 for $12.99|||2026-12-25|||2027-01-03
+Best Bev 16 oz Insulated Hot Cups|||8.99|||10.19||||||2026-12-25|||2027-01-03
+Best Bev 12 oz Insulated Hot Cups & Lids|||8.99|||10.19||||||2026-12-25|||2027-01-03
+Oola White Chocolate Granola Bar 6 ct|||3.49|||4.19||||||2026-12-25|||2027-01-03
+Oola Chocolate Chip Granola Bar 6 ct|||3.49|||4.19||||||2026-12-25|||2027-01-03
+Oola Chocolate Chip Granola Bar Sugar Free 5 Ct|||3.49|||4.19||||||2026-12-25|||2027-01-03
+Mehadrin Kids Chocolate Leben Pouch|||1.00|||1.49|||12 for $12.00|||2026-12-25|||2027-01-03
+Imperial Sweet & Savory Snack Mix|||5.99|||7.49||||||2026-12-25|||2027-01-03
+Lotus Vanilla Flavor Sandwich Biscuit|||3.33|||4.79|||3 for $10.00|||2026-12-25|||2027-01-03
+Pescado Gefilte Fish Classic|||4.99|||5.99||||||2026-12-25|||2026-12-31
+J&J Low Fat Cottage Cheese|||4.99|||6.29||||||2026-12-25|||2027-01-03
+J&J 1% Cottage Cheese|||4.99|||6.29||||||2026-12-25|||2027-01-03
+J&J Whipped Cottage Cheese|||4.99|||6.29||||||2026-12-25|||2027-01-03
+Glicks Finest Unbleached High Gluten Flour|||3.00|||4.59|||2 for $6.00|||2026-12-25|||2027-01-03
+Glicks All Purpose Flour|||3.00|||4.59|||2 for $6.00|||2026-12-25|||2027-01-03
+J&J 4% Cottage Cheese|||4.99|||6.29||||||2026-12-25|||2027-01-03
+B'gan Whole Strawberries|||5.00|||7.19|||2 for $10.00|||2026-12-25|||2027-01-24
+Flaum Smoked Nova Lox|||5.49|||6.79||||||2026-12-25|||2027-01-03
+Pop-A-Nosh Mixed Munch Classic combo|||0.67|||0.79|||6 for $4.00|||2026-12-25|||2027-01-03
+Pop-A-Nosh Mixed Munch Honey BBQ|||0.67|||0.79|||6 for $4.00|||2026-12-25|||2027-01-03
+McCain Craft Beer Battered Potatoes/ Thin Cut|||3.99|||4.69||||||2026-12-25|||2027-01-03
+Plastic House 30 Gallon Black Drawstring Bags|||11.89|||14.19||||||2026-12-25|||2027-01-03
+Mccain Seasoned Crinkle Cut Fries|||3.99|||4.69||||||2026-12-25|||2027-01-03
+McCain Sweet Potato Crinkle Cut Fries|||3.99|||4.69||||||2026-12-25|||2027-01-03
+Mccain Seasoned Curly Fries|||3.99|||4.69||||||2026-12-25|||2027-01-03
+McCain 5 Minute Fries Shoestring Cut Potatoes|||3.99|||4.69||||||2026-12-25|||2027-01-03
+McCain Crinkle Fries Crinkle Cut Potatoes|||3.99|||4.69||||||2026-12-25|||2027-01-03
+McCain Extra Crispy Crinkle Fries|||3.99|||4.69||||||2026-12-25|||2027-01-03
+McCain Seasoned Potato Waffle Fries|||3.99|||4.69||||||2026-12-25|||2027-01-03
+McCain Extra Crispy Classic Fries|||3.99|||4.69||||||2026-12-25|||2027-01-03
+FinerFin Zesty Lemon Tuna|||3.50|||4.29|||2 for $7.00|||2026-12-25|||2027-01-03
+FinerFin Tuna Mexican Salad|||3.50|||4.29|||2 for $7.00|||2026-12-25|||2027-01-03
+FinerFin Tuna 3 Bean Salad|||3.50|||4.29|||2 for $7.00|||2026-12-25|||2027-01-03
+FinerFin Ready to Eat Tuna Fillet w/ Spicy Red Chili|||3.50|||4.29|||2 for $7.00|||2026-12-25|||2027-01-03
+J&J Deluxe Peach Blended Yogurt|||1.17|||1.59|||6 for $7.00|||2026-12-25|||2027-01-03
+J&J Deluxe French Vanilla Yogurt|||1.17|||1.59|||6 for $7.00|||2026-12-25|||2027-01-03
+J&J Deluxe Berry Medley Yogurt|||1.17|||1.59|||6 for $7.00|||2026-12-25|||2027-01-03
+J&J Deluxe Yogurt Blueberry|||1.17|||1.59|||6 for $7.00|||2026-12-25|||2027-01-03
+J&J Deluxe Coffee Blended Yogurt|||1.17|||1.59|||6 for $7.00|||2026-12-25|||2027-01-03
+J&J Deluxe Strawberry Banana Yogurt|||1.17|||1.59|||6 for $7.00|||2026-12-25|||2027-01-03
+J&J Deluxe Strawberry Yogurt|||1.17|||1.59|||6 for $7.00|||2026-12-25|||2027-01-03
+Lieber's Chic Peas|||1.25|||1.59|||4 for $5.00|||2026-12-25|||2027-01-03
+Gefen Cucumbers in Brine Small|||3.00|||3.89|||2 for $6.00|||2026-12-25|||2027-01-03
+Bakol Organic Gem Pop Mixed|||5.39|||6.39||||||2026-12-25|||2027-01-03
+Lieber's Stuffed Manzanilla Olives|||3.29|||3.89||||||2026-12-25|||2027-01-03
+Lieber's Sesame Seeds|||2.69|||2.99||||||2026-12-25|||2027-01-03
+Lieber's Sandwich Cremeos Duplex|||2.33|||3.19|||3 for $7.00|||2026-12-25|||2027-01-03
+Haolam American Cheese Individually Wrapped 16 Slices|||5.79|||6.49||||||2026-12-25|||2027-01-03
+Haolam American Cheese Individually Wrapped Slices 16 ct|||5.79|||6.49||||||2026-12-25|||2027-01-03
+Gefen Corn Flakes Crumbs|||3.39|||4.19||||||2026-12-25|||2027-01-03
+Mehadrin Greek Light Fit 'n Free Mixed Berry Yogurt|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Mehadrin Greek Fit'n'free Cappuccino|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Mehadrin Greek Light Fit 'n Free Black Cherry Yogurt|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Mehadrin Greek Pomegranate Strawberry Yogurt Light|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Mehadrin Greek Light Strawberry Yogurt|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Mehadrin Greek Fit'n'nfree Vanilla|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Mehadrin Greek Yogurt Peach|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Mehadrin Pomegranate Greek Yogurt|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Mehadrin Non Fat Black Cherry Greek Yogurt|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Mehadrin Non Fat Plain Greek Yogurt|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Mehadrin Greek Yogurt Vanilla|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Mehadrin Strawberry Greek Yogurt Non Fat|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Mehadrin Non Fat Bluberry Greek Yogurt|||1.50|||1.89|||6 for $9.00|||2026-12-25|||2027-01-03
+Tam Tams Everything Snack Crackers|||3.29|||4.19||||||2026-12-25|||2027-01-03
+Paskesz Simply Saltines Whole Wheat Crackers|||2.89|||3.29||||||2026-12-25|||2027-01-03
+Paskesz Original Simply Saltines Crackers|||2.89|||3.29||||||2026-12-25|||2027-01-03
+Manischewitz Tam Tams Original Snack Crackers|||3.29|||4.19||||||2026-12-25|||2027-01-03
+Haolam Slims Ultra Thin Sliced Mozzarella Cheese 12 pc|||3.50|||3.79|||2 for $7.00|||2026-12-25|||2027-01-03
+Haolam Slims Muenster 12 Slices|||3.50|||3.79|||2 for $7.00|||2026-12-25|||2027-01-03
+Quaker Life Cinnamon Multigrain Cereal|||4.29|||5.39||||||2026-12-25|||2027-01-03
+Quaker Life Original Cereal|||4.29|||5.39||||||2026-12-25|||2027-01-03
+Nescafe House Blend Instant Coffee (Red)|||15.99|||19.59||||||2026-12-25|||2027-01-03
+Paskesz Very Berry Fruit Snacks 20 pk|||6.99|||7.99||||||2026-12-25|||2027-01-03
+Pure Bites Fruit-A-Peel Sour Blue Raspberry|||2.33|||2.99|||3 for $7.00|||2026-12-25|||2027-01-03
+Fruit a Peel Fruit Flats|||2.33|||2.99|||3 for $7.00|||2026-12-25|||2027-01-03
+Pure Bites Fruit A Peel Sweet Juicy Mango|||2.33|||2.99|||3 for $7.00|||2026-12-25|||2027-01-03
+Betty Crocker Strawberry Splash & Topical Flavores Fruit Snacks Variety Packs 6 pk|||3.50|||4.99|||2 for $7.00|||2026-12-25|||2027-01-01
+ZeTov Super Onion Rings Snack Family Pack 12 ct|||6.49|||7.59||||||2026-12-25|||2027-01-03
+Simcha Collection Clear Bowls 6 oz|||1.50|||1.89|||2 for $3.00|||2026-12-25|||2027-01-03
+Lieber's Real Chocolate Chip Cookies|||4.99|||7.19||||||2026-12-25|||2027-01-03
+Wonder Mills High Gluten Flour|||8.49|||10.79||||||2026-12-25|||2026-12-27

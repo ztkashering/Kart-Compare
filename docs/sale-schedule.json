@@ -315,6 +315,25 @@
       "last_checked": "2026-12-06T03:40:00Z",
       "usual_pattern": "Site blocks our browser; needs the flyer PDF from FREEZY.",
       "history": []
+    },
+    "evergreen": {
+      "name": "Evergreen",
+      "current_sale": {
+        "start": "2026-12-25",
+        "end": "2027-01-03"
+      },
+      "deal_count": 322,
+      "last_checked": "2026-12-25T03:00:00Z",
+      "usual_pattern": "New store, added Dec 25. shopevergreenkosher.com/specials (Lakewood store picked) shows only an end date for each item; most end Sunday Jan 3, some earlier (Dec 27, Dec 31, Jan 1) and some later (into February). Recheck after the main end date and weekly on Wednesday.",
+      "history": [
+        {
+          "sale_start": "2026-12-25",
+          "sale_end": "2027-01-03",
+          "seen_new_at": "2026-12-25T03:00:00Z",
+          "seen_time_is_rough": true,
+          "note": "322 priced items loaded from the full specials list (326 shown). Left out 3 Hebrew-only names and 1 item with no real end date. Start date is the day read, since the page shows end dates only."
+        }
+      ]
     }
   }
 }

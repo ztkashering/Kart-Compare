@@ -71,6 +71,7 @@ CHECK_SOURCES = {
     "bingo": "Bingo's weekly flyer PDF",
     "moishas": "howell.moishas.com/specials/ (flyer pictures)",
     "foodex": "foodexsupermarket.com/specials (online specials page)",
+    "evergreen": "shopevergreenkosher.com/specials (online specials page, Lakewood store picked)",
 }
 
 
