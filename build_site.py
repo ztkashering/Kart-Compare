@@ -810,6 +810,32 @@ a { color: inherit; }
 .signup-result { margin-top: 10px; font-size: 13px; font-weight: 600; }
 .signup-result.ok { color: var(--success); }
 .signup-result.err { color: var(--error); }
+.show-more-btn { display: block; margin: 18px auto 8px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+.show-more-btn[hidden] { display: none; }
+/* ---------- Menu + grouped footer (Dec 25 audit) ---------- */
+.site-menu { flex: 0 0 auto; }
+.site-menu > summary { list-style: none; cursor: pointer; display: inline-block; background: rgba(255,255,255,0.95); color: var(--brand); font-weight: 800; border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+.site-menu > summary::-webkit-details-marker { display: none; }
+.site-menu .sm-panel { position: fixed; inset: 0; z-index: 1000; background: #fff; color: #0F172A; overflow-y: auto; padding: 16px 20px 40px; }
+.sm-top { display: flex; justify-content: space-between; align-items: center; font-size: 18px; margin-bottom: 8px; }
+.sm-close { border: 0; background: #F1F5F9; border-radius: 999px; width: 40px; height: 40px; font-size: 24px; cursor: pointer; }
+.sm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px; max-width: 1000px; margin: 0 auto; }
+.sm-col a { display: block; padding: 9px 0; border-bottom: 1px solid #EEF2F7; color: #0F172A !important; text-decoration: none; font-size: 15px; opacity: 1 !important; background: none !important; }
+.sm-h { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #64748B; font-weight: 800; margin: 6px 0 2px; }
+.sm-note { max-width: 1000px; margin: 14px auto 0; font-size: 13px; color: #475569; }
+.sm-note a { color: #1D3FEB !important; background: none !important; padding: 0 !important; display: inline !important; }
+.footer-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 22px; text-align: left; margin: 14px 0 6px; }
+.fg-h { font-weight: 800; font-size: 13px; margin-bottom: 4px; }
+.fg a { display: block; font-size: 13px; text-decoration: none; opacity: .85; padding: 3px 0; }
+.fg a:hover { opacity: 1; }
+.fg-wide { text-align: left; margin: 8px 0; }
+.fg-row { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.fg-row a { display: inline; }
+.idle-stores { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
+.idle-stores a { color: var(--brand); }
+
+.guide-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 22px; }
+.guide-row a { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 14px; text-decoration: none; color: var(--brand-dark, #1D3FEB); }
 
 /* ---------- Community request card ---------- */
 .serving-badge {
@@ -1414,22 +1440,81 @@ ROADMAP_HTML = f"""
 """
 
 
+ACTIVE_STORES = set()   # stores with at least one special this week (set in main)
+
+
 def store_nav_links(stores, current_slug=None):
+    """Store pills: only stores with specials this week, so the top row has
+    no dead ends (Dec 25 audit). Stores without an online sale are listed in
+    the menu and footer instead."""
     links = []
     for s in stores:
+        if ACTIVE_STORES and s["slug"] not in ACTIVE_STORES and s["slug"] != current_slug:
+            continue
         cls = ' class="current"' if s["slug"] == current_slug else ""
         links.append(f'<a href="{store_href(s["slug"])}"{cls}>{s["name"]}</a>')
     return "".join(links)
 
 
-def nav_block(stores, current_slug=None, about_current=False):
+def site_menu_html(stores):
+    """Grouped menu (Deals / Stores / Stats & reports / Directory), opened by
+    the Menu button. A <details> element, so it works even without JS."""
+    act = [s for s in stores if not ACTIVE_STORES or s["slug"] in ACTIVE_STORES]
+    idle = [s for s in stores if ACTIVE_STORES and s["slug"] not in ACTIVE_STORES]
+    col = lambda title, items: (f'<div class="sm-col"><div class="sm-h">{title}</div>'
+                                + "".join(f'<a href="{h}">{t}</a>' for h, t in items) + "</div>")
+    deals = [("index.html#deals", "All specials this week"), ("best-kosher-grocery-deals-lakewood/", "Best deals this week"),
+             ("lakewood-kosher-price-comparison/", "Same product, different price"),
+             ("jackson-howell-nj-kosher-grocery-specials/", "Jackson &amp; Howell specials")]
+    storel = [(store_href(s["slug"]), s["name"]) for s in act] + [("lakewood-kosher-supermarkets/", "Hours &amp; phone numbers")]
+    stats = [("lakewood-kosher-grocery-stats/", "This week's stats"), ("lakewood-kosher-sales-by-section/", "Sales by section"),
+             ("lakewood-grocery-sales-report/", "Weekly sales report"), ("lakewood-grocery-store-leaderboard/", "Leaderboard"),
+             ("lakewood-kosher-grocery-data/", "Data for press")]
+    dirl = [("lakewood-kosher-directory/", "Kosher directory"), ("lakewood-kosher-pizza/", "Pizza"), ("lakewood-kosher-takeout/", "Takeout"),
+            ("lakewood-kosher-bakeries/", "Bakeries &amp; bagels"), ("lakewood-kosher-wine-stores/", "Wine &amp; liquor"),
+            ("add-your-business-lakewood/", "Add your business"), ("about.html", "About this site")]
+    idle_note = (f'<p class="sm-note">No online sale this week: '
+                 + ", ".join(f'<a href="{store_href(s["slug"])}">{s["name"]}</a>' for s in idle) + "</p>") if idle else ""
+    return (f'<details class="site-menu"><summary aria-label="Open menu">&#9776; Menu</summary>'
+            f'<div class="sm-panel"><div class="sm-top"><b>Menu</b><button type="button" class="sm-close" '
+            f'onclick="this.closest(\'details\').open=false" aria-label="Close menu">&times;</button></div>'
+            f'<div class="sm-grid">{col("Deals", deals)}{col("Stores", storel)}{col("Stats &amp; reports", stats)}{col("Directory", dirl)}</div>'
+            f'{idle_note}</div></details>')
+
+
+def nav_block(stores, current_slug=None, about_current=False, footer=False):
     home_cls = ' class="current"' if current_slug is None and not about_current else ""
-    about_cls = ' class="current"' if about_current else ""
+    if footer:
+        return ""
     return (
-        f'<a href="index.html"{home_cls}>Home</a>'
-        f'<a href="about.html"{about_cls}>About</a>'
+        site_menu_html(stores)
+        + f'<a href="index.html"{home_cls}>Home</a>'
+        f'<a href="best-kosher-grocery-deals-lakewood/">Best deals</a>'
+        f'<a href="lakewood-kosher-grocery-stats/">Stats</a>'
+        f'<a href="lakewood-kosher-directory/">Directory</a>'
         f'{store_nav_links(stores, current_slug=current_slug)}'
     )
+
+
+def footer_groups_html(stores):
+    act = [s for s in stores if not ACTIVE_STORES or s["slug"] in ACTIVE_STORES]
+    idle = [s for s in stores if ACTIVE_STORES and s["slug"] not in ACTIVE_STORES]
+    grp = lambda t, items: f'<div class="fg"><div class="fg-h">{t}</div>' + "".join(f'<a href="{h}">{x}</a>' for h, x in items) + "</div>"
+    sections = [(category_href(c), f"{c}") for c in ICONS]
+    return ('<div class="footer-groups">'
+            + grp("Deals", [("index.html", "This week's specials"), ("best-kosher-grocery-deals-lakewood/", "Best deals"),
+                            ("lakewood-kosher-price-comparison/", "Price check"), ("jackson-howell-nj-kosher-grocery-specials/", "Jackson &amp; Howell")])
+            + grp("Stores", [(store_href(s["slug"]), s["name"]) for s in act] + [("lakewood-kosher-supermarkets/", "Hours &amp; phone")]
+                  + [(store_href(s["slug"]), s["name"] + " (no online sale)") for s in idle])
+            + grp("Stats &amp; reports", [("lakewood-kosher-grocery-stats/", "Grocery stats"), ("lakewood-kosher-sales-by-section/", "Sales by section"),
+                                         ("lakewood-grocery-sales-report/", "Weekly report"), ("lakewood-grocery-store-leaderboard/", "Leaderboard"),
+                                         ("lakewood-kosher-grocery-data/", "Data for press")])
+            + grp("Directory", [("lakewood-kosher-directory/", "Kosher directory"), ("add-your-business-lakewood/", "Add your business")])
+            + grp("About", [("about.html", "About"), ("privacy.html", "Privacy policy"), ("terms.html", "SMS terms"),
+                            (f"mailto:{CONTACT_EMAIL}?subject=Wrong%20price%20on%20{BRAND_NAME_URL}", "Report a wrong price")])
+            + "</div>"
+            + '<div class="fg fg-wide"><div class="fg-h">Specials by section</div><div class="fg-row">'
+            + "".join(f'<a href="{h}">{x}</a>' for h, x in sections) + "</div></div>")
 
 
 def footer_html(stores, current_slug=None, about_current=False):
@@ -1438,22 +1523,7 @@ def footer_html(stores, current_slug=None, about_current=False):
   <div class="wrap">
     <div class="fb">{BRAND_NAME}</div>
     <div>{BRAND_TAGLINE}</div>
-    <div class="footer-links">
-      {nav_block(stores, current_slug=current_slug, about_current=about_current)}
-      <a href="privacy.html">Privacy policy</a>
-      <a href="terms.html">SMS terms</a>
-      <a href="mailto:{CONTACT_EMAIL}?subject=Wrong%20price%20on%20{BRAND_NAME_URL}">Report a wrong price</a>
-    </div>
-    <div class="footer-links footer-seo">
-      <a href="lakewood-kosher-supermarkets/">Lakewood kosher supermarkets: hours and phone</a>
-      <a href="lakewood-kosher-directory/">Lakewood kosher directory</a>
-      <a href="best-kosher-grocery-deals-lakewood/">Best kosher deals this week</a>
-      <a href="lakewood-kosher-grocery-stats/">Lakewood grocery stats</a>
-      <a href="lakewood-grocery-sales-report/">Weekly sales report</a>
-      <a href="lakewood-kosher-grocery-data/">Data for press</a>
-      <a href="jackson-howell-nj-kosher-grocery-specials/">Jackson &amp; Howell kosher specials</a>
-      {"".join(f'<a href="lakewood-kosher-{re.sub(r"[^a-z0-9]+", "-", c.lower().replace("&", "and")).strip("-")}-specials/">{c} specials</a>' for c in ICONS)}
-    </div>
+    {footer_groups_html(stores)}
     <div class="fine-print">Prices and sale dates are pulled from each store's own site and updated regularly; they may change without notice. Always confirm at checkout. {BRAND_NAME} is an independent, unofficial project and is not affiliated with the stores listed.</div>
   </div>
 </div>"""
@@ -1561,7 +1631,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
     </a>
     <div class="header-search">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" id="search" placeholder="Search all items (typos OK)...">
+      <input type="text" id="search" aria-label="Search all items" placeholder="Search all items (typos OK)...">
     </div>
     <div class="nav-links">
       {nav}
@@ -1934,7 +2004,39 @@ function render() {{
   grid.innerHTML = "";
   countEl.textContent = filtered.length + " of " + DEALS.length + " deals";
   emptyEl.style.display = filtered.length ? "none" : "block";
-  filtered.forEach(d => {{
+  // Dec 25 audit: drawing all 2,600+ cards at once made phones slow, so
+  // cards are drawn 60 at a time; "Show more" (and scrolling near the end)
+  // draws the next 60.
+  RENDER_STATE.list = filtered;
+  RENDER_STATE.shown = 0;
+  drawMore();
+}}
+
+const RENDER_STATE = {{ list: [], shown: 0 }};
+const PAGE_SIZE = 60;
+function drawMore() {{
+  const next = RENDER_STATE.list.slice(RENDER_STATE.shown, RENDER_STATE.shown + PAGE_SIZE);
+  RENDER_STATE.shown += next.length;
+  next.forEach(drawCard);
+  let more = document.getElementById("showMore");
+  if (!more) {{
+    more = document.createElement("button");
+    more.id = "showMore";
+    more.type = "button";
+    more.className = "show-more-btn";
+    more.addEventListener("click", drawMore);
+    grid.insertAdjacentElement("afterend", more);
+    if ("IntersectionObserver" in window) {{
+      new IntersectionObserver(es => {{ if (es[0].isIntersecting && !more.hidden) drawMore(); }}, {{ rootMargin: "600px" }}).observe(more);
+    }}
+  }}
+  const left = RENDER_STATE.list.length - RENDER_STATE.shown;
+  more.hidden = left <= 0;
+  more.textContent = "Show more (" + left + " left)";
+}}
+
+function drawCard(d) {{
+  {{
     const card = document.createElement("div");
     card.className = "card";
     const style = CATEGORY_STYLES[d.category] || {{ bg: "#F1EFE8", text: "#444441" }};
@@ -1985,7 +2087,7 @@ function render() {{
       reportProblem(d, this, "category");
     }});
     grid.appendChild(card);
-  }});
+  }}
 }}
 
 function todayISOString() {{
@@ -2663,7 +2765,7 @@ def simple_page(stores, title, description, path, h1, sub, body, noindex=False):
       <span class="wordmark">{BRAND_NAME}</span>
     </a>
     <div class="nav-links">
-      {nav_block(stores)}
+      {nav_block(stores, current_slug="-")}
     </div>
   </div>
 </div>
@@ -2676,7 +2778,7 @@ def simple_page(stores, title, description, path, h1, sub, body, noindex=False):
 <div class="sec-body">
 {body}
 </div>
-{footer_html(stores)}
+{footer_html(stores, current_slug="-")}
 {ANALYTICS_SNIPPET}
 {SECTION_PAGE_JS}
 </body>
@@ -3832,6 +3934,7 @@ def extra_seo_pages(all_deals, stores):
 
 def build_homepage(all_deals, stores):
     store_cards = []
+    idle_stores = []
     for i, s in enumerate(stores):
         slug = s["slug"]
         store_deals = [d for d in all_deals if d["store_slug"] == slug]
@@ -3840,7 +3943,10 @@ def build_homepage(all_deals, stores):
             d_from, d_to, _has_multiple = overall_date_span(store_deals)
             date_line = f'<span class="d valid" data-end="{d_to}">On sale {friendly_date_range(d_from, d_to)}</span>'
         else:
-            date_line = '<span class="d none">No sale posted right now</span>'
+            # Dec 25 audit: stores with no online sale are listed in one line
+            # under the cards instead of as cards that lead nowhere.
+            idle_stores.append(s)
+            continue
         store_cards.append(f"""
         <a class="store-card" href="{store_href(slug)}" style="--store-color:{color}">
           <span class="head"><span class="avatar">{store_initials(s['name'])}</span>
@@ -3874,11 +3980,11 @@ def build_homepage(all_deals, stores):
         <p>Get an email or text when fresh sales go up. No spam, cancel anytime.</p>
         <form id="signupForm">
           <div class="signup-row">
-            <input type="text" name="name" placeholder="Name (optional)">
+            <input type="text" name="name" aria-label="Name (optional)" placeholder="Name (optional)">
           </div>
           <div class="signup-row">
-            <input type="email" name="email" placeholder="Email address">
-            <input type="tel" name="phone" placeholder="Phone number (optional)">
+            <input type="email" name="email" aria-label="Email address" placeholder="Email address">
+            <input type="tel" name="phone" aria-label="Phone number (optional)" placeholder="Phone number (optional)">
           </div>
           <label class="consent-row">
             <input type="checkbox" name="email_optin" checked>
@@ -3887,7 +3993,7 @@ def build_homepage(all_deals, stores):
           <label class="consent-row">
             <input type="checkbox" name="sms_optin">
             <span>Text me when new deals go up. By checking this box, you agree to receive
-            recurring automated marketing text messages from {BRAND_NAME} at the phone number
+            recurring automated marketing text messages from The Weekly Specials at the phone number
             provided. Consent is not a condition of any purchase. Message frequency varies.
             Message and data rates may apply. Reply STOP to cancel at any time, HELP for help.
             See our <a href="terms.html">SMS Terms &amp; Conditions</a>.</span>
@@ -3928,6 +4034,18 @@ def build_homepage(all_deals, stores):
     <h2 class="section-title" id="stores">Browse by store</h2>
     <div class="section-sub">Jump straight to a store's full list of specials.</div>
     <div class="store-grid">{''.join(store_cards)}</div>
+    {('<p class="idle-stores">No online sale posted this week: ' + ', '.join(f'<a href="{store_href(x["slug"])}">{x["name"]}</a>' for x in idle_stores) + '. <a href="lakewood-kosher-supermarkets/">Hours and phone numbers for every store</a>.</p>') if idle_stores else ''}
+    <h2 class="section-title">{TOWN} kosher guides</h2>
+    <div class="guide-row">
+      <a href="best-kosher-grocery-deals-lakewood/">Best deals this week</a>
+      <a href="lakewood-kosher-grocery-stats/">Grocery stats</a>
+      <a href="lakewood-grocery-sales-report/">Weekly sales report</a>
+      <a href="lakewood-kosher-price-comparison/">Same product, different price</a>
+      <a href="lakewood-kosher-supermarkets/">Store hours and phone</a>
+      <a href="lakewood-kosher-directory/">Kosher directory</a>
+      <a href="jackson-howell-nj-kosher-grocery-specials/">Jackson &amp; Howell</a>
+      <a href="add-your-business-lakewood/">Add your business</a>
+    </div>
     <h2 class="section-title" id="deals">All {TOWN} grocery specials this week</h2>
     <div class="section-sub">Search, filter by store or category, or build a shopping list.</div>
     """
@@ -4163,6 +4281,8 @@ def main():
     data = json.loads(DATA_PATH.read_text())
     all_deals = data["deals"]
     stores = data["stores"]
+    ACTIVE_STORES.clear()
+    ACTIVE_STORES.update(d["store_slug"] for d in all_deals)
 
     SITE_DIR.mkdir(exist_ok=True)
 
