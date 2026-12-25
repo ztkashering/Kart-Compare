@@ -183,6 +183,7 @@ STORE_COLORS = {
     "aisle-9": "#0E7490",
     "moishas": "#BE185D",
     "foodex": "#C2410C",
+    "evergreen": "#166534",
     "bingo": "#CA8A04",
     "aldi": "#1E3A8A",
     "shoprite": "#DC2626",
@@ -208,6 +209,7 @@ KEYWORD_PAGES = {
     "kosher-village": "kosher-village-lakewood-weekly-specials",
     "moishas": "moishas-howell-weekly-specials",
     "foodex": "foodex-lakewood-weekly-specials",
+    "evergreen": "evergreen-lakewood-weekly-specials",
 }
 
 
@@ -322,6 +324,19 @@ STORE_INFO = {
         ],
         "delivery": "Order online on the store's own site for delivery or pickup. EBT accepted.",
         "sale_day": "Each special shows its own dates. Many run the whole month, some run one week.",
+    },
+    "evergreen": {
+        "checked": "2026-12-25",
+        "source": "shopevergreenkosher.com",
+        "seo_name": "Evergreen Kosher Supermarket",
+        "locations": [
+            {"name": "Evergreen Kosher Supermarket", "address": "945 River Ave, Lakewood, NJ 08701", "phone": "(732) 370-4500",
+             "hours": [("Sunday", "8:00 AM – 11:00 PM"), ("Monday – Tuesday", "7:30 AM – 11:00 PM"),
+                       ("Wednesday – Thursday", "7:30 AM – 12:00 AM"), ("Friday", "7:00 AM – 3:45 PM (changes with Shabbos)"),
+                       ("Motzei Shabbos", "6:45 PM – 12:00 AM")]},
+        ],
+        "delivery": "Order online on the store's own site for delivery or pickup. EBT accepted.",
+        "sale_day": "Most specials this week run until Sunday, Jan 3. Each item shows its own end date.",
     },
 }
 
@@ -505,6 +520,17 @@ STORE_META = {
             "run the whole month, some only one week. Foodex shows the sale "
             "price only, not the regular price. One-day deli items marked "
             "only \"50% off\" are left out, because no price is shown."
+        ),
+    },
+    "evergreen": {
+        "dates_confirmed": True,
+        "note": (
+            "Copied from Evergreen's own public Specials page, with the "
+            "Lakewood store (945 River Ave) picked. Evergreen shows the sale "
+            "price and the regular price. For \"Buy 2 for $6\" style deals "
+            "we show the price of one when you buy the full amount. The page "
+            "shows only each special's end date, so the start date is the "
+            "day we read it."
         ),
     },
 }
@@ -2374,6 +2400,18 @@ STORE_SECTION_PAGES = [
     ('aisle-9', 'Chips & Snacks'),
     ('aisle-9', 'Cookies & Crackers'),
     ('aisle-9', 'Paper & Plastic'),
+    ('evergreen', 'Candy & Chocolate'),
+    ('evergreen', 'Canned & Jarred'),
+    ('evergreen', 'Cheese'),
+    ('evergreen', 'Chips & Snacks'),
+    ('evergreen', 'Cookies & Crackers'),
+    ('evergreen', 'Dairy'),
+    ('evergreen', 'Dips, Salads & Sides'),
+    ('evergreen', 'Fish'),
+    ('evergreen', 'Frozen'),
+    ('evergreen', 'Household'),
+    ('evergreen', 'Paper & Plastic'),
+    ('evergreen', 'Sauces & Condiments'),
     ('foodex', 'Baking'),
     ('foodex', 'Beverages'),
     ('foodex', 'Breakfast & Cereal'),
