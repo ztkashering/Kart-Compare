@@ -1446,6 +1446,7 @@ def footer_html(stores, current_slug=None, about_current=False):
     </div>
     <div class="footer-links footer-seo">
       <a href="lakewood-kosher-supermarkets/">Lakewood kosher supermarkets: hours and phone</a>
+      <a href="best-kosher-grocery-deals-lakewood/">Best kosher deals this week</a>
       <a href="jackson-howell-nj-kosher-grocery-specials/">Jackson &amp; Howell kosher specials</a>
       {"".join(f'<a href="lakewood-kosher-{re.sub(r"[^a-z0-9]+", "-", c.lower().replace("&", "and")).strip("-")}-specials/">{c} specials</a>' for c in ICONS)}
     </div>
@@ -2846,9 +2847,52 @@ def build_nearby_page(all_deals, stores):
     )
 
 
+BEST_PATH = "best-kosher-grocery-deals-lakewood/"
+
+
+def build_best_page(all_deals, stores):
+    """Biggest savings across every store (people search "best kosher deals
+    lakewood", "kosher grocery deals this week"). Only items where the store
+    itself gives a regular price, so the % off is the store's own numbers."""
+    names = {s["slug"]: s["name"] for s in stores}
+    def pct(d):
+        o = d.get("original_price") or 0
+        return (1 - d["sale_price"] / o) if o > d["sale_price"] else 0
+    top = sorted([d for d in all_deals if pct(d) >= 0.3], key=lambda d: (-pct(d), d["sale_price"]))[:60]
+    cheap = sorted([d for d in all_deals if d["sale_price"] <= 1.0], key=lambda d: (d["sale_price"], d["item_name"].lower()))[:60]
+    def rows(ds):
+        out = []
+        for d in ds:
+            was = ""
+            if pct(d):
+                was = f' <s>was ${d["original_price"]:.2f}</s> <span class="pct">{round(pct(d) * 100)}% off</span>'
+            unit = f' <span class="u">{_esc(d["unit"])}</span>' if d.get("unit") else ""
+            out.append(f'<li data-end="{d.get("date_valid_to") or ""}">{_esc(d["item_name"])} &ndash; <b>${d["sale_price"]:.2f}</b>{unit}{was} '
+                       f'&middot; <a href="{store_href(d["store_slug"])}">{names[d["store_slug"]]}</a></li>')
+        return '<ul class="deal-list">' + "".join(out) + "</ul>"
+    nstores = len({d["store_slug"] for d in top + cheap})
+    body = (f'<p class="sec-intro">The best kosher grocery deals this week at {TOWN}-area stores, all on one page. '
+            f'First, the biggest savings by percent off, using the regular price each store shows. Then everything on sale for $1 or less. '
+            f'Tap a store name to see all its specials. Prices come from each store\'s own site or flyer. {BRAND_NAME} is not a store and is not run by any of them.</p>'
+            f'<div class="store-block"><h2>Biggest savings this week (30% off or more)</h2>{rows(top) if top else "<p>None right now.</p>"}</div>'
+            f'<div class="store-block"><h2>Kosher groceries for $1 or less</h2>{rows(cheap) if cheap else "<p>None right now.</p>"}</div>'
+            + store_links_box(stores) + all_category_links_box())
+    return simple_page(
+        stores,
+        f"Best Kosher Grocery Deals in {TOWN} This Week",
+        f"The best kosher grocery deals in {TOWN}, NJ this week: biggest savings by percent off and everything for $1 or less, "
+        f"from {nstores} stores. Updated every week.",
+        BEST_PATH,
+        f"Best kosher grocery deals in {TOWN} this week",
+        f"Biggest savings and $1 deals &middot; updated {friendly_date(UPDATED_ON)}",
+        body,
+        noindex=not (top or cheap),
+    )
+
+
 def extra_seo_pages(all_deals, stores):
     """(path, html) for every section page and the store list page."""
-    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores))]
+    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores)), (BEST_PATH, build_best_page(all_deals, stores))]
     pages += [(category_href(c), build_category_page(c, all_deals, stores)) for c in CATEGORY_LIST]
     pages += [(store_section_href(sl, c), build_store_section_page(sl, c, all_deals, stores)) for sl, c in STORE_SECTION_PAGES]
     return pages
