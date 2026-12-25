@@ -2933,7 +2933,7 @@ def _dir_location_html(L, multi, name):
 
 
 def _dir_src(x):
-    return (f'<p class="dir-src">Address, phone and hours from {_esc(x["source_kind"])} ({_esc(x["source"])}), '
+    return (f'<p class="dir-src">Details from {_esc(x["source_kind"])} ({_esc(x["source"])}), '
             f'checked {friendly_date(x["checked_d"])}. Hours change around Shabbos and Yom Tov, so call to confirm.</p>')
 
 
@@ -2978,15 +2978,19 @@ def directory_pages(stores):
                 + (f'<div class="dir-card"><h2>More {c["plural"].lower()} in {TOWN}</h2><ul>{more}</ul>'
                    f'<p class="dir-line"><a href="{c["path"]}">All {c["plural"].lower()}</a></p></div>' if more else "")
                 + _dir_ld(x) + store_links_box(stores))
-        hrs = " hours," if any(L["hours"] for L in x["locations"]) else ""
+        has_h = any(L["hours"] for L in x["locations"])
+        has_p = any(L.get("phone") for L in x["locations"])
+        tparts = (["Hours"] if has_h else []) + (["Phone"] if has_p else []) + ["Address"]
+        dparts = ["address"] + (["phone number"] if has_p else []) + (["hours"] if has_h else []) + ["a map link"]
+        own = {"its own website": "its own site"}.get(x["source_kind"], "its own ordering page" if "ordering" in x["source_kind"] and "website" not in x["source_kind"] else "its own site and ordering page")
         pages.append((x["slug"] + "/", simple_page(
             stores,
-            f"{x['name']} {TOWN} NJ:{hrs.rstrip(',') and ' Hours,'} Phone & Address",
-            f"{x['name']} in {TOWN}, NJ: address, phone number{',' if hrs else ''}{' hours' if hrs else ''} and a map link"
-            f"{', for all ' + str(len(x['locations'])) + ' locations' if len(x['locations']) > 1 else ''}. "
-            f"From {'its own site' if x['source_kind'] == 'its own website' else 'its own ordering page'}, checked {friendly_date(x['checked_d'])}.",
+            f"{x['name']} {TOWN} NJ: " + (", ".join(tparts[:-1]) + " & " + tparts[-1] if len(tparts) > 1 else tparts[0]),
+            f"{x['name']} in {TOWN}, NJ: " + ", ".join(dparts[:-1]) + " and " + dparts[-1]
+            + (f", for all {len(x['locations'])} locations" if len(x["locations"]) > 1 else "")
+            + f". From {own}, checked {friendly_date(x['checked_d'])}.",
             x["slug"] + "/", f"{x['name']}, {TOWN} NJ",
-            f"{c['name']} &middot; {'address, phone and hours' if hrs else 'address and phone'}", body)))
+            f"{c['name']} &middot; " + ", ".join(w.split()[0] for w in dparts[:-1]), body)))
     # category pages
     for c in data["categories"]:
         xs = sorted(by_cat[c["key"]], key=lambda x: x["name"].lower())
@@ -2996,23 +3000,23 @@ def directory_pages(stores):
                 + "".join(card(x) for x in xs) + cat_links + store_links_box(stores))
         pages.append((c["path"], simple_page(
             stores, c["title"],
-            f"{c['plural']} in {TOWN}, NJ: {', '.join(x['name'] for x in xs)}. Address, phone, hours and map for each.",
+            f"{c['plural']} in {TOWN}, NJ: {', '.join(x['name'] for x in xs)}. Address, phone, hours and map where each shows them.",
             c["path"], f"{c['plural']} in {TOWN}, NJ",
             f"{len(xs)} places &middot; checked {friendly_date(max(x['checked_d'] for x in xs))}", body)))
     # directory home with a simple search box
     allc = sorted(data["listings"], key=lambda x: (x["cat"], x["name"].lower()))
-    body = (DIR_CSS + f'<p class="sec-intro">Kosher places in {TOWN}, NJ: pizza shops, bakeries and bagel stores, and the kosher supermarkets, '
+    body = (DIR_CSS + f'<p class="sec-intro">Kosher places in {TOWN}, NJ: pizza, bakeries and bagels, takeout and restaurants, sushi and fish, and the kosher supermarkets, '
             f'with address, tap-to-call phone and hours. Details come from each business\'s own website or online-ordering page. '
             f'More kinds of places are coming.</p>' + cat_links
-            + '<label for="dirq" class="dir-line">Search the directory</label><br><input id="dirq" type="search" placeholder="Try pizza, bagel, River Ave" autocomplete="off">'
+            + '<label for="dirq" class="dir-line">Search the directory</label><br><input id="dirq" type="search" placeholder="Try pizza, sushi, River Ave" autocomplete="off">'
             + '<div id="dirlist">' + "".join(card(x) for x in allc) + "</div>"
             + '<p class="dir-line muted" id="dirnone" hidden>Nothing matches. Try another word.</p>'
             + """<script>(function(){var q=document.getElementById('dirq'),cs=document.querySelectorAll('#dirlist .dir-card'),n=document.getElementById('dirnone');
 q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),k=0;cs.forEach(function(c){var m=!v||c.dataset.q.indexOf(v)>-1;c.hidden=!m;if(m)k++;});n.hidden=k>0;});})();</script>"""
             + store_links_box(stores))
     pages.append((DIRECTORY_PATH, simple_page(
-        stores, f"{TOWN} Kosher Directory: Pizza, Bakeries & Supermarkets",
-        f"Kosher pizza shops, bakeries, bagel stores and supermarkets in {TOWN}, NJ, with address, phone and hours for each, "
+        stores, f"{TOWN} Kosher Directory: Pizza, Bakeries, Takeout & More",
+        f"Kosher pizza, bakeries, takeout, sushi, fish and supermarkets in {TOWN}, NJ: address, phone and hours, "
         f"from each business's own site.",
         DIRECTORY_PATH, f"{TOWN} kosher directory",
         f"{len(allc)} places plus the kosher supermarkets &middot; updated {friendly_date(UPDATED_ON)}", body)))
