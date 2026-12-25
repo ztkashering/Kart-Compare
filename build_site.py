@@ -396,8 +396,11 @@ def store_info_html(slug, store_name):
                         "addressCountry": "US"},
         })
     ld = '<script type="application/ld+json">' + json.dumps(ld_items if len(ld_items) > 1 else ld_items[0], ensure_ascii=False) + "</script>"
+    first_tel = "+1" + re.sub(r"[^0-9]", "", info["locations"][0]["phone"])
     return ld + f"""
-    <section class="store-info" id="store-info">
+    <div class="si-quick"><a class="si-call" href="tel:{first_tel}">Call {info["locations"][0]["phone"]}</a><a class="si-jump" href="#store-info">Hours &amp; address</a><a class="si-jump" href="#grid">Jump to deals</a></div>
+    <details class="store-info-d" id="store-info"><summary>Store hours, phone and address</summary>
+    <section class="store-info">
       <h2>{seo_name(slug, store_name)} {seo_town(slug)} store info: hours, phone and address</h2>
       <div class="si-grid">{''.join(blocks)}
       </div>
@@ -405,7 +408,7 @@ def store_info_html(slug, store_name):
       {f'<p class="si-line"><strong>Delivery:</strong> {info["delivery"]}</p>' if info.get("delivery") else ""}
       {f'<p class="si-line"><strong>Sale week:</strong> {info["sale_day"]}</p>' if info.get("sale_day") else ""}
       <p class="si-note">Hours and phone numbers come from {info['source']}, checked {checked}. Yom Tov and Erev Yom Tov hours change, so call the store before you go.</p>
-    </section>"""
+    </section></details>"""
 
 
 def static_deals_html(deals):
@@ -636,6 +639,8 @@ def head_tags(page_title, page_description, page_url_path):
     return f"""<meta charset="UTF-8">
 {base}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1D3FEB">
 <title>{page_title}</title>
 <meta name="description" content="{page_description}">
 <link rel="canonical" href="{canonical}">
@@ -1223,6 +1228,90 @@ a { color: inherit; }
   .card .add-btn { padding: 9px 6px; font-size: 12.5px; }
   .section-title { margin-top: 26px; font-size: 17px; }
 }
+
+/* ============================================================
+   Design pass (Dec 25, 2026): search that stays in reach, a home
+   page that gets to the deals faster, clearer deal cards, bigger
+   tap targets, and folded store and directory details.
+   ============================================================ */
+.toolbar { top: 0; padding: 10px 0; box-shadow: 0 6px 12px -10px rgba(17,24,39,0.25); }
+.tb-search {
+  flex: 1 1 100%; display: flex; align-items: center; gap: 8px; background: #fff;
+  border: 1.5px solid var(--border); border-radius: 12px; padding: 0 12px; color: var(--muted);
+}
+.tb-search:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-light); }
+.tb-search input { flex: 1; border: none; outline: none; font-size: 16px; padding: 11px 0; background: transparent; color: var(--text); font-family: inherit; min-width: 0; }
+.toolbar select { min-height: 42px; font-size: 14px; }
+.pill { min-height: 38px; }
+.count { padding: 10px 0 0; font-weight: 600; }
+.grid { scroll-margin-top: 170px; }
+.card .ends { font-size: 12px; font-weight: 600; color: var(--muted); }
+.card .ends-today { color: #A16207; }
+.card .add-btn { min-height: 42px; }
+.report-row { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.card .report-row .report-btn {
+  width: auto; min-height: 30px; padding: 0 10px; font-size: 11.5px; font-weight: 600;
+  background: rgba(255,255,255,0.6); color: var(--muted);
+}
+.card .report-row .report-btn.reported { background: var(--success-light); color: var(--success); }
+.empty .clear-btn {
+  display: block; margin: 14px auto 0; background: var(--brand); color: #fff; border: none;
+  border-radius: 999px; padding: 11px 18px; font-weight: 700; font-family: inherit; font-size: 14px; cursor: pointer;
+}
+.to-top {
+  position: fixed; left: 14px; bottom: 16px; z-index: 40; border: none; border-radius: 999px;
+  background: #fff; color: var(--brand); font-weight: 800; font-family: inherit; font-size: 13px;
+  padding: 11px 16px; box-shadow: 0 6px 18px rgba(17,24,39,0.18); cursor: pointer;
+}
+.to-top[hidden] { display: none; }
+.toast {
+  position: fixed; left: 50%; bottom: 76px; transform: translate(-50%, 20px); z-index: 60;
+  background: #111827; color: #fff; padding: 11px 16px; border-radius: 12px; font-size: 13.5px;
+  font-weight: 600; max-width: calc(100vw - 28px); opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.shopping-list-toggle { min-height: 46px; }
+.si-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.si-quick a {
+  text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 10px 16px;
+  border: 1.5px solid var(--brand); color: var(--brand); background: #fff;
+}
+.si-quick a.si-call { background: var(--brand); color: #fff; }
+.store-info-d { margin: 12px 0 0; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; }
+.store-info-d > summary {
+  cursor: pointer; list-style: none; padding: 14px 16px; font-weight: 700; font-size: 15px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.store-info-d > summary::-webkit-details-marker { display: none; }
+.store-info-d > summary::after { content: "Show"; font-size: 12.5px; color: var(--brand); font-weight: 700; }
+.store-info-d[open] > summary::after { content: "Hide"; }
+.store-info-d .store-info { margin: 0; border: none; box-shadow: none; padding-top: 0; }
+.guide-row a { min-height: 40px; display: inline-flex; align-items: center; }
+.idle-stores { line-height: 1.6; }
+@media (max-width: 720px) {
+  .hero { padding: 20px 14px 22px; }
+  .hero h1 { font-size: 23px; line-height: 1.2; }
+  .hero-cta { margin-top: 14px; }
+  .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .store-card { padding: 11px 12px; gap: 4px; border-radius: 12px; }
+  .store-card .head { gap: 8px; }
+  .store-card .avatar { width: 30px; height: 30px; font-size: 12px; border-radius: 8px; flex-shrink: 0; }
+  .store-card h3 { font-size: 14px; line-height: 1.2; }
+  .store-card .n { font-size: 12.5px; }
+  .store-card .d { font-size: 11.5px; line-height: 1.3; }
+  .cat-tiles {
+    grid-template-columns: none; grid-auto-flow: column; grid-template-rows: repeat(2, auto);
+    grid-auto-columns: 40%; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity;
+  }
+  .cat-tile { scroll-snap-align: start; }
+  .toolbar { padding: 8px 0; }
+  .toolbar-inner { gap: 6px; }
+  .grid { scroll-margin-top: 160px; }
+  .card { gap: 7px; }
+  .card .add-btn { font-size: 13px; }
+  .to-top { bottom: 14px; padding: 10px 14px; }
+}
 """
 
 # --- Shared JS: the smarter, typo-tolerant search (no AI backend needed) ---
@@ -1646,6 +1735,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 {extra_body}
 <div class="toolbar">
   <div class="toolbar-inner">
+    <label class="tb-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="tbSearch" aria-label="Search these deals" placeholder="Search these deals..."></label>
     {store_filter}
     <select id="sortBy" aria-label="Sort deals">
       <option value="savings">Biggest savings first</option>
@@ -1654,10 +1744,12 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
     </select>
     <div class="pill-row" id="categoryPills"></div>
   </div>
-  <div class="count" id="count"></div>
 </div>
+<div class="count" id="count"></div>
 <div class="grid" id="grid">{grid_static}</div>
 <div class="empty" id="empty" style="display:none;">No deals match your search/filters.</div>
+<button type="button" class="to-top" id="toTop" aria-label="Back to top" hidden>&uarr; Top</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 {after_grid}
 </div>
 {shopping_list_html}
@@ -1751,7 +1843,7 @@ function reportProblem(deal, btn, reason) {{
   const idleTitle = isPrice
     ? "Report a wrong price for this item"
     : "Report the wrong category for this item";
-  const idleIcon = isPrice ? "\\u26A0" : "\\u{{1F3F7}}\\uFE0F";
+  const idleIcon = isPrice ? "Price" : "Section";
 
   if (btn.dataset.state !== "confirm") {{
     btn.dataset.state = "confirm";
@@ -1799,7 +1891,7 @@ function reportProblem(deal, btn, reason) {{
   const mailWin = window.open("", "_blank");
 
   function markDone() {{
-    btn.innerHTML = "\\u2713";
+    btn.innerHTML = "Thanks \\u2713";
     btn.classList.add("reported");
   }}
   function fallbackToEmail() {{
@@ -2003,6 +2095,19 @@ function render() {{
   grid.innerHTML = "";
   countEl.textContent = filtered.length + " of " + DEALS.length + " deals";
   emptyEl.style.display = filtered.length ? "none" : "block";
+  if (!filtered.length) {{
+    emptyEl.innerHTML = !DEALS.length
+      ? "No sale is posted online for this store right now. New flyers usually come out midweek, so check back soon."
+      : 'No deals match your search or filters. <button type="button" class="clear-btn" id="clearFilters">Clear search and filters</button>';
+    const cb = document.getElementById("clearFilters");
+    if (cb) cb.addEventListener("click", () => {{
+      searchInput.value = ""; const t = document.getElementById("tbSearch"); if (t) t.value = "";
+      if (storeSelect) storeSelect.value = "";
+      activeCategory = "";
+      document.querySelectorAll("#categoryPills .pill").forEach(p => p.classList.toggle("active", !p.dataset.cat));
+      render();
+    }});
+  }}
   // Dec 25 audit: drawing all 2,600+ cards at once made phones slow, so
   // cards are drawn 60 at a time; "Show more" (and scrolling near the end)
   // draws the next 60.
@@ -2053,6 +2158,15 @@ function drawCard(d) {{
     const storeTag = {show_store_js} ? `<div class="store-tag"><span class="sdot" style="background:${{STORE_COLORS[d.store_slug] || '#64748B'}}"></span>${{d.store}}</div>` : "";
     const kosherFlag = d.kosher_flag ? `<div class="kosher-flag">⚠️ ${{escapeHtml(d.kosher_flag)}}</div>` : "";
     const already = isInList(d.id);
+    let endLine = "";
+    if (d.date_valid_to) {{
+      const today = todayISOString();
+      const e = new Date(d.date_valid_to + "T12:00:00");
+      const label = e.toLocaleDateString("en-US", {{ weekday: "short", month: "short", day: "numeric" }});
+      endLine = d.date_valid_to === today
+        ? `<div class="ends ends-today">Ends today</div>`
+        : `<div class="ends">Ends ${{label}}</div>`;
+    }}
     card.innerHTML = `
       <div class="icon-row">
         <span class="icon-badge">${{ICONS[d.category] || "\U0001F6D2"}}</span>
@@ -2068,16 +2182,23 @@ function drawCard(d) {{
       </div>
       ${{saveLine}}
       ${{unitNote}}
+      ${{endLine}}
       <div class="card-actions">
-        <button class="add-btn ${{already ? 'added' : ''}}" data-id="${{d.id}}">${{already ? '\\u2713 Added' : '+ Add'}}</button>
-        <button type="button" class="report-btn" title="Report a wrong price for this item">\\u26A0</button>
-        <button type="button" class="report-btn report-cat-btn" title="Report the wrong category for this item">\\u{{1F3F7}}\\uFE0F</button>
+        <button class="add-btn ${{already ? 'added' : ''}}" data-id="${{d.id}}" aria-label="Add ${{escapeHtml(niceName(d.item_name))}} to shopping list">${{already ? '\\u2713 Added' : '+ Add to list'}}</button>
+      </div>
+      <div class="report-row">Wrong?
+        <button type="button" class="report-btn" title="Report a wrong price for this item">Price</button>
+        <button type="button" class="report-btn report-cat-btn" title="Report the wrong section for this item">Section</button>
       </div>
     `;
     card.querySelector(".add-btn").addEventListener("click", function() {{
       const added = toggleListItem(d);
       this.classList.toggle("added", added);
-      this.textContent = added ? "\\u2713 Added" : "+ Add";
+      this.textContent = added ? "\\u2713 Added" : "+ Add to list";
+      if (added) {{
+        const n = (typeof getList === "function") ? getList().length : 0;
+        showToast(n > 1 ? `Added. ${{n}} items on your list: tap Shopping List to compare stores.` : "Added to your shopping list.");
+      }}
     }});
     card.querySelector(".report-btn").addEventListener("click", function() {{
       reportProblem(d, this, "price");
@@ -2140,6 +2261,34 @@ fetch("deals.json")
   }});
 
 searchInput.addEventListener("input", render);
+// Design pass (Dec 25): a second search box lives in the sticky filter bar,
+// so search stays in reach while scrolling the deals. The two boxes mirror
+// each other.
+(function() {{
+  const tb = document.getElementById("tbSearch");
+  if (tb) {{
+    tb.addEventListener("input", () => {{ searchInput.value = tb.value; render(); }});
+    searchInput.addEventListener("input", () => {{ if (tb.value !== searchInput.value) tb.value = searchInput.value; }});
+  }}
+  const top = document.getElementById("toTop");
+  if (top) {{
+    window.addEventListener("scroll", () => {{ top.hidden = window.scrollY < 1400; }}, {{ passive: true }});
+    top.addEventListener("click", () => window.scrollTo({{ top: 0, behavior: "smooth" }}));
+  }}
+}})();
+(function() {{
+  const si = document.getElementById("store-info");
+  if (si && si.tagName === "DETAILS") {{
+    if (window.innerWidth > 720) si.open = true;
+    document.querySelectorAll('a.si-jump[href="#store-info"]').forEach(a => a.addEventListener("click", () => {{ si.open = true; }}));
+  }}
+}})();
+function showToast(msg) {{
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600);
+}}
 if (storeSelect) storeSelect.addEventListener("change", render);
 if (sortSelect) sortSelect.addEventListener("change", render);
 {pwa_register_js}
@@ -3002,6 +3151,8 @@ DIR_CSS = """<style>
 .dir-line{margin:4px 0;font-size:.93rem}
 .dir-call,.dir-map{display:inline-block;font-weight:700;color:#1D3FEB;text-decoration:none;border:1px solid #1D3FEB;border-radius:999px;padding:3px 12px;margin:4px 6px 0 0}
 .dir-hours{margin:6px 0 0;padding-left:18px;font-size:.9rem;color:#334155}
+.dir-hd{margin:6px 0 2px}.dir-hd summary{cursor:pointer;font-weight:600;color:#1D3FEB;font-size:.92rem;padding:6px 0;list-style:none}
+.dir-hd summary::before{content:"\\25B8  "}.dir-hd[open] summary::before{content:"\\25BE  "}.dir-hd summary::-webkit-details-marker{display:none}
 .dir-src{font-size:.8rem;color:#64748B;margin-top:6px}
 .dir-cats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .dir-cats a{background:#EEF2FF;border-radius:999px;padding:6px 14px;text-decoration:none;color:#1E293B;font-weight:600}
@@ -3017,7 +3168,7 @@ def _dir_data():
     return d
 
 
-def _dir_location_html(L, multi, name):
+def _dir_location_html(L, multi, name, collapse=False):
     from urllib.parse import quote_plus
     out = []
     label = f"<strong>{_esc(L['label'])}:</strong> " if multi and L.get("label") else ""
@@ -3030,7 +3181,8 @@ def _dir_location_html(L, multi, name):
     btns += f'<a class="dir-map" href="https://www.google.com/maps/search/?api=1&amp;query={q}" rel="nofollow noopener" target="_blank">Map</a>'
     out.append(f'<p class="dir-line">{btns}</p>')
     if L.get("hours"):
-        out.append('<ul class="dir-hours">' + "".join(f"<li>{_esc(d)}: {_esc(h)}</li>" for d, h in L["hours"]) + "</ul>")
+        ul = '<ul class="dir-hours">' + "".join(f"<li>{_esc(d)}: {_esc(h)}</li>" for d, h in L["hours"]) + "</ul>"
+        out.append(f'<details class="dir-hd"><summary>Hours</summary>{ul}</details>' if collapse else ul)
     else:
         out.append('<p class="dir-line muted">Hours are not shown on its own site. Call before you go.</p>')
     return "".join(out)
@@ -3125,7 +3277,7 @@ def directory_pages(stores):
     def card(x, heading="h2", link=True):
         multi = len(x["locations"]) > 1
         title = f'<a href="{x["slug"]}/">{_esc(x["name"])}</a>' if link else _esc(x["name"])
-        locs = "".join(_dir_location_html(L, multi, x["name"]) for L in x["locations"])
+        locs = "".join(_dir_location_html(L, multi, x["name"], collapse=link) for L in x["locations"])
         return (f'<div class="dir-card" data-q="{_esc((x["name"] + " " + cats[x["cat"]]["name"] + " " + " ".join(L["address"] for L in x["locations"])).lower())}">'
                 f'<{heading}>{title}</{heading}><p class="dir-line muted">{_esc(cats[x["cat"]]["name"])} &middot; Lakewood, NJ</p>{locs}</div>')
     add_cta = f'<p class="dir-line"><strong>Own a kosher business in {TOWN}?</strong> <a href="{ADD_BIZ_PATH}">Add it to the directory</a>, free.</p>'
@@ -3959,15 +4111,10 @@ def build_homepage(all_deals, stores):
       <div class="wrap">
         <span class="serving-badge"><span class="dot"></span>{TOWN_FULL} &middot; updated {friendly_date(UPDATED_ON)}</span>
         <h1>This week's kosher grocery sales in {TOWN}, all in one place</h1>
-        <p class="sub">{len(all_deals)} specials from {len({d["store_slug"] for d in all_deals})} stores. Search, compare and build your shopping list.</p>
+        <p class="sub">{len(all_deals)} specials from {len({d["store_slug"] for d in all_deals})} stores, with real prices from each store's own flyer or site. Kosher only.</p>
         <div class="hero-cta">
           <a class="btn-primary" href="#deals">See this week's deals</a>
           <a class="btn-ghost" href="#stores">Browse by store</a>
-        </div>
-        <div class="stat-row">
-          <span class="stat-chip"><strong>{len(all_deals)}</strong> deals</span>
-          <span class="stat-chip"><strong>{len({d["store_slug"] for d in all_deals})}</strong> stores</span>
-          <span class="stat-chip"><strong>Kosher</strong> only</span>
         </div>
       </div>
     </div>"""
@@ -4003,11 +4150,7 @@ def build_homepage(all_deals, stores):
       </div>
     </div>"""
 
-    banner = """
-    <div class="date-banner valid">
-      <span class="big">Real prices from each store's own flyer or site</span>
-      <span>Dates in green mean the sale is still on. Each store's page shows its exact dates.</span>
-    </div>"""
+    banner = ""
 
     mission = """
     <div class="mission-card">
@@ -4024,16 +4167,7 @@ def build_homepage(all_deals, stores):
       <p class="signoff">— Ephraim, Lakewood</p>
     </div>"""
 
-    extra_body = f"""
-    <h2 class="section-title">&#128293; Top deals this week</h2>
-    <div class="section-sub">The biggest savings across all stores right now. Tap one to find it below.</div>
-    <div class="top-deals" id="topDeals"></div>
-    <h2 class="section-title">Shop by category</h2>
-    <div class="cat-tiles" id="catTiles"></div>
-    <h2 class="section-title" id="stores">Browse by store</h2>
-    <div class="section-sub">Jump straight to a store's full list of specials.</div>
-    <div class="store-grid">{''.join(store_cards)}</div>
-    {('<p class="idle-stores">No online sale posted this week: ' + ', '.join(f'<a href="{store_href(x["slug"])}">{x["name"]}</a>' for x in idle_stores) + '. <a href="lakewood-kosher-supermarkets/">Hours and phone numbers for every store</a>.</p>') if idle_stores else ''}
+    guides = f"""
     <h2 class="section-title">{TOWN} kosher guides</h2>
     <div class="guide-row">
       <a href="best-kosher-grocery-deals-lakewood/">Best deals this week</a>
@@ -4044,13 +4178,27 @@ def build_homepage(all_deals, stores):
       <a href="lakewood-kosher-directory/">Kosher directory</a>
       <a href="jackson-howell-nj-kosher-grocery-specials/">Jackson &amp; Howell</a>
       <a href="add-your-business-lakewood/">Add your business</a>
-    </div>
+    </div>"""
+
+    # Design pass (Dec 25): on a phone the deal list used to start four
+    # screens down. Now: top deals, then stores (two to a row), then
+    # sections (one sideways strip), then the list. Guides moved below it.
+    extra_body = f"""
+    <h2 class="section-title">&#128293; Top deals this week</h2>
+    <div class="section-sub">The biggest savings across all stores right now. Tap one to find it below.</div>
+    <div class="top-deals" id="topDeals"></div>
+    <h2 class="section-title" id="stores">Browse by store</h2>
+    <div class="store-grid">{''.join(store_cards)}</div>
+    {('<p class="idle-stores">No online sale posted this week: ' + ', '.join(f'<a href="{store_href(x["slug"])}">{x["name"]}</a>' for x in idle_stores) + '. <a href="lakewood-kosher-supermarkets/">Hours and phone numbers for every store</a>.</p>') if idle_stores else ''}
+    <h2 class="section-title">Shop by section</h2>
+    <div class="cat-tiles" id="catTiles"></div>
     <h2 class="section-title" id="deals">All {TOWN} grocery specials this week</h2>
-    <div class="section-sub">Search, filter by store or category, or build a shopping list.</div>
+    <div class="section-sub">Search, pick a store or section, and tap <strong>+ Add to list</strong> to build a shopping list.</div>
     """
 
     after_grid = f"""
     <div class="after-grid">
+    {guides}
     {signup}
     {mission}
     {ROADMAP_HTML}

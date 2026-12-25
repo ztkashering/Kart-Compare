@@ -5,6 +5,8 @@
 <base href="../">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1D3FEB">
 <title>Evergreen Lakewood Cookies & Crackers Specials This Week</title>
 <meta name="description" content="Evergreen Kosher Supermarket Lakewood, NJ cookies & crackers specials this week: 15 sale prices, with store hours and phone. Kosher only, updated every week.">
 <link rel="canonical" href="https://ztkashering.github.io/Kart-Compare/evergreen-lakewood-cookies-and-crackers-specials/">
@@ -576,6 +578,90 @@ a { color: inherit; }
   .card .add-btn { padding: 9px 6px; font-size: 12.5px; }
   .section-title { margin-top: 26px; font-size: 17px; }
 }
+
+/* ============================================================
+   Design pass (Dec 25, 2026): search that stays in reach, a home
+   page that gets to the deals faster, clearer deal cards, bigger
+   tap targets, and folded store and directory details.
+   ============================================================ */
+.toolbar { top: 0; padding: 10px 0; box-shadow: 0 6px 12px -10px rgba(17,24,39,0.25); }
+.tb-search {
+  flex: 1 1 100%; display: flex; align-items: center; gap: 8px; background: #fff;
+  border: 1.5px solid var(--border); border-radius: 12px; padding: 0 12px; color: var(--muted);
+}
+.tb-search:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-light); }
+.tb-search input { flex: 1; border: none; outline: none; font-size: 16px; padding: 11px 0; background: transparent; color: var(--text); font-family: inherit; min-width: 0; }
+.toolbar select { min-height: 42px; font-size: 14px; }
+.pill { min-height: 38px; }
+.count { padding: 10px 0 0; font-weight: 600; }
+.grid { scroll-margin-top: 170px; }
+.card .ends { font-size: 12px; font-weight: 600; color: var(--muted); }
+.card .ends-today { color: #A16207; }
+.card .add-btn { min-height: 42px; }
+.report-row { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.card .report-row .report-btn {
+  width: auto; min-height: 30px; padding: 0 10px; font-size: 11.5px; font-weight: 600;
+  background: rgba(255,255,255,0.6); color: var(--muted);
+}
+.card .report-row .report-btn.reported { background: var(--success-light); color: var(--success); }
+.empty .clear-btn {
+  display: block; margin: 14px auto 0; background: var(--brand); color: #fff; border: none;
+  border-radius: 999px; padding: 11px 18px; font-weight: 700; font-family: inherit; font-size: 14px; cursor: pointer;
+}
+.to-top {
+  position: fixed; left: 14px; bottom: 16px; z-index: 40; border: none; border-radius: 999px;
+  background: #fff; color: var(--brand); font-weight: 800; font-family: inherit; font-size: 13px;
+  padding: 11px 16px; box-shadow: 0 6px 18px rgba(17,24,39,0.18); cursor: pointer;
+}
+.to-top[hidden] { display: none; }
+.toast {
+  position: fixed; left: 50%; bottom: 76px; transform: translate(-50%, 20px); z-index: 60;
+  background: #111827; color: #fff; padding: 11px 16px; border-radius: 12px; font-size: 13.5px;
+  font-weight: 600; max-width: calc(100vw - 28px); opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.shopping-list-toggle { min-height: 46px; }
+.si-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.si-quick a {
+  text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 10px 16px;
+  border: 1.5px solid var(--brand); color: var(--brand); background: #fff;
+}
+.si-quick a.si-call { background: var(--brand); color: #fff; }
+.store-info-d { margin: 12px 0 0; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; }
+.store-info-d > summary {
+  cursor: pointer; list-style: none; padding: 14px 16px; font-weight: 700; font-size: 15px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.store-info-d > summary::-webkit-details-marker { display: none; }
+.store-info-d > summary::after { content: "Show"; font-size: 12.5px; color: var(--brand); font-weight: 700; }
+.store-info-d[open] > summary::after { content: "Hide"; }
+.store-info-d .store-info { margin: 0; border: none; box-shadow: none; padding-top: 0; }
+.guide-row a { min-height: 40px; display: inline-flex; align-items: center; }
+.idle-stores { line-height: 1.6; }
+@media (max-width: 720px) {
+  .hero { padding: 20px 14px 22px; }
+  .hero h1 { font-size: 23px; line-height: 1.2; }
+  .hero-cta { margin-top: 14px; }
+  .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .store-card { padding: 11px 12px; gap: 4px; border-radius: 12px; }
+  .store-card .head { gap: 8px; }
+  .store-card .avatar { width: 30px; height: 30px; font-size: 12px; border-radius: 8px; flex-shrink: 0; }
+  .store-card h3 { font-size: 14px; line-height: 1.2; }
+  .store-card .n { font-size: 12.5px; }
+  .store-card .d { font-size: 11.5px; line-height: 1.3; }
+  .cat-tiles {
+    grid-template-columns: none; grid-auto-flow: column; grid-template-rows: repeat(2, auto);
+    grid-auto-columns: 40%; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity;
+  }
+  .cat-tile { scroll-snap-align: start; }
+  .toolbar { padding: 8px 0; }
+  .toolbar-inner { gap: 6px; }
+  .grid { scroll-margin-top: 160px; }
+  .card { gap: 7px; }
+  .card .add-btn { font-size: 13px; }
+  .to-top { bottom: 14px; padding: 10px 14px; }
+}
 </style>
 
 <style>
@@ -627,7 +713,9 @@ a { color: inherit; }
 </div>
 <div class="sec-body">
 <p class="sec-intro">This week's cookies & crackers specials at Evergreen Kosher Supermarket in Lakewood, NJ: 15 sale prices, Fri, Dec 25 – Sun, Jan 3, cheapest first. Prices come from the store's own flyer or site. The Weekly Specials is not Evergreen Kosher Supermarket and is not run by the store.</p><div class="store-block"><h2><a href="evergreen-lakewood-weekly-specials/">All Evergreen Kosher Supermarket specials this week</a></h2><ul class="deal-list"><li data-end="2027-01-03">Balabusta Whole Wheat Matzos &ndash; <b>$2.00</b> <span class="u">2 for $4.00</span> <s>was $3.59</s> <span class="pct">44% off</span></li><li data-end="2027-01-03">Lieber's Sandwich Cremeos Duplex &ndash; <b>$2.33</b> <span class="u">3 for $7.00</span> <s>was $3.19</s> <span class="pct">27% off</span></li><li data-end="2027-01-03">Imperial Vegan Garlic &amp; Rosemary Parchment Crackers &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $4.49</s> <span class="pct">44% off</span></li><li data-end="2027-01-03">Imperial Vegan Parchment Onion Crackers &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $4.49</s> <span class="pct">44% off</span></li><li data-end="2027-01-03">Paskesz Original Simply Saltines Crackers &ndash; <b>$2.89</b> <s>was $3.29</s> <span class="pct">12% off</span></li><li data-end="2027-01-03">Paskesz Simply Saltines Whole Wheat Crackers &ndash; <b>$2.89</b> <s>was $3.29</s> <span class="pct">12% off</span></li><li data-end="2027-01-03">Paskesz Unsalted Tops Crackers 8 pks &ndash; <b>$2.89</b> <s>was $3.29</s> <span class="pct">12% off</span></li><li data-end="2027-01-03">Shneider's Choco Rolls &ndash; <b>$2.99</b> <s>was $3.69</s> <span class="pct">19% off</span></li><li data-end="2027-01-03">Lieber's Thin Wheat Crackers &ndash; <b>$3.19</b> <s>was $3.89</s> <span class="pct">18% off</span></li><li data-end="2027-01-03">Lieber's Wheat Thins Reduce Fat &ndash; <b>$3.19</b> <s>was $3.89</s> <span class="pct">18% off</span></li><li data-end="2027-01-03">Manischewitz Tam Tams Original Snack Crackers &ndash; <b>$3.29</b> <s>was $4.19</s> <span class="pct">21% off</span></li><li data-end="2027-01-03">Tam Tams Everything Snack Crackers &ndash; <b>$3.29</b> <s>was $4.19</s> <span class="pct">21% off</span></li><li data-end="2027-01-03">Biscoff Lotus Sandwich &ndash; <b>$3.33</b> <span class="u">3 for $10.00</span> <s>was $4.79</s> <span class="pct">30% off</span></li><li data-end="2027-01-03">Lotus Vanilla Flavor Sandwich Biscuit &ndash; <b>$3.33</b> <span class="u">3 for $10.00</span> <s>was $4.79</s> <span class="pct">30% off</span></li><li data-end="2027-01-03">Lieber's Real Chocolate Chip Cookies &ndash; <b>$4.99</b> <s>was $7.19</s> <span class="pct">31% off</span></li></ul></div><div class="link-box"><h2>More Evergreen Kosher Supermarket specials by section</h2><div class="link-row"><a href="evergreen-lakewood-candy-and-chocolate-specials/">🍫 Candy & Chocolate</a><a href="evergreen-lakewood-canned-and-jarred-specials/">🫙 Canned & Jarred</a><a href="evergreen-lakewood-cheese-specials/">🧀 Cheese</a><a href="evergreen-lakewood-chips-and-snacks-specials/">🍿 Chips & Snacks</a><a href="evergreen-lakewood-dairy-specials/">🥛 Dairy</a><a href="evergreen-lakewood-dips-salads-and-sides-specials/">🥙 Dips, Salads & Sides</a><a href="evergreen-lakewood-fish-specials/">🐟 Fish</a><a href="evergreen-lakewood-frozen-specials/">🧊 Frozen</a><a href="evergreen-lakewood-household-specials/">🧻 Household</a><a href="evergreen-lakewood-paper-and-plastic-specials/">🍽️ Paper & Plastic</a><a href="evergreen-lakewood-sauces-and-condiments-specials/">🥫 Sauces & Condiments</a><a href="evergreen-lakewood-weekly-specials/">All Evergreen Kosher Supermarket specials</a></div></div><div class="link-box"><h2>Cookies & Crackers specials at other stores</h2><div class="link-row"><a href="lakewood-kosher-cookies-and-crackers-specials/">Compare cookies & crackers at every Lakewood store</a><a href="aisle-9-lakewood-cookies-and-crackers-specials/">Aisle 9</a><a href="foodex-lakewood-cookies-and-crackers-specials/">Foodex</a><a href="kosher-west-lakewood-cookies-and-crackers-specials/">Kosher West</a><a href="npgs-jackson-cookies-and-crackers-specials/">NPGS (Jackson prices)</a><a href="nutmeg-lakewood-cookies-and-crackers-specials/">Nutmeg</a></div></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "GroceryStore", "name": "Evergreen Kosher Supermarket", "telephone": "+17323704500", "address": {"@type": "PostalAddress", "streetAddress": "945 River Ave", "addressLocality": "Lakewood", "addressRegion": "NJ", "postalCode": "08701", "addressCountry": "US"}}</script>
-    <section class="store-info" id="store-info">
+    <div class="si-quick"><a class="si-call" href="tel:+17323704500">Call (732) 370-4500</a><a class="si-jump" href="#store-info">Hours &amp; address</a><a class="si-jump" href="#grid">Jump to deals</a></div>
+    <details class="store-info-d" id="store-info"><summary>Store hours, phone and address</summary>
+    <section class="store-info">
       <h2>Evergreen Kosher Supermarket Lakewood store info: hours, phone and address</h2>
       <div class="si-grid">
       <div class="si-loc">
@@ -641,7 +729,7 @@ a { color: inherit; }
       <p class="si-line"><strong>Delivery:</strong> Order online on the store's own site for delivery or pickup. EBT accepted.</p>
       <p class="si-line"><strong>Sale week:</strong> Most specials this week run until Sunday, Jan 3. Each item shows its own end date.</p>
       <p class="si-note">Hours and phone numbers come from shopevergreenkosher.com, checked Dec 25, 2026. Yom Tov and Erev Yom Tov hours change, so call the store before you go.</p>
-    </section>
+    </section></details>
 <style>
 .store-info{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px 18px;margin:14px 0}
 .store-info h2{font-size:1.15rem;margin:0 0 10px}

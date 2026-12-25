@@ -5,6 +5,8 @@
 <base href="../">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1D3FEB">
 <title>Gourmet Glatt Lakewood Weekly Specials (Dec 20–25) & Hours</title>
 <meta name="description" content="Gourmet Glatt Lakewood, NJ weekly specials and sale circular for Dec 20–25: all 133 sale prices, plus store hours and phone number.">
 <link rel="canonical" href="https://ztkashering.github.io/Kart-Compare/gourmet-glatt-lakewood-weekly-specials/">
@@ -576,6 +578,90 @@ a { color: inherit; }
   .card .add-btn { padding: 9px 6px; font-size: 12.5px; }
   .section-title { margin-top: 26px; font-size: 17px; }
 }
+
+/* ============================================================
+   Design pass (Dec 25, 2026): search that stays in reach, a home
+   page that gets to the deals faster, clearer deal cards, bigger
+   tap targets, and folded store and directory details.
+   ============================================================ */
+.toolbar { top: 0; padding: 10px 0; box-shadow: 0 6px 12px -10px rgba(17,24,39,0.25); }
+.tb-search {
+  flex: 1 1 100%; display: flex; align-items: center; gap: 8px; background: #fff;
+  border: 1.5px solid var(--border); border-radius: 12px; padding: 0 12px; color: var(--muted);
+}
+.tb-search:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-light); }
+.tb-search input { flex: 1; border: none; outline: none; font-size: 16px; padding: 11px 0; background: transparent; color: var(--text); font-family: inherit; min-width: 0; }
+.toolbar select { min-height: 42px; font-size: 14px; }
+.pill { min-height: 38px; }
+.count { padding: 10px 0 0; font-weight: 600; }
+.grid { scroll-margin-top: 170px; }
+.card .ends { font-size: 12px; font-weight: 600; color: var(--muted); }
+.card .ends-today { color: #A16207; }
+.card .add-btn { min-height: 42px; }
+.report-row { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.card .report-row .report-btn {
+  width: auto; min-height: 30px; padding: 0 10px; font-size: 11.5px; font-weight: 600;
+  background: rgba(255,255,255,0.6); color: var(--muted);
+}
+.card .report-row .report-btn.reported { background: var(--success-light); color: var(--success); }
+.empty .clear-btn {
+  display: block; margin: 14px auto 0; background: var(--brand); color: #fff; border: none;
+  border-radius: 999px; padding: 11px 18px; font-weight: 700; font-family: inherit; font-size: 14px; cursor: pointer;
+}
+.to-top {
+  position: fixed; left: 14px; bottom: 16px; z-index: 40; border: none; border-radius: 999px;
+  background: #fff; color: var(--brand); font-weight: 800; font-family: inherit; font-size: 13px;
+  padding: 11px 16px; box-shadow: 0 6px 18px rgba(17,24,39,0.18); cursor: pointer;
+}
+.to-top[hidden] { display: none; }
+.toast {
+  position: fixed; left: 50%; bottom: 76px; transform: translate(-50%, 20px); z-index: 60;
+  background: #111827; color: #fff; padding: 11px 16px; border-radius: 12px; font-size: 13.5px;
+  font-weight: 600; max-width: calc(100vw - 28px); opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.shopping-list-toggle { min-height: 46px; }
+.si-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.si-quick a {
+  text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 10px 16px;
+  border: 1.5px solid var(--brand); color: var(--brand); background: #fff;
+}
+.si-quick a.si-call { background: var(--brand); color: #fff; }
+.store-info-d { margin: 12px 0 0; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; }
+.store-info-d > summary {
+  cursor: pointer; list-style: none; padding: 14px 16px; font-weight: 700; font-size: 15px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.store-info-d > summary::-webkit-details-marker { display: none; }
+.store-info-d > summary::after { content: "Show"; font-size: 12.5px; color: var(--brand); font-weight: 700; }
+.store-info-d[open] > summary::after { content: "Hide"; }
+.store-info-d .store-info { margin: 0; border: none; box-shadow: none; padding-top: 0; }
+.guide-row a { min-height: 40px; display: inline-flex; align-items: center; }
+.idle-stores { line-height: 1.6; }
+@media (max-width: 720px) {
+  .hero { padding: 20px 14px 22px; }
+  .hero h1 { font-size: 23px; line-height: 1.2; }
+  .hero-cta { margin-top: 14px; }
+  .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .store-card { padding: 11px 12px; gap: 4px; border-radius: 12px; }
+  .store-card .head { gap: 8px; }
+  .store-card .avatar { width: 30px; height: 30px; font-size: 12px; border-radius: 8px; flex-shrink: 0; }
+  .store-card h3 { font-size: 14px; line-height: 1.2; }
+  .store-card .n { font-size: 12.5px; }
+  .store-card .d { font-size: 11.5px; line-height: 1.3; }
+  .cat-tiles {
+    grid-template-columns: none; grid-auto-flow: column; grid-template-rows: repeat(2, auto);
+    grid-auto-columns: 40%; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity;
+  }
+  .cat-tile { scroll-snap-align: start; }
+  .toolbar { padding: 8px 0; }
+  .toolbar-inner { gap: 6px; }
+  .grid { scroll-margin-top: 160px; }
+  .card { gap: 7px; }
+  .card .add-btn { font-size: 13px; }
+  .to-top { bottom: 14px; padding: 10px 14px; }
+}
 </style>
 </head>
 <body>
@@ -620,7 +706,9 @@ a { color: inherit; }
       <span>Dates confirmed directly from this week's real flyer text.</span>
     </div>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "GroceryStore", "name": "Gourmet Glatt Lakewood North", "telephone": "+17329611700", "address": {"@type": "PostalAddress", "streetAddress": "1700 Madison Ave", "addressLocality": "Lakewood", "addressRegion": "NJ", "postalCode": "08701", "addressCountry": "US"}}, {"@context": "https://schema.org", "@type": "GroceryStore", "name": "Gourmet Glatt Lakewood South", "telephone": "+17329611750", "address": {"@type": "PostalAddress", "streetAddress": "1328 River Ave", "addressLocality": "Lakewood", "addressRegion": "NJ", "postalCode": "08701", "addressCountry": "US"}}, {"@context": "https://schema.org", "@type": "GroceryStore", "name": "Gourmet Glatt Jackson", "telephone": "+17329611710", "address": {"@type": "PostalAddress", "streetAddress": "2275 W County Line Rd", "addressLocality": "Jackson Township", "addressRegion": "NJ", "postalCode": "08527", "addressCountry": "US"}}]</script>
-    <section class="store-info" id="store-info">
+    <div class="si-quick"><a class="si-call" href="tel:+17329611700">Call (732) 961-1700</a><a class="si-jump" href="#store-info">Hours &amp; address</a><a class="si-jump" href="#grid">Jump to deals</a></div>
+    <details class="store-info-d" id="store-info"><summary>Store hours, phone and address</summary>
+    <section class="store-info">
       <h2>Gourmet Glatt Lakewood store info: hours, phone and address</h2>
       <div class="si-grid">
       <div class="si-loc">
@@ -646,7 +734,7 @@ a { color: inherit; }
       <p class="si-line"><strong>Delivery:</strong> Order groceries online on Gourmet Glatt's own site, or through Instacart, Uber Eats or DoorDash.</p>
       <p class="si-line"><strong>Sale week:</strong> A new Lakewood flyer usually goes up by Sunday morning.</p>
       <p class="si-note">Hours and phone numbers come from gourmetglatt.com, checked Dec 21, 2026. Yom Tov and Erev Yom Tov hours change, so call the store before you go.</p>
-    </section><div class="link-box"><h2>Gourmet Glatt specials by section</h2><div class="link-row"><a href="gourmet-glatt-lakewood-beef-and-meat-specials/">🥩 Beef & Meat</a><a href="gourmet-glatt-lakewood-fish-specials/">🐟 Fish</a><a href="gourmet-glatt-lakewood-frozen-specials/">🧊 Frozen</a></div><p class="si-note"><a href="lakewood-kosher-supermarkets/">All Lakewood kosher supermarkets: hours and phone numbers</a></p></div>
+    </section></details><div class="link-box"><h2>Gourmet Glatt specials by section</h2><div class="link-row"><a href="gourmet-glatt-lakewood-beef-and-meat-specials/">🥩 Beef & Meat</a><a href="gourmet-glatt-lakewood-fish-specials/">🐟 Fish</a><a href="gourmet-glatt-lakewood-frozen-specials/">🧊 Frozen</a></div><p class="si-note"><a href="lakewood-kosher-supermarkets/">All Lakewood kosher supermarkets: hours and phone numbers</a></p></div>
 <style>
 .store-info{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px 18px;margin:14px 0}
 .store-info h2{font-size:1.15rem;margin:0 0 10px}
@@ -668,6 +756,7 @@ a { color: inherit; }
 </style>
 <div class="toolbar">
   <div class="toolbar-inner">
+    <label class="tb-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="tbSearch" aria-label="Search these deals" placeholder="Search these deals..."></label>
     
     <select id="sortBy" aria-label="Sort deals">
       <option value="savings">Biggest savings first</option>
@@ -676,10 +765,12 @@ a { color: inherit; }
     </select>
     <div class="pill-row" id="categoryPills"></div>
   </div>
-  <div class="count" id="count"></div>
 </div>
+<div class="count" id="count"></div>
 <div class="grid" id="grid"><div class="static-deals"><div class="static-cat"><h3>Bakery</h3><ul><li>Homemade Chocolate Pastry Rugalach (bakery) &ndash; <b>$6.99</b></li><li>Mini Pink Smile Cupcakes (bakery) &ndash; <b>$7.99</b></li><li>Plain Chiffon (bakery) &ndash; <b>$6.99</b></li><li>Small Rye Bread (bakery) &ndash; <b>$2.99</b></li></ul></div><div class="static-cat"><h3>Baking</h3><ul><li>Bakers Choice Cake Mix, Chocolate or Vanilla, 16 Oz &ndash; <b>$3.49</b></li><li>Bakers Choice Sifted White Spelt Flour, 6 Lb &ndash; <b>$11.99</b></li></ul></div><div class="static-cat"><h3>Beef &amp; Meat</h3><ul><li>American Beef 1st Cut Brisket &ndash; <b>$14.99</b> lb</li><li>American Beef Boneless Fillet Steak, Family Pack &ndash; <b>$19.99</b> lb</li><li>American Beef Extra Lean Beef Stew, Family Pack &ndash; <b>$8.49</b> lb</li><li>American Beef Shabbos Meat &ndash; <b>$14.99</b> lb</li><li>Ground Chuck, Super Family Pack &ndash; <b>$8.49</b> lb</li><li>Imported Beef Boneless Rib Eye Steak &ndash; <b>$16.99</b> lb</li><li>Imported Beef Large Kolichel &ndash; <b>$9.99</b> lb</li><li>Imported Beef Rib Steak, Family Pack &ndash; <b>$14.49</b> lb</li><li>Imported Beef Shoulder London Broil &ndash; <b>$9.99</b> lb</li><li>Imported Beef Tender Chuck Stew, Family Pack &ndash; <b>$9.99</b> lb</li><li>Imported Beef Top of the Rib &ndash; <b>$8.49</b> lb</li><li>Imported Boneless Rib Eye Roast, Vacuum Packed (Madison &amp; Jackson only) &ndash; <b>$10.99</b> lb</li><li>Pickled Top of the Rib &ndash; <b>$7.99</b> lb</li><li>Whole Brisket, Untrimmed &ndash; <b>$8.99</b> lb</li></ul></div><div class="static-cat"><h3>Beverages</h3><ul><li>Coca-Cola Sodas, All Varieties, 2 Liter &ndash; <b>$1.89</b></li><li>Gefen Box Drinks, Kiwi Strawberry or Fruit Punch, 3 Pack &ndash; <b>$1.50</b> 2 for $3.00</li><li>Gefen Instant Hot Chocolate, 21 Oz &ndash; <b>$5.49</b></li></ul></div><div class="static-cat"><h3>Breakfast &amp; Cereal</h3><ul><li>Unger's Honey Buzzers, 30 Oz &ndash; <b>$6.49</b></li></ul></div><div class="static-cat"><h3>Candy &amp; Chocolate</h3><ul><li>7th Heaven Chocolate Coated Cereal/Cookie Bites or Cream Puffs, 2.3 Oz &ndash; <b>$2.79</b></li><li>Chocolate Cookie Pops (candy counter) &ndash; <b>$12.99</b> lb</li><li>Gelo Fruit Juice Gelees or Zazzer's Soft &amp; Fruity Double Flavored Toffee, 12.34-14 Oz &ndash; <b>$4.49</b></li><li>Pardes Viennese Crunch (candy counter) &ndash; <b>$11.99</b> lb</li><li>Paskesz Fun Size Fruit Snacks, 22 Pack &ndash; <b>$5.49</b></li><li>Paskesz Mini Encore, 0.70 Oz &ndash; <b>$0.40</b> 10 for $4.00</li><li>Paskesz Sour Sticks, All Varieties, 1.75 Oz &ndash; <b>$0.79</b></li><li>Strauss Mocha Krembo, 8 Pack &ndash; <b>$3.89</b></li></ul></div><div class="static-cat"><h3>Canned &amp; Jarred</h3><ul><li>Gefen Applesauce Pouches, 4 Pack &ndash; <b>$3.49</b></li><li>Gefen Dill Gherkins, 24.3 Oz &ndash; <b>$2.49</b></li><li>Gefen Olives, Sliced or Pitted, 16-18.5 Oz &ndash; <b>$5.49</b></li><li>Golden Taste Sour Pickles, Original or Half Sour, Family Size, 48 Oz &ndash; <b>$3.99</b></li><li>Unger's Mushrooms, Stems &amp; Pieces, 8 Oz &ndash; <b>$1.67</b> 3 for $5.00</li></ul></div><div class="static-cat"><h3>Cheese</h3><ul><li>Ha'olam American Cheese, 3 Lb, 108 Slices &ndash; <b>$12.99</b></li><li>Ha'olam Fancy Shredded Cheddar Mozzarella, 8 Oz &ndash; <b>$3.29</b></li></ul></div><div class="static-cat"><h3>Chicken</h3><ul><li>Chicken Drumsticks, Family Pack (Madison &amp; Jackson only) &ndash; <b>$2.79</b> lb</li><li>Chicken Thighs, Family Pack (Madison &amp; Jackson only) &ndash; <b>$2.39</b> lb</li><li>Seasoned Honey Mustard Chicken Legs &ndash; <b>$4.49</b> lb</li><li>Seasoned Honey Mustard Half Spatchcock Chicken &ndash; <b>$4.99</b> lb</li><li>Untrimmed Chicken Cutlets, Family Pack (Madison &amp; Jackson only) &ndash; <b>$5.99</b> lb</li><li>Weissmandl Chicken Legs, Super Family Pack &ndash; <b>$2.79</b> lb</li><li>Wing-On Chicken Breast &ndash; <b>$2.99</b> lb</li></ul></div><div class="static-cat"><h3>Chips &amp; Snacks</h3><ul><li>Lay's Potato Chips, Made with Avocado Oil, All Varieties, 1.8 Oz &ndash; <b>$0.99</b></li><li>Lieber's Dashers or Hot Sauce Chips, 0.75 Oz &ndash; <b>$0.30</b> 10 for $3.00</li><li>Poptime Popcorn, All Varieties, 0.63 Oz &ndash; <b>$0.60</b> 10 for $6.00</li><li>Sizgit Corn Puffs, 0.5 Oz &ndash; <b>$0.60</b> 5 for $3.00</li></ul></div><div class="static-cat"><h3>Cookies &amp; Crackers</h3><ul><li>Kedem Whole Wheat Crackers, All Varieties, 8.8 Oz &ndash; <b>$2.19</b></li><li>Manamit Wafers, Family Pack, 40 Pack &ndash; <b>$5.49</b></li><li>Shibolim Whole Wheat Crisp Snax, 6 Oz &ndash; <b>$1.79</b></li><li>Shwartz Duplex Cookies, 25 Oz &ndash; <b>$3.79</b></li><li>Streit's Whole Wheat Matzo, Lightly Salted or Everything, 11 Oz &ndash; <b>$2.99</b></li></ul></div><div class="static-cat"><h3>Dairy</h3><ul><li>Gevina Greek Yogurt, All Varieties, 5.3 Oz &ndash; <b>$0.99</b></li><li>Mehadrin Puddings, 4 Pack &ndash; <b>$3.79</b></li><li>Norman's Greek Pro Yogurts, 5.3 Oz &ndash; <b>$1.25</b> 4 for $5.00</li></ul></div><div class="static-cat"><h3>Deli &amp; Franks</h3><ul><li>Meal Mart Dinner Franks, 14 Oz &ndash; <b>$5.99</b></li><li>Meal Mart Premium Pastrami, 6 Oz &ndash; <b>$5.49</b></li><li>Meal Mart Sliced Salami or Bologna, 6 Oz &ndash; <b>$3.99</b></li><li>Solomon's Beef Franks, 40 Oz &ndash; <b>$16.99</b></li><li>Solomon's Corned Beef, All Varieties, 6 Oz &ndash; <b>$5.99</b></li><li>Tirat Z'vi Sliced Turkey, Assorted, 5 Oz &ndash; <b>$2.29</b></li></ul></div><div class="static-cat"><h3>Dips, Salads &amp; Sides</h3><ul><li>Heimishe Babaganoush (take-out) &ndash; <b>$2.49</b></li><li>Holy Hummus, All Varieties, 10 Oz &ndash; <b>$2.89</b></li><li>Schwartz Caper Dip, Pre-Packaged &ndash; <b>$2.99</b> each</li><li>Schwartz Health Salad, 12 Oz &ndash; <b>$2.99</b> each</li><li>Schwartz Jalapeno Dip, Pre-Packaged &ndash; <b>$3.99</b> each</li><li>Schwartz Red Potato Salad &ndash; <b>$3.99</b> lb</li><li>Sonny &amp; Joe's Dips or Salads, 7 Oz &ndash; <b>$2.79</b></li></ul></div><div class="static-cat"><h3>Fish</h3><ul><li>6 Roll Vegetable Sushi Platter, Shabbos Special, Friday Only &ndash; <b>$43.95</b></li><li>Breaded Tilapia Fish Nuggets (Madison only) &ndash; <b>$8.49</b> lb</li><li>Ossie's 8 Oz Lox (Seagull &amp; Jackson) &ndash; <b>$13.99</b> each</li><li>Ossie's Cured Salmon Plates (Seagull &amp; Jackson) &ndash; <b>$17.99</b> each</li><li>Ossie's Herring (Seagull &amp; Jackson) &ndash; <b>$5.99</b> each</li><li>Ossie's Tilapia, Family Pack (Seagull &amp; Jackson) &ndash; <b>$7.99</b> lb</li><li>Salmon Fillet, Family Pack (Madison only) &ndash; <b>$11.99</b> lb</li><li>Spicy Tuna Roll (sushi) &ndash; <b>$8.95</b></li><li>Sweet Potato Roll (sushi) &ndash; <b>$7.45</b></li><li>Tilapia, Family Pack (Madison only) &ndash; <b>$6.99</b> lb</li><li>Turbot Fillet (Madison only) &ndash; <b>$18.99</b> lb</li><li>Yummy Roll (sushi) &ndash; <b>$15.45</b></li></ul></div><div class="static-cat"><h3>Frozen</h3><ul><li>B'gan Breaded Cauliflower, 24 Oz &ndash; <b>$7.49</b></li><li>Beleaves Broccoli Florets, 24 Oz &ndash; <b>$4.99</b></li><li>Beleaves Frozen Sliced Kiwi, 17.64 Oz &ndash; <b>$3.49</b></li><li>Broadway J2 Falafel Balls, 12 Oz &ndash; <b>$3.49</b></li><li>Frankel's Cheese or Potato Blintzes, 12 Oz &ndash; <b>$3.99</b></li><li>Golden Flow Mixed Vegetables, 16 Oz &ndash; <b>$1.79</b></li><li>KJ Chicken Nuggets, 32 Oz &ndash; <b>$10.99</b></li><li>Kosherific Fish Sticks, 25 Oz &ndash; <b>$5.79</b></li><li>Macabee Pizza Bagels, 6 Pack &ndash; <b>$2.99</b></li><li>Meal Mart Potato Knishes, 48 Oz &ndash; <b>$8.49</b></li><li>Tuscanini Thin Crust Pizza, 8.3 Oz &ndash; <b>$2.79</b></li><li>Ungar's Gefilte Fish, 20 Oz &ndash; <b>$5.99</b></li><li>Yerek Butternut Squash, 16 Oz &ndash; <b>$1.67</b> 3 for $5.00</li></ul></div><div class="static-cat"><h3>Health &amp; Beauty</h3><ul><li>Similac Lamehadrin, 24.7 Oz &ndash; <b>$9.99</b></li></ul></div><div class="static-cat"><h3>Household</h3><ul><li>Ambiance Floral Arrangements (starting at) &ndash; <b>$24.99</b></li><li>Ambiance Floral Bouquets (starting at) &ndash; <b>$14.99</b></li></ul></div><div class="static-cat"><h3>Ice Cream &amp; Frozen Treats</h3><ul><li>Klein's Twinny Pops, 8 Pack &ndash; <b>$4.49</b></li></ul></div><div class="static-cat"><h3>Pantry</h3><ul><li>Gefen Canola Spray, 14 Oz &ndash; <b>$3.49</b></li><li>Gefen Corn Flake Crumbs, 12 Oz &ndash; <b>$2.59</b></li><li>Lieber's Bread or Panko Crumbs, All Varieties, 8-15 Oz &ndash; <b>$1.79</b></li><li>Quality Choice Whole Wheat Croutons, Caesar or Onion Garlic, 15 Oz &ndash; <b>$5.49</b></li><li>Simply Lev Canola Oil, 96 Oz &ndash; <b>$6.79</b></li></ul></div><div class="static-cat"><h3>Paper &amp; Plastic</h3><ul><li>Cuisine 12 Oz Soup Bowls, 100 Pack &ndash; <b>$1.59</b></li></ul></div><div class="static-cat"><h3>Pasta, Rice &amp; Grains</h3><ul><li>Gefen Pasta, Except Spaghetti, Angel Hair or Orzo, 16 Oz &ndash; <b>$1.20</b> 5 for $6.00</li><li>Near East Rice Pilaf or Couscous, Garlic Herb or Spanish Rice, Roasted Garlic in Olive Oil Couscous, 6.8-6.75 Oz &ndash; <b>$1.67</b> 3 for $5.00</li><li>Simply Lev Barley, 16 Oz &ndash; <b>$0.79</b></li><li>Simply Lev Chulent Mix or Navy Beans, 16 Oz &ndash; <b>$0.89</b></li></ul></div><div class="static-cat"><h3>Prepared Foods</h3><ul><li>6 Pieces Matzo Balls (take-out) &ndash; <b>$5.99</b></li><li>Bread &amp; Butter Hot Latte, All Flavors (Madison only) &ndash; <b>$3.99</b></li><li>Chicken, 1 Main Dish + 2 Side Dishes (Tuesday 12-6 PM, max 6 per person) &ndash; <b>$8.99</b> each</li><li>Cholent Combo (Thursday &amp; Friday only, from the hot table) &ndash; <b>$9.99</b></li><li>Fish, 1 Main Dish + 2 Side Dishes (Tuesday 12-6 PM, max 6 per person) &ndash; <b>$11.99</b> each</li><li>Green Bowl Grab N Go Lemon Zest Garden with Salmon (Jackson only) &ndash; <b>$14.99</b></li><li>Green Bowl Grab N Go Yogurt Cup with Fruit (Jackson only) &ndash; <b>$4.49</b></li><li>Green Bowl Scrambled Egg Sandwich (Jackson only) &ndash; <b>$4.49</b></li></ul></div><div class="static-cat"><h3>Produce</h3><ul><li>Bag Clementines &ndash; <b>$4.49</b> each</li><li>Fancy Eggplant &ndash; <b>$0.99</b> lb</li><li>Green Squash &ndash; <b>$0.89</b> lb</li><li>Macintosh Apples &ndash; <b>$0.89</b> lb</li><li>Mini Peeled Carrots, 1 Lb Bag &ndash; <b>$1.50</b> 2 for $3.00</li><li>Navel Oranges &ndash; <b>$0.33</b> 6 for $2.00</li></ul></div><div class="static-cat"><h3>Sauces &amp; Condiments</h3><ul><li>Achdut Tahini, 16 Oz &ndash; <b>$3.49</b></li><li>Gefen Spicy Brown or Deli Mustard, 12 Oz &ndash; <b>$1.29</b></li><li>Gefen Sweet &amp; Sour Duck Sauce, 40 Oz &ndash; <b>$3.79</b></li><li>Gefen Yellow Mustard, 16 Oz &ndash; <b>$0.99</b></li><li>Glick's Classic Marinara or Pizza Sauce, Large Size, 24 Oz &ndash; <b>$1.50</b> 2 for $3.00</li><li>Glick's Ketchup, Family Size, 64 Oz &ndash; <b>$2.99</b></li><li>Lieber's Smooth Peanut Butter, 18 Oz &ndash; <b>$2.49</b></li><li>Lieber's Sweet &amp; Sour Duck Sauce, 28 Oz &ndash; <b>$2.79</b></li><li>Unger's Mayo, Original or Light, 30 Oz &ndash; <b>$3.89</b></li></ul></div></div></div>
 <div class="empty" id="empty" style="display:none;">No deals match your search/filters.</div>
+<button type="button" class="to-top" id="toTop" aria-label="Back to top" hidden>&uarr; Top</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </div>
 
@@ -990,7 +1081,7 @@ function reportProblem(deal, btn, reason) {
   const idleTitle = isPrice
     ? "Report a wrong price for this item"
     : "Report the wrong category for this item";
-  const idleIcon = isPrice ? "\u26A0" : "\u{1F3F7}\uFE0F";
+  const idleIcon = isPrice ? "Price" : "Section";
 
   if (btn.dataset.state !== "confirm") {
     btn.dataset.state = "confirm";
@@ -1038,7 +1129,7 @@ function reportProblem(deal, btn, reason) {
   const mailWin = window.open("", "_blank");
 
   function markDone() {
-    btn.innerHTML = "\u2713";
+    btn.innerHTML = "Thanks \u2713";
     btn.classList.add("reported");
   }
   function fallbackToEmail() {
@@ -1242,6 +1333,19 @@ function render() {
   grid.innerHTML = "";
   countEl.textContent = filtered.length + " of " + DEALS.length + " deals";
   emptyEl.style.display = filtered.length ? "none" : "block";
+  if (!filtered.length) {
+    emptyEl.innerHTML = !DEALS.length
+      ? "No sale is posted online for this store right now. New flyers usually come out midweek, so check back soon."
+      : 'No deals match your search or filters. <button type="button" class="clear-btn" id="clearFilters">Clear search and filters</button>';
+    const cb = document.getElementById("clearFilters");
+    if (cb) cb.addEventListener("click", () => {
+      searchInput.value = ""; const t = document.getElementById("tbSearch"); if (t) t.value = "";
+      if (storeSelect) storeSelect.value = "";
+      activeCategory = "";
+      document.querySelectorAll("#categoryPills .pill").forEach(p => p.classList.toggle("active", !p.dataset.cat));
+      render();
+    });
+  }
   // Dec 25 audit: drawing all 2,600+ cards at once made phones slow, so
   // cards are drawn 60 at a time; "Show more" (and scrolling near the end)
   // draws the next 60.
@@ -1292,6 +1396,15 @@ function drawCard(d) {
     const storeTag = false ? `<div class="store-tag"><span class="sdot" style="background:${STORE_COLORS[d.store_slug] || '#64748B'}"></span>${d.store}</div>` : "";
     const kosherFlag = d.kosher_flag ? `<div class="kosher-flag">⚠️ ${escapeHtml(d.kosher_flag)}</div>` : "";
     const already = isInList(d.id);
+    let endLine = "";
+    if (d.date_valid_to) {
+      const today = todayISOString();
+      const e = new Date(d.date_valid_to + "T12:00:00");
+      const label = e.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+      endLine = d.date_valid_to === today
+        ? `<div class="ends ends-today">Ends today</div>`
+        : `<div class="ends">Ends ${label}</div>`;
+    }
     card.innerHTML = `
       <div class="icon-row">
         <span class="icon-badge">${ICONS[d.category] || "🛒"}</span>
@@ -1307,16 +1420,23 @@ function drawCard(d) {
       </div>
       ${saveLine}
       ${unitNote}
+      ${endLine}
       <div class="card-actions">
-        <button class="add-btn ${already ? 'added' : ''}" data-id="${d.id}">${already ? '\u2713 Added' : '+ Add'}</button>
-        <button type="button" class="report-btn" title="Report a wrong price for this item">\u26A0</button>
-        <button type="button" class="report-btn report-cat-btn" title="Report the wrong category for this item">\u{1F3F7}\uFE0F</button>
+        <button class="add-btn ${already ? 'added' : ''}" data-id="${d.id}" aria-label="Add ${escapeHtml(niceName(d.item_name))} to shopping list">${already ? '\u2713 Added' : '+ Add to list'}</button>
+      </div>
+      <div class="report-row">Wrong?
+        <button type="button" class="report-btn" title="Report a wrong price for this item">Price</button>
+        <button type="button" class="report-btn report-cat-btn" title="Report the wrong section for this item">Section</button>
       </div>
     `;
     card.querySelector(".add-btn").addEventListener("click", function() {
       const added = toggleListItem(d);
       this.classList.toggle("added", added);
-      this.textContent = added ? "\u2713 Added" : "+ Add";
+      this.textContent = added ? "\u2713 Added" : "+ Add to list";
+      if (added) {
+        const n = (typeof getList === "function") ? getList().length : 0;
+        showToast(n > 1 ? `Added. ${n} items on your list: tap Shopping List to compare stores.` : "Added to your shopping list.");
+      }
     });
     card.querySelector(".report-btn").addEventListener("click", function() {
       reportProblem(d, this, "price");
@@ -1379,6 +1499,34 @@ fetch("deals.json")
   });
 
 searchInput.addEventListener("input", render);
+// Design pass (Dec 25): a second search box lives in the sticky filter bar,
+// so search stays in reach while scrolling the deals. The two boxes mirror
+// each other.
+(function() {
+  const tb = document.getElementById("tbSearch");
+  if (tb) {
+    tb.addEventListener("input", () => { searchInput.value = tb.value; render(); });
+    searchInput.addEventListener("input", () => { if (tb.value !== searchInput.value) tb.value = searchInput.value; });
+  }
+  const top = document.getElementById("toTop");
+  if (top) {
+    window.addEventListener("scroll", () => { top.hidden = window.scrollY < 1400; }, { passive: true });
+    top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+})();
+(function() {
+  const si = document.getElementById("store-info");
+  if (si && si.tagName === "DETAILS") {
+    if (window.innerWidth > 720) si.open = true;
+    document.querySelectorAll('a.si-jump[href="#store-info"]').forEach(a => a.addEventListener("click", () => { si.open = true; }));
+  }
+})();
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600);
+}
 if (storeSelect) storeSelect.addEventListener("change", render);
 if (sortSelect) sortSelect.addEventListener("change", render);
 
