@@ -2962,7 +2962,7 @@ def build_add_business_page(stores):
     entry is checked against the business's own site before it's listed.
     Spam guard: Web3Forms' hidden 'botcheck' box plus a too-fast check."""
     data = _dir_data()
-    opts = "".join(f'<option>{_esc(c["name"])}</option>' for c in data["categories"]) + "<option>Butcher</option><option>Grocery</option><option>Other</option>"
+    opts = "".join(f'<option>{_esc(c["name"])}</option>' for c in data["categories"]) + "<option>Butcher</option><option>Grocery</option><option>Catering</option><option>Other</option>"
     key = WEB3FORMS_ACCESS_KEY
     form = f"""<style>
 .ab-form label{{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}}
@@ -3068,7 +3068,7 @@ def directory_pages(stores):
             f"{len(xs)} places &middot; checked {friendly_date(max(x['checked_d'] for x in xs))}", body)))
     # directory home with a simple search box
     allc = sorted(data["listings"], key=lambda x: (x["cat"], x["name"].lower()))
-    body = (DIR_CSS + f'<p class="sec-intro">Kosher places in {TOWN}, NJ: pizza, bakeries and bagels, takeout and restaurants, sushi and fish, and the kosher supermarkets, '
+    body = (DIR_CSS + f'<p class="sec-intro">Kosher places in {TOWN}, NJ: pizza, bakeries and bagels, takeout and restaurants, sushi and fish, wine and liquor stores, and the kosher supermarkets, '
             f'with address, tap-to-call phone and hours. Details come from each business\'s own website or online-ordering page. '
             f'More kinds of places are coming.</p>' + cat_links
             + '<label for="dirq" class="dir-line">Search the directory</label><br><input id="dirq" type="search" placeholder="Try pizza, sushi, River Ave" autocomplete="off">'
@@ -3078,8 +3078,8 @@ def directory_pages(stores):
 q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),k=0;cs.forEach(function(c){var m=!v||c.dataset.q.indexOf(v)>-1;c.hidden=!m;if(m)k++;});n.hidden=k>0;});})();</script>"""
             + store_links_box(stores))
     pages.append((DIRECTORY_PATH, simple_page(
-        stores, f"{TOWN} Kosher Directory: Pizza, Bakeries, Takeout & More",
-        f"Kosher pizza, bakeries, takeout, sushi, fish and supermarkets in {TOWN}, NJ: address, phone and hours, "
+        stores, f"{TOWN} Kosher Directory: Pizza, Takeout, Wine & More",
+        f"Kosher pizza, bakeries, takeout, sushi, fish, wine stores and supermarkets in {TOWN}, NJ: address, phone and hours, "
         f"from each business's own site.",
         DIRECTORY_PATH, f"{TOWN} kosher directory",
         f"{len(allc)} places plus the kosher supermarkets &middot; updated {friendly_date(UPDATED_ON)}", body)))

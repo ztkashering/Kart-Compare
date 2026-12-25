@@ -32,6 +32,14 @@
    "path": "lakewood-kosher-sushi-and-fish/",
    "icon": "🍣",
    "title": "Kosher Sushi & Fish in Lakewood NJ: Hours & Phone"
+  },
+  {
+   "key": "wine",
+   "name": "Wine & Liquor",
+   "plural": "Kosher wine and liquor stores",
+   "path": "lakewood-kosher-wine-stores/",
+   "icon": "🍷",
+   "title": "Kosher Wine & Liquor Stores in Lakewood NJ: Hours & Phone"
   }
  ],
  "listings": [
@@ -453,6 +461,55 @@
        "Closed"
       ]
      ]
+    }
+   ]
+  },
+  {
+   "slug": "kossot-wine-and-liquor-lakewood",
+   "name": "Kossot Wine & Liquor",
+   "cat": "wine",
+   "ld": "LiquorStore",
+   "checked": "2026-12-25",
+   "source": "Kossot's online ordering site",
+   "source_kind": "its own online ordering page",
+   "locations": [
+    {
+     "address": "605 E County Line Rd, Lakewood, NJ 08701",
+     "phone": "(732) 858-9463",
+     "hours": [
+      [
+       "Sunday",
+       "9 AM to 7:30 PM"
+      ],
+      [
+       "Mon to Wed",
+       "9 AM to 10 PM"
+      ],
+      [
+       "Thursday",
+       "9 AM to 11 PM"
+      ],
+      [
+       "Friday",
+       "Not fully listed on its site, call ahead"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "the-vineyard-lakewood",
+   "name": "The Vineyard (North)",
+   "cat": "wine",
+   "ld": "LiquorStore",
+   "checked": "2026-12-25",
+   "source": "vineyardkosherwine.com",
+   "source_kind": "its own website",
+   "locations": [
+    {
+     "address": "1700 Madison Ave, Lakewood, NJ 08701",
+     "phone": "(732) 886-5900",
+     "hours": []
     }
    ]
   }
