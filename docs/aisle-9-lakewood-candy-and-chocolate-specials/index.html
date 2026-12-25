@@ -5,6 +5,8 @@
 <base href="../">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1D3FEB">
 <title>Aisle 9 Lakewood Candy & Chocolate Specials This Week</title>
 <meta name="description" content="Aisle 9 Lakewood, NJ candy & chocolate specials this week: 37 sale prices, with store hours and phone. Kosher only, updated every week.">
 <link rel="canonical" href="https://ztkashering.github.io/Kart-Compare/aisle-9-lakewood-candy-and-chocolate-specials/">
@@ -576,6 +578,90 @@ a { color: inherit; }
   .card .add-btn { padding: 9px 6px; font-size: 12.5px; }
   .section-title { margin-top: 26px; font-size: 17px; }
 }
+
+/* ============================================================
+   Design pass (Dec 25, 2026): search that stays in reach, a home
+   page that gets to the deals faster, clearer deal cards, bigger
+   tap targets, and folded store and directory details.
+   ============================================================ */
+.toolbar { top: 0; padding: 10px 0; box-shadow: 0 6px 12px -10px rgba(17,24,39,0.25); }
+.tb-search {
+  flex: 1 1 100%; display: flex; align-items: center; gap: 8px; background: #fff;
+  border: 1.5px solid var(--border); border-radius: 12px; padding: 0 12px; color: var(--muted);
+}
+.tb-search:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-light); }
+.tb-search input { flex: 1; border: none; outline: none; font-size: 16px; padding: 11px 0; background: transparent; color: var(--text); font-family: inherit; min-width: 0; }
+.toolbar select { min-height: 42px; font-size: 14px; }
+.pill { min-height: 38px; }
+.count { padding: 10px 0 0; font-weight: 600; }
+.grid { scroll-margin-top: 170px; }
+.card .ends { font-size: 12px; font-weight: 600; color: var(--muted); }
+.card .ends-today { color: #A16207; }
+.card .add-btn { min-height: 42px; }
+.report-row { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.card .report-row .report-btn {
+  width: auto; min-height: 30px; padding: 0 10px; font-size: 11.5px; font-weight: 600;
+  background: rgba(255,255,255,0.6); color: var(--muted);
+}
+.card .report-row .report-btn.reported { background: var(--success-light); color: var(--success); }
+.empty .clear-btn {
+  display: block; margin: 14px auto 0; background: var(--brand); color: #fff; border: none;
+  border-radius: 999px; padding: 11px 18px; font-weight: 700; font-family: inherit; font-size: 14px; cursor: pointer;
+}
+.to-top {
+  position: fixed; left: 14px; bottom: 16px; z-index: 40; border: none; border-radius: 999px;
+  background: #fff; color: var(--brand); font-weight: 800; font-family: inherit; font-size: 13px;
+  padding: 11px 16px; box-shadow: 0 6px 18px rgba(17,24,39,0.18); cursor: pointer;
+}
+.to-top[hidden] { display: none; }
+.toast {
+  position: fixed; left: 50%; bottom: 76px; transform: translate(-50%, 20px); z-index: 60;
+  background: #111827; color: #fff; padding: 11px 16px; border-radius: 12px; font-size: 13.5px;
+  font-weight: 600; max-width: calc(100vw - 28px); opacity: 0; pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.shopping-list-toggle { min-height: 46px; }
+.si-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.si-quick a {
+  text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 999px; padding: 10px 16px;
+  border: 1.5px solid var(--brand); color: var(--brand); background: #fff;
+}
+.si-quick a.si-call { background: var(--brand); color: #fff; }
+.store-info-d { margin: 12px 0 0; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; }
+.store-info-d > summary {
+  cursor: pointer; list-style: none; padding: 14px 16px; font-weight: 700; font-size: 15px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.store-info-d > summary::-webkit-details-marker { display: none; }
+.store-info-d > summary::after { content: "Show"; font-size: 12.5px; color: var(--brand); font-weight: 700; }
+.store-info-d[open] > summary::after { content: "Hide"; }
+.store-info-d .store-info { margin: 0; border: none; box-shadow: none; padding-top: 0; }
+.guide-row a { min-height: 40px; display: inline-flex; align-items: center; }
+.idle-stores { line-height: 1.6; }
+@media (max-width: 720px) {
+  .hero { padding: 20px 14px 22px; }
+  .hero h1 { font-size: 23px; line-height: 1.2; }
+  .hero-cta { margin-top: 14px; }
+  .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .store-card { padding: 11px 12px; gap: 4px; border-radius: 12px; }
+  .store-card .head { gap: 8px; }
+  .store-card .avatar { width: 30px; height: 30px; font-size: 12px; border-radius: 8px; flex-shrink: 0; }
+  .store-card h3 { font-size: 14px; line-height: 1.2; }
+  .store-card .n { font-size: 12.5px; }
+  .store-card .d { font-size: 11.5px; line-height: 1.3; }
+  .cat-tiles {
+    grid-template-columns: none; grid-auto-flow: column; grid-template-rows: repeat(2, auto);
+    grid-auto-columns: 40%; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity;
+  }
+  .cat-tile { scroll-snap-align: start; }
+  .toolbar { padding: 8px 0; }
+  .toolbar-inner { gap: 6px; }
+  .grid { scroll-margin-top: 160px; }
+  .card { gap: 7px; }
+  .card .add-btn { font-size: 13px; }
+  .to-top { bottom: 14px; padding: 10px 14px; }
+}
 </style>
 
 <style>
@@ -627,7 +713,9 @@ a { color: inherit; }
 </div>
 <div class="sec-body">
 <p class="sec-intro">This week's candy & chocolate specials at Aisle 9 in Lakewood, NJ: 37 sale prices, Wed, Dec 23 – Tue, Dec 29, cheapest first. Prices come from the store's own flyer or site. The Weekly Specials is not Aisle 9 and is not run by the store.</p><div class="store-block"><h2><a href="aisle-9-lakewood-weekly-specials/">All Aisle 9 specials this week</a></h2><ul class="deal-list"><li data-end="2026-12-29">Lieber's Cotton Candy, 0.8 Oz &ndash; <b>$0.60</b> <span class="u">5 for $3.00</span> <s>was $0.99</s> <span class="pct">39% off</span></li><li data-end="2026-12-29">Zees Kite Twizzlers Cherry Nibs, 2.25 Oz &ndash; <b>$0.67</b> <span class="u">6 for $4.00</span> <s>was $0.99</s> <span class="pct">32% off</span></li><li data-end="2026-12-29">Kidsmania Lollipop Projector Laser Pop, 0.71 Oz &ndash; <b>$1.50</b> <span class="u">2 for $3.00</span> <s>was $1.89</s> <span class="pct">21% off</span></li><li data-end="2026-12-29">Kidsmania Gumball Dispenser Keychain, 1 Pc &ndash; <b>$1.67</b> <span class="u">3 for $5.00</span> <s>was $1.99</s> <span class="pct">16% off</span></li><li data-end="2026-12-29">Kidsmania Sports Ball Dispenser, 1.41 Oz &ndash; <b>$1.67</b> <span class="u">3 for $5.00</span> <s>was $1.99</s> <span class="pct">16% off</span></li><li data-end="2026-12-29">Quick Blast Candy &ndash; <b>$1.67</b> <span class="u">3 for $5.00</span> <s>was $1.99</s> <span class="pct">16% off</span></li><li data-end="2026-12-29">Betty Crocker Fruit Gushers Tropical Fruit Flavored Snacks, 4.25 Oz &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $3.29</s> <span class="pct">24% off</span></li><li data-end="2026-12-29">Fruit Gushers Gushers Mini Bg, 5.4 Ct &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $3.29</s> <span class="pct">24% off</span></li><li data-end="2026-12-29">Gushers Watermelon &amp; Sour Apple Fruit Flavored Snacks 12 Ct, 4.25 Oz &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $3.29</s> <span class="pct">24% off</span></li><li data-end="2026-12-29">Jolly Rancher Ropes Blue Raspberry + Cherry Candy, 10 Oz &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $4.99</s> <span class="pct">50% off</span></li><li data-end="2026-12-29">Klik Choco Chip, 2.64 Oz &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $3.19</s> <span class="pct">22% off</span></li><li data-end="2026-12-29">Klik Cookies, 2.64 Oz &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $3.19</s> <span class="pct">22% off</span></li><li data-end="2026-12-29">Klik Cornflakes, 2.64 Oz &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $3.19</s> <span class="pct">22% off</span></li><li data-end="2026-12-29">Klik Kariot Pillows, 2.6 Oz &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $3.19</s> <span class="pct">22% off</span></li><li data-end="2026-12-29">Klik Malt Balls, 2.64 Oz &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $3.19</s> <span class="pct">22% off</span></li><li data-end="2026-12-29">Klik Vanilla &amp; Fudge Chocolate Balls, 2.64 Oz &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $3.19</s> <span class="pct">22% off</span></li><li data-end="2026-12-29">Paskesz Klik Chocolate Party Mix, 2.64 Oz &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $3.19</s> <span class="pct">22% off</span></li><li data-end="2026-12-29">Twizzlers Berry Pull &amp; Peel, 2 Oz &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $2.79</s> <span class="pct">10% off</span></li><li data-end="2026-12-29">Twizzlers Bites, 5 Oz &ndash; <b>$2.50</b> <span class="u">2 for $5.00</span> <s>was $4.19</s> <span class="pct">40% off</span></li><li data-end="2026-12-29">Tovers Candy, 7.75 Oz &ndash; <b>$2.99</b> <s>was $4.99</s> <span class="pct">40% off</span></li><li data-end="2026-12-29">Y&amp;S Twizzlers Twists Rainbow, 12.4 Oz &ndash; <b>$2.99</b> <span class="u">each</span> <s>was $4.99</s> <span class="pct">40% off</span></li><li data-end="2026-12-29">Pull 'N Peel Cherry, 14 Oz &ndash; <b>$3.00</b> <span class="u">2 for $6.00</span> <s>was $4.79</s> <span class="pct">37% off</span></li><li data-end="2026-12-29">Romema Praline Filled Milk Chocolate Bar, 3 Oz &ndash; <b>$3.00</b> <span class="u">2 for $6.00</span> <s>was $3.79</s> <span class="pct">21% off</span></li><li data-end="2026-12-29">Romema Rich &amp; Classic Dark Chocolate Bar, 2.82 Oz &ndash; <b>$3.00</b> <span class="u">2 for $6.00</span> <s>was $3.79</s> <span class="pct">21% off</span></li><li data-end="2026-12-29">Romema Rich &amp; Classic Milk Chocolate Bar, 3 Oz &ndash; <b>$3.00</b> <span class="u">2 for $6.00</span> <s>was $3.79</s> <span class="pct">21% off</span></li><li data-end="2026-12-29">Romema Smooth &amp; Buttery White Milk Chocolate Bar, 3 Oz &ndash; <b>$3.00</b> <span class="u">2 for $6.00</span> <s>was $3.79</s> <span class="pct">21% off</span></li><li data-end="2026-12-29">Twizzlers Bits Cherry, 16 Oz &ndash; <b>$3.00</b> <span class="u">2 for $6.00</span> <s>was $4.79</s> <span class="pct">37% off</span></li><li data-end="2026-12-29">Twizzlers Strawberry Twists &ndash; <b>$3.00</b> <span class="u">2 for $6.00</span> <s>was $4.79</s> <span class="pct">37% off</span></li><li data-end="2026-12-29">Fruit By The Foot Fruit Flavored Snacks, 12 Rolls, 9 Oz &ndash; <b>$5.99</b> <s>was $8.99</s> <span class="pct">33% off</span></li><li data-end="2026-12-29">Fruit Snacks Fun Size Fam Pk, 22 Pk &ndash; <b>$7.49</b> <s>was $8.39</s> <span class="pct">11% off</span></li><li data-end="2026-12-29">Paskesz Fruit Snacks Medley Fam Pk, 22 Ct &ndash; <b>$7.49</b> <s>was $8.39</s> <span class="pct">11% off</span></li><li data-end="2026-12-29">Fruit Riot Sour Mango Strawberry Peach Mix, 8 Oz &ndash; <b>$7.99</b> <s>was $8.49</s> <span class="pct">6% off</span></li><li data-end="2026-12-29">Oppenheimer Chewy Bites Fruit Snacks, 30 Pk, 6.88 Oz &ndash; <b>$7.99</b> <s>was $8.99</s> <span class="pct">11% off</span></li><li data-end="2026-12-29">Oppenheimer Zaza Tri Bala Candy Asst, 26.45 Oz &ndash; <b>$7.99</b> <s>was $10.49</s> <span class="pct">24% off</span></li><li data-end="2026-12-29">Zaza Tri Bala Crunchy Chewy Filled Candy, Raspberry Flavor, 26.45 Oz &ndash; <b>$7.99</b> <s>was $10.49</s> <span class="pct">24% off</span></li><li data-end="2026-12-29">Gushers Fruit Flavored Snacks Assorted Flavors 0.8 Oz, 20 Ct &ndash; <b>$8.99</b> <s>was $10.99</s> <span class="pct">18% off</span></li><li data-end="2026-12-29">Mini Pesek Zman Family Pack, 14.1 Oz &ndash; <b>$10.99</b> <s>was $14.99</s> <span class="pct">27% off</span></li></ul></div><div class="link-box"><h2>More Aisle 9 specials by section</h2><div class="link-row"><a href="aisle-9-lakewood-chips-and-snacks-specials/">🍿 Chips & Snacks</a><a href="aisle-9-lakewood-cookies-and-crackers-specials/">🍪 Cookies & Crackers</a><a href="aisle-9-lakewood-paper-and-plastic-specials/">🍽️ Paper & Plastic</a><a href="aisle-9-lakewood-weekly-specials/">All Aisle 9 specials</a></div></div><div class="link-box"><h2>Candy & Chocolate specials at other stores</h2><div class="link-row"><a href="lakewood-kosher-candy-and-chocolate-specials/">Compare candy & chocolate at every Lakewood store</a><a href="evergreen-lakewood-candy-and-chocolate-specials/">Evergreen</a><a href="foodex-lakewood-candy-and-chocolate-specials/">Foodex</a><a href="kosher-village-lakewood-candy-and-chocolate-specials/">Kosher Village</a><a href="kosher-west-lakewood-candy-and-chocolate-specials/">Kosher West</a><a href="moishas-howell-candy-and-chocolate-specials/">Moisha's (Howell)</a><a href="npgs-jackson-candy-and-chocolate-specials/">NPGS (Jackson prices)</a><a href="nutmeg-lakewood-candy-and-chocolate-specials/">Nutmeg</a><a href="seasons-lakewood-candy-and-chocolate-specials/">Seasons</a></div></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "GroceryStore", "name": "Aisle 9", "telephone": "+17325924545", "address": {"@type": "PostalAddress", "streetAddress": "951 Madison Ave", "addressLocality": "Lakewood", "addressRegion": "NJ", "postalCode": "08701", "addressCountry": "US"}}</script>
-    <section class="store-info" id="store-info">
+    <div class="si-quick"><a class="si-call" href="tel:+17325924545">Call (732) 592-4545</a><a class="si-jump" href="#store-info">Hours &amp; address</a><a class="si-jump" href="#grid">Jump to deals</a></div>
+    <details class="store-info-d" id="store-info"><summary>Store hours, phone and address</summary>
+    <section class="store-info">
       <h2>Aisle 9 Lakewood store info: hours, phone and address</h2>
       <div class="si-grid">
       <div class="si-loc">
@@ -641,7 +729,7 @@ a { color: inherit; }
       
       <p class="si-line"><strong>Sale week:</strong> Specials usually run Wednesday to Tuesday.</p>
       <p class="si-note">Hours and phone numbers come from aisle9market.com, checked Dec 22, 2026. Yom Tov and Erev Yom Tov hours change, so call the store before you go.</p>
-    </section>
+    </section></details>
 <style>
 .store-info{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:16px 18px;margin:14px 0}
 .store-info h2{font-size:1.15rem;margin:0 0 10px}
