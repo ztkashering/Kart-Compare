@@ -628,6 +628,7 @@ a { color: inherit; }
   width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--bg);
   font-size: 24px; line-height: 1; cursor: pointer; color: var(--text);
 }
+.compare-results:empty { display: none; }
 .sl-total { font-size: 13.5px; font-weight: 700; margin-top: 10px; }
 .shopping-list-panel .sl-remove { min-height: 32px; padding: 0 10px; }
 .sl-clear {
@@ -1363,6 +1364,10 @@ function render() {
   grid.innerHTML = "";
   countEl.textContent = filtered.length + " of " + DEALS.length + " deals";
   emptyEl.style.display = filtered.length ? "none" : "block";
+  if (!DEALS.length) {
+    const tb = document.querySelector(".toolbar"); if (tb) tb.style.display = "none";
+    countEl.style.display = "none";
+  }
   if (!filtered.length) {
     emptyEl.innerHTML = !DEALS.length
       ? "No sale is posted online for this store right now. New flyers usually come out midweek, so check back soon."
