@@ -401,7 +401,7 @@ a { color: inherit; }
   padding: 18px; overflow-y: auto; display: none; z-index: 46;
 }
 .shopping-list-panel.open { display: block; }
-.shopping-list-panel h3 { margin: 0 0 12px; font-size: 16px; font-weight: 800; }
+.shopping-list-panel h2, .shopping-list-panel h3 { margin: 0 0 12px; font-size: 16px; font-weight: 800; }
 .shopping-list-panel .sl-item {
   display: flex; justify-content: space-between; align-items: center;
   font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border);
@@ -715,7 +715,7 @@ a { color: inherit; }
     
 <div class="toolbar">
   <div class="toolbar-inner">
-    <select id="storeFilter"><option value="">All Stores</option></select>
+    <select id="storeFilter" aria-label="Filter by store"><option value="">All Stores</option></select>
     <select id="sortBy" aria-label="Sort deals">
       <option value="savings">Biggest savings first</option>
       <option value="price">Lowest price first</option>
@@ -725,7 +725,7 @@ a { color: inherit; }
   </div>
   <div class="count" id="count"></div>
 </div>
-<div class="grid" id="grid"></div>
+<div class="grid" id="grid"><noscript><p class="idle-stores">The full list needs JavaScript turned on. You can still see every store's specials on its own page: <a href="aisle-9-lakewood-weekly-specials/">Aisle 9</a>, <a href="evergreen-lakewood-weekly-specials/">Evergreen</a>, <a href="foodex-lakewood-weekly-specials/">Foodex</a>, <a href="gourmet-glatt-lakewood-weekly-specials/">Gourmet Glatt</a>, <a href="kosher-village-lakewood-weekly-specials/">Kosher Village</a>, <a href="kosher-west-lakewood-weekly-specials/">Kosher West</a>, <a href="moishas-howell-weekly-specials/">Moisha's (Howell)</a>, <a href="npgs-jackson-weekly-specials/">NPGS (Jackson prices)</a>, <a href="nutmeg-lakewood-weekly-specials/">Nutmeg</a>, <a href="seasons-lakewood-weekly-specials/">Seasons</a>.</p></noscript></div>
 <div class="empty" id="empty" style="display:none;">No deals match your search/filters.</div>
 
     <div class="after-grid">
@@ -775,10 +775,9 @@ a { color: inherit; }
     </div>
     
 <div class="roadmap-banner">
-  <strong>Coming next for The Weekly Specials:</strong> wine store deals alongside groceries, showing which wine
-  shops are nearest each grocery store on your list, plus a smarter search bar that understands what you
-  mean (not just keyword matches). The "Find cheapest store for this list" tool above is the first version
-  of the full cart-comparison feature.
+  <strong>Tip:</strong> tap <strong>+ Add</strong> on any deal to build a shopping list, then open
+  <strong>Shopping List</strong> and tap "Find cheapest store for this list" to see which store
+  has the most of those items on sale, and for how much.
 </div>
 
     <div class="community-card">
@@ -804,7 +803,7 @@ a { color: inherit; }
 
 <button class="shopping-list-toggle" onclick="toggleListPanel()">Shopping List (<span id="slCount">0</span>)</button>
 <div class="shopping-list-panel" id="slPanel">
-  <h3>My Shopping List</h3>
+  <h2>My Shopping List</h2>
   <div class="sl-body"></div>
   <button class="compare-btn" onclick="compareCheapestStores()">Find cheapest store for this list</button>
   <div class="compare-results" id="compareResults"></div>

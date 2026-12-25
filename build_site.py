@@ -1048,7 +1048,7 @@ a { color: inherit; }
   padding: 18px; overflow-y: auto; display: none; z-index: 46;
 }
 .shopping-list-panel.open { display: block; }
-.shopping-list-panel h3 { margin: 0 0 12px; font-size: 16px; font-weight: 800; }
+.shopping-list-panel h2, .shopping-list-panel h3 { margin: 0 0 12px; font-size: 16px; font-weight: 800; }
 .shopping-list-panel .sl-item {
   display: flex; justify-content: space-between; align-items: center;
   font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border);
@@ -1423,19 +1423,18 @@ document.addEventListener("DOMContentLoaded", renderShoppingListPanel);
 SHOPPING_LIST_HTML = """
 <button class="shopping-list-toggle" onclick="toggleListPanel()">Shopping List (<span id="slCount">0</span>)</button>
 <div class="shopping-list-panel" id="slPanel">
-  <h3>My Shopping List</h3>
+  <h2>My Shopping List</h2>
   <div class="sl-body"></div>
   <button class="compare-btn" onclick="compareCheapestStores()">Find cheapest store for this list</button>
   <div class="compare-results" id="compareResults"></div>
 </div>
 """
 
-ROADMAP_HTML = f"""
+ROADMAP_HTML = """
 <div class="roadmap-banner">
-  <strong>Coming next for {BRAND_NAME}:</strong> wine store deals alongside groceries, showing which wine
-  shops are nearest each grocery store on your list, plus a smarter search bar that understands what you
-  mean (not just keyword matches). The "Find cheapest store for this list" tool above is the first version
-  of the full cart-comparison feature.
+  <strong>Tip:</strong> tap <strong>+ Add</strong> on any deal to build a shopping list, then open
+  <strong>Shopping List</strong> and tap "Find cheapest store for this list" to see which store
+  has the most of those items on sale, and for how much.
 </div>
 """
 
@@ -4101,9 +4100,13 @@ def build_homepage(all_deals, stores):
         nav_right="Home",
         hero_section=hero,
         date_banner=banner,
-        store_filter='<select id="storeFilter"><option value="">All Stores</option></select>',
+        store_filter='<select id="storeFilter" aria-label="Filter by store"><option value="">All Stores</option></select>',
         extra_body=extra_body,
-        grid_static="",
+        grid_static=('<noscript><p class="idle-stores">The full list needs JavaScript turned on. '
+                     'You can still see every store\'s specials on its own page: '
+                     + ", ".join(f'<a href="{store_href(st["slug"])}">{st["name"]}</a>'
+                                 for st in stores if st["slug"] in ACTIVE_STORES)
+                     + '.</p></noscript>'),
         after_grid=after_grid,
         page_js=DATE_JS + HOME_JS,
         store_colors_json=json.dumps(STORE_COLORS),
