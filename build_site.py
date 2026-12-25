@@ -1446,6 +1446,7 @@ def footer_html(stores, current_slug=None, about_current=False):
     </div>
     <div class="footer-links footer-seo">
       <a href="lakewood-kosher-supermarkets/">Lakewood kosher supermarkets: hours and phone</a>
+      <a href="jackson-howell-nj-kosher-grocery-specials/">Jackson &amp; Howell kosher specials</a>
       {"".join(f'<a href="lakewood-kosher-{re.sub(r"[^a-z0-9]+", "-", c.lower().replace("&", "and")).strip("-")}-specials/">{c} specials</a>' for c in ICONS)}
     </div>
     <div class="fine-print">Prices and sale dates are pulled from each store's own site and updated regularly; they may change without notice. Always confirm at checkout. {BRAND_NAME} is an independent, unofficial project and is not affiliated with the stores listed.</div>
@@ -2339,7 +2340,7 @@ def build_store_page(store_slug, store_name, deals, stores):
     <div class="page-header">
       <div class="wrap">
         <h1>{store_name} weekly specials</h1>
-        <div class="sub">{TOWN_FULL} &middot; {len(deals)} current specials &middot; {date_note} &middot; <span class="muted-part">updated {friendly_date(UPDATED_ON)}</span></div>
+        <div class="sub">{seo_town(store_slug)}, {STATE} &middot; {len(deals)} current specials &middot; {date_note} &middot; <span class="muted-part">updated {friendly_date(UPDATED_ON)}</span></div>
       </div>
     </div>"""
     description = (
@@ -2780,7 +2781,7 @@ def build_hub_page(all_deals, stores):
                 detail += f'<p class="si-line"><strong>Kosher:</strong> {info["hechsher"]}</p>'
         blocks.append(f'<div class="hub-store"><h2><a href="{store_href(slug)}">{s["name"]}</a></h2>'
                       f'<p class="si-line">{sale} &middot; <a href="{store_href(slug)}">see the specials</a></p>{detail}</div>')
-    body = (f'<p class="sec-intro">The kosher supermarkets and grocery stores in {TOWN}, NJ (and Moisha\'s in Howell), '
+    body = (f'<p class="sec-intro">The kosher supermarkets and grocery stores in {TOWN}, NJ (plus Moisha\'s in Howell, and NPGS, whose online prices are from its Jackson store), '
             f'with this week\'s specials, address, phone number and hours for each. Hours and phone numbers come from '
             f'each store\'s own site; Yom Tov and Erev Yom Tov hours change, so call before you go. '
             f'{BRAND_NAME} is not a store and is not run by any of them.</p>'
@@ -2797,9 +2798,57 @@ def build_hub_page(all_deals, stores):
     )
 
 
+NEARBY_PATH = "jackson-howell-nj-kosher-grocery-specials/"
+
+
+def build_nearby_page(all_deals, stores):
+    """Kosher grocery specials in the towns next to Lakewood (Dec 25: people
+    search "kosher supermarket Jackson NJ" / "Howell"). Shows each store's
+    biggest savings and links to its full page, so it doesn't copy them."""
+    names = {s["slug"]: s["name"] for s in stores}
+    blocks = []
+    for slug in [s["slug"] for s in stores if seo_town(s["slug"]) != TOWN]:
+        sd = [d for d in all_deals if d["store_slug"] == slug]
+        if not sd:
+            continue
+        town = seo_town(slug)
+        def pct(d):
+            o = d.get("original_price") or 0
+            return (1 - d["sale_price"] / o) if o > d["sale_price"] else 0
+        top = sorted(sd, key=lambda d: (-pct(d), d["sale_price"]))[:20]
+        note = STORE_META.get(slug, {}).get("note", "")
+        blocks.append(f'''<div class="store-block"><h2><a href="{store_href(slug)}">{seo_name(slug, names[slug])} {town} weekly specials</a></h2>
+<div class="meta">{len(sd)} specials &middot; {date_span_text(sd)} &middot; <a href="{store_href(slug)}">see all {len(sd)}</a></div>
+<p class="si-note">{note}</p>
+<h3>Biggest savings this week</h3>{deal_items_html(top)}</div>''')
+    gg = STORE_INFO.get("gourmet-glatt", {})
+    gg_j = next((L for L in gg.get("locations", []) if L["name"] == "Jackson"), None)
+    extra = ""
+    if gg_j:
+        extra = (f'<div class="store-block"><h2><a href="{store_href("gourmet-glatt")}">Gourmet Glatt Jackson</a></h2>'
+                 f'<p class="si-line">{gg_j["address"]} &middot; {gg_j["phone"]}. Hours are on the '
+                 f'<a href="{store_href("gourmet-glatt")}">Gourmet Glatt page</a>, with the Lakewood flyer.</p></div>')
+    body = (f'<p class="sec-intro">Kosher grocery specials this week in the towns next to {TOWN}: Jackson and Howell, NJ. '
+            f'Each store below shows its biggest savings; tap the store for every special. Prices come from each '
+            f'store\'s own site or flyer. {BRAND_NAME} is not a store and is not run by any of them.</p>'
+            + "".join(blocks) + extra + store_links_box(stores) + all_category_links_box())
+    total = sum(1 for d in all_deals if seo_town(d["store_slug"]) != TOWN)
+    return simple_page(
+        stores,
+        "Jackson & Howell NJ Kosher Grocery Specials This Week",
+        f"Kosher grocery specials this week in Jackson and Howell, NJ: NPGS and Moisha\'s, {total} sale prices, "
+        f"biggest savings first. Updated every week.",
+        NEARBY_PATH,
+        "Kosher grocery specials in Jackson and Howell, NJ",
+        f"Near {TOWN} &middot; {total} specials &middot; updated {friendly_date(UPDATED_ON)}",
+        body,
+        noindex=not total,
+    )
+
+
 def extra_seo_pages(all_deals, stores):
     """(path, html) for every section page and the store list page."""
-    pages = [(HUB_PATH, build_hub_page(all_deals, stores))]
+    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores))]
     pages += [(category_href(c), build_category_page(c, all_deals, stores)) for c in CATEGORY_LIST]
     pages += [(store_section_href(sl, c), build_store_section_page(sl, c, all_deals, stores)) for sl, c in STORE_SECTION_PAGES]
     return pages
