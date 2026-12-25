@@ -1,0 +1,420 @@
+# NPGS — read from gonpgs.com/specials on Dec 25, 2026 (every special, scrolled to the end).
+# NPGS's own site says: online pricing is based on its JACKSON location and may not reflect pricing at its other stores.
+# name|||sale price|||regular price|||multi-buy text|||valid from|||valid to
+# The site shows only each special's END date, so 'valid from' is the day we read it.
+# Left out: 3 music CDs and books (not groceries).
+Aron's Mazurka|||5.99|||8.99||||||2026-12-25|||2027-01-09
+From the Ground Up Cauliflower Sea Salt Tortilla Chips|||2.99|||6.19||||||2026-12-25|||2027-01-16
+Beit Hashita Cucumbers in Brine Large 7-9|||2.09|||2.79||||||2026-12-25|||2027-01-02
+Ring Pops Candy 3 ct|||0.99|||1.69||||||2026-12-25|||2027-01-02
+From the Ground Up Cauliflower Nacho Tortilla Chips|||1.99|||6.19||||||2026-12-25|||2027-01-02
+Black Organic Square Bowls with Gold Rim 10 ct|||2.69|||4.35||||||2026-12-25|||2027-01-09
+Gold Rim Organic 8.5" Lunch Plates 10 ct|||2.89|||5.29||||||2026-12-25|||2027-01-09
+Gold Rim Organic 7.25" Salad Plates 10 ct|||1.99|||3.49||||||2026-12-25|||2027-01-09
+Simcha Collection 6" B&B Gold Stroke White Plates 10 ct|||1.89|||2.99||||||2026-12-25|||2027-01-09
+Simcha Collection Clear Square Soup Bowl 12 Oz 10 ct|||2.49|||4.59||||||2026-12-25|||2027-01-09
+Simcha Collection Clear Dessert Bowls 5 Oz 10 ct|||1.99|||2.79||||||2026-12-25|||2027-01-09
+Simcha Collection Clear Square Dinner Plate 10.75" 10 pack|||3.99|||7.39||||||2026-12-25|||2027-01-09
+Simcha Collection Clear Bread & Butter Plates 6.5" 10 pack|||1.99|||3.09||||||2026-12-25|||2027-01-09
+King Arthur Flour Gluten Free Pancake Mix|||2.99|||5.99||||||2026-12-25|||2026-12-26
+Orgain Organic Peanut Butter Protein Bar|||1.29|||2.39||||||2026-12-25|||2027-01-09
+Grain Brain Quick Rolled Oats|||2.99|||3.79||||||2026-12-25|||2026-12-26
+Gushers Fruit Flavor Snacks Family Pack Pouches 20 ct|||8.99|||10.99||||||2026-12-25|||2027-01-30
+Coca-Cola Coke Classic 2 Liter|||2.49|||2.99||||||2026-12-25|||2027-01-02
+Coca-Cola Sprite 2 Liter|||2.49|||2.99||||||2026-12-25|||2027-01-02
+Fresca Sugar Free Grapefruit Flavor Soda Bottle 2 Liter|||2.49|||2.99||||||2026-12-25|||2027-01-02
+Strauss Milk Chocolate Bar Filled w/ Cocoa Waffle & Vanilla Flavored Cream 1.3 oz|||1.69|||2.09||||||2026-12-25|||2027-01-02
+Paskesz Ooh! Chews Sour Fruit|||1.19|||1.65||||||2026-12-25|||2026-12-26
+66" x 160" Clear Plastic Table Covers 28 ct|||18.99|||23.99||||||2026-12-25|||2027-01-02
+NPGS Baguettes 2 ct|||2.59|||2.99||||||2026-12-25|||2026-12-26
+Popinsanity Sweet & Salty Artisanal Popcorn|||5.99|||7.79||||||2026-12-25|||2027-01-02
+Chasadim Canola Oil Baking Spray w/ Flour Easy Release 5 oz|||2.89|||3.19||||||2026-12-25|||2027-01-09
+Goodnezz Premium Dried Mango Snack Bites|||2.49|||4.19||||||2026-12-25|||2027-01-09
+Goodnezz Premium Dried Passion Snack Bites|||2.49|||4.19||||||2026-12-25|||2027-01-09
+Goodnezz Premium Dried Papaya Snack Bites|||2.49|||4.19||||||2026-12-25|||2027-01-09
+Gefen Original Granola 12 oz|||4.39|||5.59||||||2026-12-25|||2027-01-02
+Gefen Dark Chocolate Flavored Granola 12 oz|||4.39|||5.59||||||2026-12-25|||2027-01-02
+Gefen Cranberry & Pecan Flavored Granola 12 oz|||4.39|||5.59||||||2026-12-25|||2027-01-02
+Mr. Clean Meadow & Rain with Febreze 64 fl oz|||9.99|||11.59||||||2026-12-25|||2027-01-02
+Mashke Zero Peach Of Mind Iced Tea w/ Zero Sugar 64 oz|||3.49|||3.99||||||2026-12-25|||2027-01-09
+Mashke Lemon Chill Iced Tea 64 oz|||3.49|||3.99||||||2026-12-25|||2027-01-09
+Mashke Half & Half Iced Tea 64 oz|||3.49|||3.99||||||2026-12-25|||2027-01-09
+Shwartz Jiggle Jellos w/ Strawberry Flavor 4 ct|||1.99|||2.69||||||2026-12-25|||2027-01-02
+Shwartz Jiggle Jellos w/ Kiwi Strawberry Flavor 4 ct|||1.99|||2.69||||||2026-12-25|||2027-01-02
+Cascade Complete Action Packs 93 ct|||15.99|||26.99||||||2026-12-25|||2026-12-25
+Shwartz Jalapeno Seasoned Baked Cracker Crisps 6 oz|||3.89|||4.89||||||2026-12-25|||2027-01-02
+Shwartz Baked Light Cracker Crisps w/ Honey Seasoned Flavor|||3.89|||4.89||||||2026-12-25|||2027-01-02
+Shwartz Original Baked Light Cracker Crisps|||3.89|||4.89||||||2026-12-25|||2027-01-02
+Yummy Cheese Curls Snack Size .75oz|||0.75|||0.99||||||2026-12-25|||2026-12-26
+Vanity Fair Extra Absorbent Napkins 80 ct|||2.79|||3.79||||||2026-12-25|||2026-12-26
+Deep River Sweet Maui Onion Kettle Cooked Chips 5.5 Oz|||4.99|||5.39||||||2026-12-25|||2026-12-31
+Romema Milk Chocolate Covered Pretzels|||5.69|||6.89||||||2026-12-25|||2027-01-02
+Romema White Chocolate Covered Pretzels|||5.69|||6.89||||||2026-12-25|||2026-12-26
+Tide Hygienic Clean Liquid Detergent 84 loads|||15.99|||22.39||||||2026-12-25|||2027-01-02
+Twizzlers Pull 'N' Peel Cherry Candy 28 Oz|||3.99|||7.99||||||2026-12-25|||2026-12-26
+Gefen Classic Italian Pizza Sauce|||1.49|||2.99||||||2026-12-25|||2026-12-26
+Wissotzky Red Sensation Herbal Tea 20 ct|||2.99|||3.69||||||2026-12-25|||2027-01-09
+Wissotzky Red Raspberry Flavor Herbal Tea 20 ct|||2.99|||3.69||||||2026-12-25|||2027-01-09
+Gefen Crackin Crisps Bite Size Crackers|||1.49|||2.19||||||2026-12-25|||2027-01-09
+Heaven & Earth Double Sour Power Loaded Lollipops w/ Natural Strawberry & Berry Blast Flavors|||3.69|||5.35||||||2026-12-25|||2026-12-26
+Heaven & Earth Assorted Flavors Sour Fizz Filled Candy 10.6 oz|||3.69|||5.35||||||2026-12-25|||2026-12-26
+Country Cookies Chocolate Rogulach|||5.99|||9.75||||||2026-12-25|||2027-01-09
+Kravy Peach Tea Flavor Iced Tea 64 fl oz|||3.19|||3.79||||||2026-12-25|||2027-01-02
+Kravy Sugar Free Peach Tea Flavor Iced Tea 64 fl oz|||3.19|||3.79||||||2026-12-25|||2027-01-02
+Hod Golan Oven Roasted Turkey Breast Cubed|||5.99|||6.99||||||2026-12-25|||2026-12-25
+Coupe Ware 7" & 10" Ribbed Round Plate 32 ct|||6.49|||6.99||||||2026-12-25|||2027-01-09
+Wise Original Golden Potato Chips 1 Oz|||0.65|||0.75||||||2026-12-25|||2026-12-26
+Wise Gluten Free Barbeque Flavored Golden Potato Chips 1 oz|||0.65|||0.75||||||2026-12-25|||2026-12-26
+Wise Barbecue Flavored Dipsy Doodles Wavy Corn Chips 1 oz|||0.65|||0.75||||||2026-12-25|||2026-12-26
+Wise Dipsy Doodles Chips 1 oz|||0.65|||0.75||||||2026-12-25|||2026-12-26
+Wise New York Deli Kettle Cooked Jalapeno Potato Chips|||0.65|||0.75||||||2026-12-25|||2026-12-26
+Country Cookies Choco Twist|||5.99|||8.99||||||2026-12-25|||2027-01-09
+Country Cookies Strawberry Filled Cookies|||5.99|||8.99||||||2026-12-25|||2027-01-09
+Country Cookies Cocoa Butterfly Pastries|||5.99|||8.99||||||2026-12-25|||2027-01-09
+Adelis Flaky Chocolate Rugelach|||5.99|||8.99||||||2026-12-25|||2027-01-09
+Country Cookies Strawberry Sandwich|||5.99|||8.99||||||2026-12-25|||2027-01-09
+Country Cookies Dates Maamul Cookies|||5.99|||8.99||||||2026-12-25|||2027-01-09
+Country Cookies Strudel|||5.99|||8.99||||||2026-12-25|||2027-01-09
+Country Cookies Chocolate Pastries Squares|||5.99|||8.99||||||2026-12-25|||2027-01-09
+Tuscanini Shoestring Frozen Fries|||3.79|||5.59||||||2026-12-25|||2027-01-02
+Wise Sweet Heat BBQ Flavor Ridgies Potato Chip|||0.65|||0.75||||||2026-12-25|||2026-12-26
+Deep River Sweet Maui Onion Flavored Kettle Cooked Potato Chips 3.75 oz|||3.99|||4.39||||||2026-12-25|||2026-12-31
+Deep River Zesty Jalapeno Flavored Kettle Cooked Potato Chips 3.75 oz|||3.99|||4.39||||||2026-12-25|||2026-12-31
+Deep River Sea Salt & Vinegar Flavored Kettle Cooked Potato Chips 3.75 oz|||3.99|||4.39||||||2026-12-25|||2026-12-31
+Deep River Mesquite BBQ Flavored Kettle Cooked Chips w/ Avocado Oil 3.75 oz|||3.99|||4.39||||||2026-12-25|||2026-12-31
+Deep River Zesty Jalapeno Kettle Cooked Potato Chips 5.5 Oz|||4.99|||5.39||||||2026-12-25|||2026-12-31
+Deep River Mesquite BBQ Flavor Kettle Cooked Potato Chips 5.5 Oz|||4.99|||5.39||||||2026-12-25|||2026-12-31
+Deep River Original Sea Salt Kettle Cooked Potato Chips 5.5 Oz|||4.99|||5.39||||||2026-12-25|||2026-12-31
+Yummy Shredded Mozzarella Cheese 8 Oz|||3.99|||4.39||||||2026-12-25|||2027-02-27
+Yummy Mozzarella & Cheddar Blend Shredded Cheese 8 Oz|||3.99|||4.39||||||2026-12-25|||2027-02-27
+Old Williamsburg Jumbo Gherkins|||4.69|||6.35||||||2026-12-25|||2027-01-02
+Beleaves All Purpose Flour 6 lb|||5.99|||6.99||||||2026-12-25|||2027-01-09
+Tuscanini Pasta Bronze Cut Fettuccine|||1.99|||2.79||||||2026-12-25|||2027-01-09
+Tuscanini Bronze Cut Fusilli Pasta|||2.39|||2.79||||||2026-12-25|||2027-01-09
+Tuscanini Penne Rigate Pasta|||2.39|||2.79||||||2026-12-25|||2027-01-09
+Tuscanini Bronze Cut Cavatappi Pasta|||2.39|||2.79||||||2026-12-25|||2027-01-09
+Tuscanini Real Butter Cream & Cheese Vodka Sauce|||7.89|||9.49||||||2026-12-25|||2027-01-09
+Tuscanini Mushroom Alfredo Pasta Sauce|||7.89|||9.49||||||2026-12-25|||2027-01-09
+Beleaves Organic Sweetened Acai w/ Guarana|||5.49|||6.29||||||2026-12-25|||2026-12-26
+Beleaves Acai Pulp|||5.59|||6.19||||||2026-12-25|||2026-12-26
+Heaven & Earth Roasted Crunchy Corn Snack|||5.59|||6.69||||||2026-12-25|||2027-01-09
+Gefen Classic Marinara Pasta Sauce|||1.49|||2.99||||||2026-12-25|||2026-12-26
+Snack Delite Marshmallow Crisp Rice Treats Birthday Cake|||3.59|||4.35||||||2026-12-25|||2027-01-02
+Mike & Ike Thrill Ride Mix Theater Box|||1.49|||1.99||||||2026-12-25|||2027-01-09
+Mike and Ike Ice Cream Truck Mix Chewy Assorted Flavor Candies|||1.49|||1.85||||||2026-12-25|||2027-01-09
+Heaven & Earth Organic Coconut Sugar|||5.99|||6.99||||||2026-12-25|||2027-01-16
+Mike and Ike Chewy Sour Blue Raspberry Flavored Candy|||1.49|||1.99||||||2026-12-25|||2027-01-09
+Wedges Deluxe Chocolate Platter|||20.79|||25.99||||||2026-12-25|||2027-01-02
+Wedges Peanut Crunch Milk Chocolate|||1.19|||1.99||||||2026-12-25|||2027-01-02
+Folgers Classic Roast Instant Coffee 3 Oz|||2.99|||5.99||||||2026-12-25|||2026-12-26
+Elegance Party 14 oz Soup Bowls 10 pcs|||1.99|||3.19||||||2026-12-25|||2027-01-09
+Lieber's Creamy Dijon Mustard|||2.19|||2.69||||||2026-12-25|||2026-12-26
+Pebbled Edge 7" Lunch & 10" Dinner Plates 24 ct|||7.89|||9.89||||||2026-12-25|||2027-01-09
+Wise Medium Chunky Salsa|||4.99|||5.49||||||2026-12-25|||2026-12-31
+Wise Mild Chunky Salsa|||4.99|||5.49||||||2026-12-25|||2026-12-31
+YumTee Dry Roasted Salted Peanuts 16 Oz|||2.79|||3.89||||||2026-12-25|||2027-01-02
+Zazers Wow'z Tangy & Sweet Rainbow Splash|||0.49|||0.65||||||2026-12-25|||2026-12-26
+Orgain Chocolate Chip Cookie Dough Protein Bar|||1.29|||2.39||||||2026-12-25|||2027-01-09
+Frank's Red Hot Original Cayenne Pepper Sauce|||1.69|||2.39||||||2026-12-25|||2027-01-02
+Bakol Mini Sourdough Pretzels|||2.39|||3.25||||||2026-12-25|||2026-12-26
+Lieber's 12" Non Stick Parchment Paper|||1.89|||2.79||||||2026-12-25|||2027-01-02
+Unger's Ketchup 24 Oz|||1.99|||2.49||||||2026-12-25|||2027-01-02
+Mike and Ike Original Fruits Theater Box|||1.49|||1.99||||||2026-12-25|||2027-01-09
+Mike & Ike Tropical Typhoon Chewy Candy|||1.49|||1.99||||||2026-12-25|||2027-01-09
+Geneve Swiss Dark Chocolate w/ Praline Filling Bars|||0.99|||1.89||||||2026-12-25|||2027-04-10
+Geneve Chocolate Jubilee Mini Milk|||0.99|||1.89||||||2026-12-25|||2027-04-10
+Yummy American Cheese Slices 72 ct|||17.99|||19.99||||||2026-12-25|||2027-01-02
+Paskesz Starlight Mints|||1.19|||1.65||||||2026-12-25|||2026-12-26
+Paskesz All Natural Ultra Thin Whole Wheat Squares|||1.79|||2.35||||||2026-12-25|||2027-01-09
+Mike and Ike Sour Chewy Blue Raspberry Flavored Candy 0.78 Oz|||0.25|||0.33||||||2026-12-25|||2027-01-02
+Paskesz Oodles Dreidel Family Pack 12 ct|||3.99|||4.39||||||2026-12-25|||2027-01-09
+Yummy Feta Cheese in Brine 8 Oz|||5.39|||5.69||||||2026-12-25|||2027-01-02
+Imperial Pure Canola Oil 56 fl oz|||9.49|||9.99||||||2026-12-25|||2027-01-02
+Cape Cod Kettle Cooked Potato Chips Sea Salt & Vinegar 1.5 Oz|||0.89|||0.99||||||2026-12-25|||2026-12-31
+Cape Cod 40% Reduced Fat Original Kettle Cooked Potato Chips 1.5 Oz|||0.89|||0.99||||||2026-12-25|||2026-12-31
+Cape Cod Sweet Mesquite Barbeque Potato Chips 1.38 Oz|||0.89|||0.99||||||2026-12-25|||2026-12-31
+Beleaves Smoothie Ready Apricot Halves|||2.99|||3.79||||||2026-12-25|||2026-12-26
+Beleaves Smoothie Ready Peach Slices|||2.99|||3.39||||||2026-12-25|||2027-01-23
+Chasadim Premium Quality Bee Blossom Honey 32 Oz|||5.99|||7.49||||||2026-12-25|||2026-12-26
+Yummy Mexican Blend Shredded Cheese 2 lb|||11.99|||12.99||||||2026-12-25|||2027-01-02
+Yummy Shredded Mozzarella 2 lb|||11.99|||12.99||||||2026-12-25|||2027-01-02
+Yummy Reduced Fat Crumbled Feta 4 Oz|||3.39|||3.99||||||2026-12-25|||2027-01-02
+Yummy Traditional Crumbled Feta Cheese 4 Oz|||3.39|||3.59||||||2026-12-25|||2027-01-02
+Yummy Shredded Mozzarella & Cheddar 2 lb|||11.99|||12.99||||||2026-12-25|||2027-01-02
+Quaker Instant Oatmeal Flavor Variety Pack 8 ct|||3.99|||5.59||||||2026-12-25|||2027-01-09
+Haddar Tomato Ketchup 32 Oz|||2.49|||3.29||||||2026-12-25|||2026-12-26
+Quaker Apple & Cinnamon Instant Oatmeal 8 ct|||3.99|||5.59||||||2026-12-25|||2027-01-09
+Paskesz 100% Whole Grain Oats Quick Cooking 42 Oz|||4.99|||5.69||||||2026-12-25|||2027-01-02
+Yummy's Creamy Unsalted Butter|||4.19|||4.85||||||2026-12-25|||2027-01-02
+Heaven & Earth Rotini Brown Rice Pasta|||3.79|||4.45||||||2026-12-25|||2027-01-16
+Heaven & Earth Elbows Gluten Free Pasta|||3.79|||4.45||||||2026-12-25|||2027-01-16
+Heaven & Earth Gluten Free Brown Rice Penne Pasta|||3.79|||4.45||||||2026-12-25|||2027-01-16
+Nescafe Rich Caramel Flavored Instant Coffee Mix|||7.99|||10.99||||||2026-12-25|||2027-01-09
+Kettle Krinkle Cut Potato Chips|||4.99|||5.29||||||2026-12-25|||2026-12-31
+Simcha Collection Dessert Bowls 100 ct|||6.49|||7.49||||||2026-12-25|||2027-01-09
+Paskesz Instant Choco Cocoa Mix|||6.99|||8.59||||||2026-12-25|||2026-12-26
+Hippeas Blazin' Hot Chickpea Puffs|||3.99|||4.99||||||2026-12-25|||2026-12-31
+Yummy String Cheese Family Pack 18 ct|||11.39|||11.99||||||2026-12-25|||2027-01-02
+Geneve Bonne Hazelnut Filling White Chocolate|||0.99|||2.05||||||2026-12-25|||2027-04-10
+Geneve Bonne Hazelnut Filling Dark Chocolate|||0.99|||2.05||||||2026-12-25|||2027-04-10
+Geneve Hazelnut Filling Milk Chocolate Bar|||0.99|||2.05||||||2026-12-25|||2027-04-10
+Wise Barbeque Flavored Wavy Corn Chips 0.75 Oz|||0.65|||0.75||||||2026-12-25|||2026-12-26
+Ocean Spray Original Craisins Dried Cranberries|||2.49|||3.19||||||2026-12-25|||2027-01-02
+Beleaves Seedless Passion Fruit Cubed|||6.99|||7.79||||||2026-12-25|||2027-01-16
+Beleaves 100% Natural Frozen Ripened Corn|||7.49|||8.49||||||2026-12-25|||2027-01-16
+Sushi Studio California Roll|||7.49|||8.49||||||2026-12-25|||2026-12-26
+Sushi Studio Avocado Roll|||6.49|||7.49||||||2026-12-25|||2026-12-26
+Cape Cod Original Sea Salt Potato Chips 1 Oz|||0.89|||0.99||||||2026-12-25|||2026-12-31
+Beleaves Onion Rings 24 Oz|||4.99|||8.59||||||2026-12-25|||2026-12-26
+Late July Sea Salt & Lime Flavored Tortilla Chips|||4.99|||5.99||||||2026-12-25|||2026-12-31
+Late July Organic Sea Salt Tortilla Chips|||4.99|||5.99||||||2026-12-25|||2026-12-31
+Post Raisin Bran Cereal|||2.99|||5.19||||||2026-12-25|||2026-12-26
+Lieber's Sour Winkies|||2.49|||3.19||||||2026-12-25|||2027-01-02
+Kettle Jalapeno Air Fried Potato Chips|||4.99|||5.29||||||2026-12-25|||2026-12-31
+Kettle Jalapeno Flavor Potato Chips 7.5 Oz|||4.99|||5.29||||||2026-12-25|||2026-12-31
+Hippeas Chickpea Puffs|||3.99|||4.99||||||2026-12-25|||2026-12-31
+Kettle Sea Salt & Vinegar Flavor Potato Chips|||4.99|||5.29||||||2026-12-25|||2026-12-31
+Kettle Sea Salt Potato Chips|||4.99|||5.29||||||2026-12-25|||2026-12-31
+Kettle Backyard Barbeque Potato Chips|||4.99|||5.29||||||2026-12-25|||2026-12-31
+Kettle Himalayan Salt Air Fried Chips|||4.99|||5.29||||||2026-12-25|||2026-12-31
+Cape Cod Sweet & Spicy Jalapeno Kettle Chips 7.5 Oz|||4.99|||5.69||||||2026-12-25|||2026-12-31
+Cape Cod Sea Salt & Vinegar Kettle Potato Chips|||4.99|||5.69||||||2026-12-25|||2026-12-31
+Cape Cod Sea Salt & Black Pepper Potato Chips 7.5 Oz|||4.99|||5.69||||||2026-12-25|||2026-12-31
+Cape Cod Sweet Mesquite Barbeque Potato Chips 7.5 Oz|||4.99|||5.69||||||2026-12-25|||2026-12-31
+Paskesz Ultra Thin Corn Cake Squares|||1.79|||2.35||||||2026-12-25|||2027-01-09
+Kedem Chocolate Coated Tea Biscuits|||1.69|||2.49||||||2026-12-25|||2027-01-02
+Paskesz Dark Chocolate Covered Mint Rounds|||4.39|||4.79||||||2026-12-25|||2027-01-09
+Bakol Sourdough Nugget Pretzels|||2.39|||3.25||||||2026-12-25|||2026-12-26
+Bakol Hards Sourdough Pretzels|||2.39|||3.25||||||2026-12-25|||2026-12-26
+Bakol Crunchers Sourdough Pretzels|||2.39|||3.25||||||2026-12-25|||2026-12-26
+Bakol Stix Sourdough Pretzels|||2.39|||3.25||||||2026-12-25|||2026-12-26
+Bakol Thins Sourdough Pretzels|||2.39|||3.25||||||2026-12-25|||2026-12-26
+Mike and Ike Original Fruits Flavored Candy 0.78 Oz|||0.25|||0.33||||||2026-12-25|||2027-01-02
+Salad Plates 10 ct|||1.99|||4.69||||||2026-12-25|||2027-01-09
+Mike and Ike Sour Watermelon Flavored Chewy Candy 0.78 Oz|||0.25|||0.33||||||2026-12-25|||2027-01-02
+Mike and Ike Cherry Flavored Chewy Candy 0.78 Oz|||0.25|||0.33||||||2026-12-25|||2027-01-02
+Mike and Ike Tropical Fruit Flavored Chewy Candy 0.78 Oz|||0.25|||0.33||||||2026-12-25|||2027-01-02
+Mike and Ike Cherry Berry Blast Flavored Candy 0.78 Oz|||0.25|||0.33||||||2026-12-25|||2027-01-02
+KJ Poultry Sliced Smoked Honey Turkey Breast|||4.69|||5.99||||||2026-12-25|||2027-01-02
+Wise Kettle Cooked Jalapeno Flavored Potato Chips 0.75 Oz|||0.65|||0.75||||||2026-12-25|||2026-12-26
+Haddar Soy Sauce|||2.79|||3.99||||||2026-12-25|||2026-12-26
+Geneve Caramel & Sea Salt Milk Chocolate|||3.69|||4.79||||||2026-12-25|||2026-12-26
+Haddar Teriyaki Sauce|||2.79|||3.99||||||2026-12-25|||2026-12-26
+Haddar Less Sodium Soy Sauce|||2.79|||3.99||||||2026-12-25|||2026-12-26
+Paskesz Sour Sticks Forest Berry Mix|||0.99|||1.35||||||2026-12-25|||2027-01-02
+Unger's Chulent Mix|||1.19|||1.85||||||2026-12-25|||2027-01-02
+Malt O Meal Fruity Dyno-Bites Cereal|||5.19|||6.49||||||2026-12-25|||2027-01-09
+Popinsanity Chocolate Peanut Butter Artisanal Popcorn|||11.89|||13.89||||||2026-12-25|||2026-12-26
+America's Choice Flat Toothpicks 750 ct|||0.49|||0.99||||||2026-12-25|||2027-01-02
+Beleaves Red Dragon Fruit Diced|||2.99|||3.39||||||2026-12-25|||2026-12-26
+Beleaves Cubed Passion Fruit with Seeds|||5.29|||5.99||||||2026-12-25|||2027-01-16
+Old Williamsburg Classic Pizza Slices 8 ct|||13.29|||14.29||||||2026-12-25|||2027-01-16
+Zazers Fruity Peak Variety Pack 8 ct|||2.89|||3.85||||||2026-12-25|||2027-01-09
+Zazers Blue Raspberry Cherry & Orange Fruity Peak 8 ct|||2.89|||3.85||||||2026-12-25|||2027-01-02
+Menko Gourmet Egg Kichel Sugar Coated|||4.29|||7.29||||||2026-12-25|||2026-12-26
+Dining Collection Silver Knives 24 ct|||1.69|||2.19||||||2026-12-25|||2027-01-09
+Dining Collection Silver Forks 24 ct|||1.69|||2.19||||||2026-12-25|||2027-01-09
+Dining Collection Silver Teaspoons 24 ct|||1.69|||2.19||||||2026-12-25|||2027-01-09
+Dining Collection Plastic Silver Soupspoon 24 ct|||1.69|||2.19||||||2026-12-25|||2027-01-09
+Lieber's Original Pizza Sauce 24 Oz|||1.99|||3.35||||||2026-12-25|||2027-01-02
+Novelty Flatware Soup Spoons 32 ct|||4.89|||5.49||||||2026-12-25|||2027-01-09
+Novelty Flatware Teaspoons Gold 32 ct|||5.29|||6.79||||||2026-12-25|||2027-01-09
+Novelty Flatware Salad Forks Gold 32 ct|||5.29|||6.39||||||2026-12-25|||2027-01-09
+Novelty Flatware Soup Spoons Gold 32 ct|||5.29|||6.79||||||2026-12-25|||2027-01-09
+Paskesz Dreidel Spin Pop Candy|||0.25|||0.46||||||2026-12-25|||2027-01-09
+Dee Best Dreidel Whoppers 36 ct|||0.29|||0.45||||||2026-12-25|||2027-01-02
+Le Chocolate Chocolate Covered Jelly Rings|||10.99|||13.99||||||2026-12-25|||2026-12-26
+Le Chocolate Viennese Crunch Chocolate|||10.99|||13.99||||||2026-12-25|||2026-12-26
+Lieber's Classic Marinara Pasta Sauce 24 Oz|||1.99|||3.35||||||2026-12-25|||2027-01-02
+Post Honey Bunches of Oats Honey Roasted|||2.99|||5.59||||||2026-12-25|||2027-01-02
+Chic Gold Black Cutlery Combo 32 ct|||5.99|||8.49||||||2026-12-25|||2027-01-09
+Scotch-Brite Ocelo Everyday Sassy Scrub Sponges 2 ct|||1.49|||2.49||||||2026-12-25|||2026-12-31
+Yummy Margarine Quarter Sticks 1 lb|||2.39|||2.69||||||2026-12-25|||2026-12-26
+Bloom's Ketchup Ripple Potato Chips|||0.30|||0.49||||||2026-12-25|||2027-01-02
+Simply Lev Classic Supreme Spiral Macaroni|||0.89|||1.39||||||2026-12-25|||2027-01-02
+Simply Lev Classic Supreme Shells Macaroni|||0.89|||1.39||||||2026-12-25|||2027-01-02
+Simply Lev Classic Supreme Penne Rigate Macaroni|||0.89|||1.39||||||2026-12-25|||2027-01-02
+Simply Lev Classic Supreme Elbows Macaroni|||0.89|||1.39||||||2026-12-25|||2027-01-02
+J&J Cheese Snack Cappuccino|||2.79|||3.45||||||2026-12-25|||2026-12-26
+J&J Cheese Snack|||2.79|||3.45||||||2026-12-25|||2026-12-26
+Pop Top Clear Plastic Cups 100 ct|||0.75|||1.29||||||2026-12-25|||2026-12-26
+Matamim Lite Corn Pops|||0.36|||0.49||||||2026-12-25|||2027-01-02
+Wonder Mills High Gluten Flour 6 lb|||8.99|||10.99||||||2026-12-25|||2027-01-09
+Matamim Corn Pops|||0.36|||0.49||||||2026-12-25|||2027-01-02
+Dining Collection Deluxe Clear Tea Spoons 50 ct|||1.59|||1.99||||||2026-12-25|||2027-01-09
+Dining Collection Clear Deluxe Plastic Knives|||1.59|||1.99||||||2026-12-25|||2027-01-09
+Zazers Strawberry Flavored Fruity Peak|||2.89|||3.85||||||2026-12-25|||2027-01-02
+Zazers Grape Flavored Fruity Peak|||2.89|||3.85||||||2026-12-25|||2027-01-02
+Dining Collection Clear Deluxe Plastic Forks|||1.59|||1.99||||||2026-12-25|||2027-01-09
+Dining Collection Deluxe Clear Soup Spoons 50 ct|||1.59|||1.99||||||2026-12-25|||2027-01-09
+Bloom's Potato Chips Original 14 Oz|||4.19|||5.19||||||2026-12-25|||2027-01-09
+Bloom's Ripple Potato Chips 14 Oz|||4.19|||5.19||||||2026-12-25|||2027-01-09
+Bnei Darom Cucumbers In Brine 7-9|||1.99|||2.85||||||2026-12-25|||2027-01-02
+Sensible Portions Garden Veggie Straws Sea Salt 1 Oz|||0.69|||0.99||||||2026-12-25|||2026-12-26
+Caribbean Sunshine Original Granola|||3.79|||4.49||||||2026-12-25|||2027-01-02
+Post Fruity Pebbles Cereal|||4.99|||6.99||||||2026-12-25|||2026-12-27
+Caribbean Sunshine Granola Chocolate|||3.79|||4.49||||||2026-12-25|||2027-01-02
+Lieber's Smooth Peanut Butter|||2.99|||3.99||||||2026-12-25|||2027-01-02
+B'gan Mini Cauliflower Florets|||7.09|||7.69||||||2026-12-25|||2027-01-02
+KIND Dark Chocolate Cherry Cashew Bar|||1.29|||1.89||||||2026-12-25|||2027-01-16
+Post Cocoa Pebbles Cereal|||4.99|||6.99||||||2026-12-25|||2027-01-09
+Lieber's Mandarin Oranges|||0.99|||1.39||||||2026-12-25|||2027-01-02
+Betty Crocker Fruit Roll-ups Variety Pack 10 ct|||2.99|||4.75||||||2026-12-25|||2027-01-02
+Bloom's Chocolate Syrup|||3.59|||4.49||||||2026-12-25|||2027-01-02
+Norman's Pixie Pouch Strawberry Yogurt|||0.99|||1.33||||||2026-12-25|||2026-12-26
+Norman's Pixie Vanilla Fat Free Yogurt Pouch|||0.99|||1.33||||||2026-12-25|||2026-12-26
+Wissotzky Pomegranate Orchard Tea|||2.99|||3.69||||||2026-12-25|||2027-01-09
+Wissotzky Magic Garden Nana-Lemon Tea 20 ct|||2.99|||3.69||||||2026-12-25|||2027-01-09
+Wissotzky Mango & Passion Fruit Tea 20 ct|||2.99|||3.69||||||2026-12-25|||2027-01-09
+Wissotzky Green Tea With Spearmint Leaves 20 ct|||2.99|||3.69||||||2026-12-25|||2027-01-09
+Wissotzky Wildberry Nectar Tea 20 ct|||2.99|||3.69||||||2026-12-25|||2027-01-09
+Snack Delite Crisp Rice Treats Fruity|||3.59|||4.35||||||2026-12-25|||2027-01-09
+Snack Delite Marshmallow Crisp Rice Treats Rainbow Chip 8 ct|||3.59|||4.35||||||2026-12-25|||2027-01-09
+Snack Delite Marshmallow Crisp Rice Treats 8 ct|||3.59|||4.35||||||2026-12-25|||2027-01-09
+Wissotzky Magic Garden Fruit Galore Tea 20 ct|||2.99|||3.69||||||2026-12-25|||2027-01-09
+Wissotzky Chamomile Tea 20 ct|||2.99|||3.69||||||2026-12-25|||2027-01-09
+Wissotzky Strawberry Burst Herbal Tea 20 ct|||2.99|||3.69||||||2026-12-25|||2027-01-09
+Meal Mart Sliced Beef Bologna|||4.49|||6.09||||||2026-12-25|||2027-01-09
+Kosher Taste Mixed Peppers Strips|||1.89|||2.39||||||2026-12-25|||2026-12-26
+Kosher Taste Mixed Diced Peppers|||1.89|||2.39||||||2026-12-25|||2026-12-26
+Ungar's Classic Gefilte Fish|||7.99|||10.49||||||2026-12-25|||2026-12-26
+Shefa Fruit Flavor Fruit Bites 8 Pk|||2.99|||4.59||||||2026-12-25|||2027-01-02
+Shefa Fruit Bites Lemon Apple 8 Pk|||2.99|||4.59||||||2026-12-25|||2027-01-02
+Shefa Berry Flavored Fruit Bites 8 Pk|||2.99|||4.59||||||2026-12-25|||2027-01-02
+Unger's Bread Crumb Plain|||2.79|||3.59||||||2026-12-25|||2027-01-02
+Stern's Rugelach Combo|||9.99|||10.99||||||2026-12-25|||2027-01-02
+Fresh From The Start Yellow Onions 3 lb|||1.69|||2.69||||||2026-12-25|||2026-12-26
+Decor Prestige 7.25" Salad Plates 10 ct|||1.99|||3.89||||||2026-12-25|||2027-01-09
+Lieber's Raspberry Apple Sauce 6 ct|||2.79|||3.45||||||2026-12-25|||2026-12-26
+Gefen Canola Oil Cooking Spray|||2.99|||3.99||||||2026-12-25|||2027-01-02
+Silktouch Lunch Napkins Family Pack 500 ct|||3.29|||3.89||||||2026-12-25|||2027-01-09
+Haddar Whole Hearts Of Palm|||2.49|||3.29||||||2026-12-25|||2027-01-02
+L'Hava Tea Lights 4 Hr 50 ct|||2.79|||3.99||||||2026-12-25|||2026-12-26
+Green Grapes (per lb)|||2.99|||4.99||||||2026-12-25|||2026-12-26
+Twizzlers Little Nibbles Cherry Nibs Candy|||0.69|||0.99||||||2026-12-25|||2026-12-26
+Gefen Farmstand Fresh French Style Green Beans|||2.19|||2.85||||||2026-12-25|||2026-12-26
+Gevina Farms Whole Milk Berries Greek Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Whole Milk Blueberry Greek Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Whole Milk Vanilla Greek Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Whole Milk Plain Greek Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Whole Milk Espresso Greek Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Whole Milk Cherry Greek Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Whole Milk Strawberry Greek Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Lieber's Mushrooms 8 oz|||1.79|||2.65||||||2026-12-25|||2027-01-02
+18" 4 Cheese Pizza & Slice|||8.99|||9.99||||||2026-12-25|||2026-12-26
+Telma Crunchee! Coco Rice Cereal Bars 6 ct|||3.89|||5.49||||||2026-12-25|||2027-01-02
+Telma Crunchee! Original Cereal Bars 6 ct|||3.89|||5.49||||||2026-12-25|||2027-01-02
+Telma Crunchee! Chocolate Cereal Bars 6 ct|||3.89|||5.49||||||2026-12-25|||2027-01-02
+Lieber's Cherry Apple Sauce 6 Cups|||2.79|||3.59||||||2026-12-25|||2026-12-26
+Gefen Mixed Vegetables 16 Oz|||2.19|||2.85||||||2026-12-25|||2026-12-26
+Gefen Peas & Carrots 16 Oz|||2.19|||2.85||||||2026-12-25|||2026-12-26
+Gefen Sweet Peas 16 Oz|||2.19|||2.85||||||2026-12-25|||2026-12-26
+Gefen Whole Kernel Corn 15.25 Oz|||1.66|||1.69||||||2026-12-25|||2026-12-26
+Gefen Frozen Corn Cut 16 Oz|||2.19|||2.85||||||2026-12-25|||2026-12-26
+Gefen Smooth & Rich Premium Tomato Sauce|||1.49|||1.99||||||2026-12-25|||2027-01-09
+Bloom's Rippled Potato Chips 0.75 Oz|||0.30|||0.49||||||2026-12-25|||2027-01-02
+Bloom's Potato Chips Original 0.74 oz|||0.30|||0.49||||||2026-12-25|||2027-01-02
+Schmerling's Rosemarie Milk Chocolate Bar|||1.99|||5.79||||||2026-12-25|||2027-01-02
+Golden Taste Creamy Sliced Olives|||3.49|||4.35||||||2026-12-25|||2027-01-02
+Golden Taste Spicy Olives In Oil|||3.49|||4.35||||||2026-12-25|||2027-01-02
+Bloom's Mini Pretzels 1 Oz|||0.30|||0.39||||||2026-12-25|||2027-01-02
+Lieber's Corn Flake Crumbs 12 Oz|||3.39|||4.15||||||2026-12-25|||2027-01-02
+Paskesz Sour Stick Pink Lemonade|||0.99|||1.35||||||2026-12-25|||2027-01-02
+Paskesz Sour Sticks Wild Cherry|||0.99|||1.35||||||2026-12-25|||2027-01-02
+Paskesz Sour Sticks Blueberry|||0.99|||1.35||||||2026-12-25|||2027-01-02
+Paskesz Sour Stick Mix|||0.99|||1.35||||||2026-12-25|||2027-01-02
+Paskesz Sour Sticks Cola|||0.99|||1.35||||||2026-12-25|||2027-01-02
+Paskesz Sour Sticks Apple|||0.99|||1.35||||||2026-12-25|||2027-01-02
+Paskesz Sour Sticks Strawberry|||0.99|||1.35||||||2026-12-25|||2027-01-02
+Gefen Orzo|||1.89|||2.69||||||2026-12-25|||2026-12-26
+Lieber's Cotton Candy|||0.59|||1.00||||||2026-12-25|||2027-01-02
+Golden Taste Olive Dip & Spread|||3.49|||4.35||||||2026-12-25|||2027-01-02
+B'gan Broccoli Florets 24 Oz|||6.99|||7.99||||||2026-12-25|||2027-01-02
+General Mills Honey Nut Chex Cereal|||4.49|||6.39||||||2026-12-25|||2027-01-09
+Landau Vitamin C Candy 300 Mg 250 ct|||19.99|||25.99||||||2026-12-25|||2026-12-26
+Glicks Ketchup 64 Oz|||3.69|||4.39||||||2026-12-25|||2027-01-02
+Shwartz Chulent Mix|||1.39|||1.79||||||2026-12-25|||2026-12-27
+Gefen Matzoh Spelt|||4.79|||6.59||||||2026-12-25|||2026-12-26
+Freshies! Baby Wipes 80 ct|||1.39|||1.69||||||2026-12-25|||2027-01-09
+KIND Almond & Coconut Dark Chocolate Bar|||1.49|||1.89||||||2026-12-25|||2027-01-16
+Bloom's ABC Cookie Squares|||2.49|||3.75||||||2026-12-25|||2026-12-26
+Bloom's Alef Beis Cookie Squares|||2.49|||3.75||||||2026-12-25|||2026-12-26
+Meal Mart Classic Franks 16 Oz|||5.99|||7.39||||||2026-12-25|||2027-01-09
+Stern's Chanuka Cookies|||4.99|||7.99||||||2026-12-25|||2027-01-30
+Mehadrin Chocolate Leben Pouches 6 ct|||6.75|||8.75||||||2026-12-25|||2027-01-02
+General Mills Chocolate Chex Cereal|||4.49|||6.29||||||2026-12-25|||2027-01-02
+Lieber's Premium Cocoa 100% Dutch Process|||6.99|||10.99||||||2026-12-25|||2027-01-02
+Gluten Free Corn Chex Cereal|||3.49|||6.25||||||2026-12-25|||2026-12-26
+Mehadrin Strawberry Banana Yogurt 7 Oz|||1.39|||1.65||||||2026-12-25|||2027-01-02
+Mehadrin Low Fat Vanilla Yogurt 7 Oz|||1.39|||1.65||||||2026-12-25|||2027-01-02
+Mehadrin Low Fat Coffee Yogurt 7 Oz|||1.39|||1.65||||||2026-12-25|||2027-01-02
+Mehadrin Strawberry Low Fat Yogurt 7 Oz|||1.39|||1.65||||||2026-12-25|||2027-01-02
+Mehadrin Plain Low Fat Yogurt 7 Oz|||1.39|||1.65||||||2026-12-25|||2027-01-02
+Mehadrin Low Fat Raspberry Yogurt 7 Oz|||1.39|||1.65||||||2026-12-25|||2027-01-02
+Mehadrin Low Fat Blueberry Yogurt 7 Oz|||1.39|||1.65||||||2026-12-25|||2027-01-02
+Lieber's Unsweetened Apple Sauce 6 Cups|||2.79|||3.45||||||2026-12-25|||2026-12-26
+Lieber's Apple Sauce 6 Cups|||2.79|||3.45||||||2026-12-25|||2026-12-26
+Lieber's Strawberry Apple Sauce 6 Cups|||2.79|||3.45||||||2026-12-25|||2026-12-26
+Gefen Frozen Dill Chopped|||2.69|||3.29||||||2026-12-25|||2027-01-02
+Gefen Fresh Frozen Chopped Basil|||2.69|||3.29||||||2026-12-25|||2027-01-02
+Gefen Fresh Frozen Crushed Ginger|||2.69|||3.29||||||2026-12-25|||2027-01-02
+Lieber's Israeli Tahini|||3.79|||5.09||||||2026-12-25|||2027-01-02
+Gefen Jumbo Shells|||2.79|||3.25||||||2026-12-25|||2026-12-26
+Nature Valley Oats 'n Honey Crunchy Granola Bars 6 ct|||2.99|||5.09||||||2026-12-25|||2027-01-02
+Tuscanini Alfredo Sauce|||7.89|||9.49||||||2026-12-25|||2027-01-09
+Tuscanini Mac & Cheese Sauce|||7.89|||9.49||||||2026-12-25|||2027-01-09
+Wissotzky Green Tea with Wildberries & Passionfruit 20 ct|||2.99|||3.69||||||2026-12-25|||2027-01-09
+Kellogg's Corn Flakes Crumbs 21 Oz|||2.99|||4.45||||||2026-12-25|||2027-01-02
+Heckers All Purpose Flour 5 lb|||2.79|||5.39||||||2026-12-25|||2026-12-26
+Paskesz Crispy Fried Onions|||3.29|||3.59||||||2026-12-25|||2027-01-09
+Shibolim Whole Wheat K'nockers Everything|||1.99|||3.35||||||2026-12-25|||2027-01-02
+Lieber's Winkies Candy|||2.49|||3.19||||||2026-12-25|||2027-01-02
+Lieber's Sandwich Cremeos Duplex|||1.66|||3.25||||||2026-12-25|||2026-12-26
+Gevina Farms Lite Greek Mixed Berry Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Lite Greek Peach Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Greek Blended Plain Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Greek Mixed Berry Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gefen Puff Pastry Sheet|||5.19|||6.25||||||2026-12-25|||2027-01-16
+Gevina Farms Light Greek Nonfat Blended Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Light Greek Mocha Cafe Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Greek Blended Strawberry Banana Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Greek Vanilla Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Greek Strawberry Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Light Greek Non Fat Mango Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Lite Greek Blueberry Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Greek Blended Mocha Cafe Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Greek Blended Canadian Maple Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Light Greek Nonfat Cranberry Blush Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Greek Light Vanilla Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Light Greek Strawberry Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Greek Lite Plain Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Lite Greek Pineapple Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Greek Blueberry Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Gevina Farms Greek Peach Yogurt|||1.35|||1.55||||||2026-12-25|||2026-12-31
+Ronzoni Elbows Pasta|||1.49|||2.05||||||2026-12-25|||2026-12-26
+Lieber's Hot Sauce Potato Chips 0.75 Oz|||0.33|||0.55||||||2026-12-25|||2026-12-26
+Wise BBQ Potato Chips 0.75 Oz|||0.65|||0.75||||||2026-12-25|||2026-12-26
+Wise Potato Chips Golden Original 0.75 Oz|||0.65|||0.75||||||2026-12-25|||2026-12-26
+Wise Onion Rings 0.5 Oz|||0.50|||0.75||||||2026-12-25|||2027-01-04
+Wise Honey BBQ Potato Chips 0.75 Oz|||0.65|||0.75||||||2026-12-25|||2026-12-26
+Wise Dipsy Doodles Wavy Corn Chips Original 0.87 Oz|||0.65|||0.75||||||2026-12-25|||2026-12-26
+Gefen Popcorners Popped Corn Chips Sea Salt|||2.89|||3.35||||||2026-12-25|||2027-01-02
+Gefen Popcorners Kettle Popped Corn Chips|||2.89|||3.35||||||2026-12-25|||2027-01-02
+Paskesz Original Ultra-Thin Multigrain Squares|||1.79|||2.35||||||2026-12-25|||2027-01-02
+Paskesz Ultra-Thin Rice Cake Squares Salt Free|||1.79|||2.35||||||2026-12-25|||2027-01-09
+Paskesz Ultra-Thin Rice Cake Squares Plain|||1.79|||2.35||||||2026-12-25|||2027-01-09
+Gefen Lite Mayonnaise 32 fl oz|||3.69|||5.69||||||2026-12-25|||2026-12-26
+Gefen Chocolate Coated Wafers 1.76 lb|||5.99|||8.39||||||2026-12-25|||2027-01-02
+Shneider's Choco Rolls|||2.89|||3.75||||||2026-12-25|||2026-12-26
+Golden Taste Triple Strong Horseradish|||2.99|||4.35||||||2026-12-25|||2027-01-02
+Golden Taste Extra Strong Horseradish|||2.99|||4.35||||||2026-12-25|||2027-01-02
+Golden Taste Horseradish|||2.99|||4.05||||||2026-12-25|||2027-01-02
+Gefen Crushed Garlic Cubes 20 ct|||2.69|||3.29||||||2026-12-25|||2027-01-02
+Pizza On The 9|||8.99|||9.99||||||2026-12-25|||2026-12-26
+Gefen Pure Clover Honey 32 Oz|||6.99|||9.89||||||2026-12-25|||2027-01-02
+Meal Mart Chic'N Shapes Chicken Nuggets 32 Oz|||11.99|||17.49||||||2026-12-25|||2027-01-09
+Gefen Apple Sauce Squeeze Me 4 Pk|||3.89|||4.89||||||2026-12-25|||2027-01-02
+B'gan Cauliflower 24 oz|||6.59|||7.69||||||2026-12-25|||2027-01-02
+Twizzlers Strawberry Twists Candy 16 Oz|||1.99|||3.99||||||2026-12-25|||2026-12-26
+Lieber's Chic Peas 15 Oz|||1.29|||1.75||||||2026-12-25|||2027-01-02
+Cape Cod Original Kettle Cooked Potato Chips 8 Oz|||4.99|||5.69||||||2026-12-25|||2026-12-31
