@@ -334,6 +334,25 @@
           "note": "322 priced items loaded from the full specials list (326 shown). Left out 3 Hebrew-only names and 1 item with no real end date. Start date is the day read, since the page shows end dates only."
         }
       ]
+    },
+    "npgs": {
+      "name": "NPGS (Jackson prices)",
+      "current_sale": {
+        "start": "2026-12-25",
+        "end": "2027-01-02"
+      },
+      "deal_count": 415,
+      "last_checked": "2026-12-25T02:30:00Z",
+      "usual_pattern": "New store, added Dec 25. gonpgs.com/specials shows only an end date for each item; NPGS says online prices are its Jackson store's. Most items end Dec 26, Dec 31, Jan 2 or Jan 9, a few later. Recheck weekly and after each big end date.",
+      "history": [
+        {
+          "sale_start": "2026-12-25",
+          "sale_end": "2027-01-02",
+          "seen_new_at": "2026-12-25T02:30:00Z",
+          "seen_time_is_rough": true,
+          "note": "415 priced items loaded from the full specials list. Left out 3 music CDs and books. Start date is the day read."
+        }
+      ]
     }
   }
 }

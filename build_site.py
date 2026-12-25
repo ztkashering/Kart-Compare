@@ -184,6 +184,7 @@ STORE_COLORS = {
     "moishas": "#BE185D",
     "foodex": "#C2410C",
     "evergreen": "#166534",
+    "npgs": "#1D4ED8",
     "bingo": "#CA8A04",
     "aldi": "#1E3A8A",
     "shoprite": "#DC2626",
@@ -210,6 +211,7 @@ KEYWORD_PAGES = {
     "moishas": "moishas-howell-weekly-specials",
     "foodex": "foodex-lakewood-weekly-specials",
     "evergreen": "evergreen-lakewood-weekly-specials",
+    "npgs": "npgs-jackson-weekly-specials",
 }
 
 
@@ -338,6 +340,15 @@ STORE_INFO = {
         "delivery": "Order online on the store's own site for delivery or pickup. EBT accepted.",
         "sale_day": "Most specials this week run until Sunday, Jan 3. Each item shows its own end date.",
     },
+    # NPGS: its site shows no store list, address or hours we could read, so
+    # only the town is set (the online prices are its Jackson store's).
+    "npgs": {
+        "checked": "2026-12-25",
+        "source": "gonpgs.com",
+        "seo_name": "NPGS",
+        "town": "Jackson",
+        "locations": [],
+    },
 }
 
 
@@ -351,7 +362,7 @@ def seo_town(slug):
 
 def store_info_html(slug, store_name):
     info = STORE_INFO.get(slug)
-    if not info:
+    if not info or not info.get("locations"):
         return ""
     blocks = []
     for loc in info["locations"]:
@@ -550,6 +561,16 @@ STORE_META = {
             "we show the price of one when you buy the full amount. The page "
             "shows only each special's end date, so the start date is the "
             "day we read it."
+        ),
+    },
+    "npgs": {
+        "dates_confirmed": True,
+        "note": (
+            "Copied from NPGS's own public Specials page. NPGS says its "
+            "online prices are from its Jackson store and may be different "
+            "at its other stores, including Lakewood. NPGS shows the sale "
+            "price and the regular price. The page shows only each special's "
+            "end date, so the start date is the day we read it."
         ),
     },
 }
@@ -2340,11 +2361,13 @@ def build_store_page(store_slug, store_name, deals, stores):
                      else f"{f.strftime('%b')} {f.day} – {t.strftime('%b')} {t.day}")
         nm, town = seo_name(store_slug, store_name), seo_town(store_slug)
         page_title = (f"{store_name.split(' (')[0]} {town} Weekly Specials"
-                      + (f" ({dates})" if dates else "") + " & Hours")
+                      + (f" ({dates})" if dates else "")
+                      + (" & Hours" if STORE_INFO.get(store_slug, {}).get("locations") else ""))
         description = (
             f"{nm} {town}, NJ weekly specials and sale circular"
             + (f" for {dates}: all {len(deals)} sale prices" if deals else "")
-            + f", plus store hours and phone number. Kosher only, updated every week."
+            + (", plus store hours and phone number" if STORE_INFO.get(store_slug, {}).get("locations") else "")
+            + ". Kosher only, updated every week."
         )
         page_header = page_header.replace(
             f"<h1>{store_name} weekly specials</h1>",
@@ -2489,6 +2512,18 @@ STORE_SECTION_PAGES = [
     ('moishas', 'Candy & Chocolate'),
     ('moishas', 'Chicken'),
     ('moishas', 'Frozen'),
+    ('npgs', 'Beverages'),
+    ('npgs', 'Breakfast & Cereal'),
+    ('npgs', 'Candy & Chocolate'),
+    ('npgs', 'Canned & Jarred'),
+    ('npgs', 'Cheese'),
+    ('npgs', 'Chips & Snacks'),
+    ('npgs', 'Cookies & Crackers'),
+    ('npgs', 'Dairy'),
+    ('npgs', 'Frozen'),
+    ('npgs', 'Paper & Plastic'),
+    ('npgs', 'Pasta, Rice & Grains'),
+    ('npgs', 'Sauces & Condiments'),
     ('nutmeg', 'Baking'),
     ('nutmeg', 'Candy & Chocolate'),
     ('nutmeg', 'Canned & Jarred'),
@@ -2712,7 +2747,8 @@ def build_store_section_page(slug, cat, all_deals, stores):
         f"{store_name.split(' (')[0]} {town} {cat} Specials This Week | {BRAND_NAME}",
         f"{nm} {town}, NJ {cat.lower()} specials this week"
         + (f": {len(deals)} sale prices" if deals else "")
-        + f", with store hours and phone. Kosher only, updated every week.",
+        + (", with store hours and phone" if STORE_INFO.get(slug, {}).get("locations") else "")
+        + ". Kosher only, updated every week.",
         store_section_href(slug, cat),
         f"{nm} {town} {cat.lower()} specials",
         f"{town}, NJ &middot; {len(deals)} specials &middot; updated {friendly_date(UPDATED_ON)}",

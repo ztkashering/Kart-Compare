@@ -72,6 +72,7 @@ CHECK_SOURCES = {
     "moishas": "howell.moishas.com/specials/ (flyer pictures)",
     "foodex": "foodexsupermarket.com/specials (online specials page)",
     "evergreen": "shopevergreenkosher.com/specials (online specials page, Lakewood store picked)",
+    "npgs": "gonpgs.com/specials (online specials page; NPGS says online prices are its Jackson store's)",
 }
 
 

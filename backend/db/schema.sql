@@ -96,4 +96,5 @@ INSERT OR IGNORE INTO stores (name, slug, source_type, source_url) VALUES
     ('Aisle 9',         'aisle-9',         'html', 'https://aisle9market.com/lakewood/category/specials'),
     ('Moisha''s (Howell)', 'moishas',       'pdf',  'https://howell.moishas.com/specials/'),
     ('Foodex',          'foodex',          'html', 'https://www.foodexsupermarket.com/specials'),
-    ('Evergreen',       'evergreen',       'html', 'https://www.shopevergreenkosher.com/specials');
+    ('Evergreen',       'evergreen',       'html', 'https://www.shopevergreenkosher.com/specials'),
+    ('NPGS (Jackson prices)', 'npgs',     'html', 'https://www.gonpgs.com/specials');
