@@ -1,0 +1,416 @@
+{
+ "categories": [
+  {
+   "key": "food",
+   "name": "Restaurants & takeout",
+   "icon": "🍽️",
+   "path": "new-restaurants-lakewood/",
+   "title": "New Restaurants in Lakewood NJ (2026): Kosher Openings",
+   "h1": "New restaurants in Lakewood, NJ",
+   "blurb": "New kosher restaurants and takeout spots that opened in and around Lakewood in 2026."
+  },
+  {
+   "key": "cafe",
+   "name": "Cafes & bakeries",
+   "icon": "🥐",
+   "path": "new-cafes-bakeries-lakewood/",
+   "title": "New Cafes & Bakeries in Lakewood NJ (2026)",
+   "h1": "New cafes and bakeries in Lakewood, NJ",
+   "blurb": "New kosher cafes, bagel shops and bakeries that opened in and around Lakewood in 2026."
+  },
+  {
+   "key": "shop",
+   "name": "Stores & services",
+   "icon": "🛍️",
+   "path": "new-stores-lakewood/",
+   "title": "New Stores in Lakewood NJ (2026): Shops & Services",
+   "h1": "New stores and services in Lakewood, NJ",
+   "blurb": "New shops and services that opened in and around Lakewood in 2026: clothing, flowers, uniforms, jewelry, phones and more."
+  },
+  {
+   "key": "fun",
+   "name": "Halls & family fun",
+   "icon": "🎉",
+   "path": "new-event-halls-family-fun-lakewood/",
+   "title": "New Event Halls & Family Fun Near Lakewood NJ (2026)",
+   "h1": "New event halls and family fun near Lakewood, NJ",
+   "blurb": "A new simcha hall in Lakewood and new indoor play and party places nearby, opened in 2026."
+  }
+ ],
+ "listings": [
+  {
+   "name": "Nori Bar",
+   "cat": "food",
+   "town": "Lakewood",
+   "address": "1201 River Ave, Lakewood, NJ 08701",
+   "phone": "(732) 913-3888",
+   "website": "https://noribar.com/",
+   "kind": "Sushi restaurant",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=gO-yQGEtCq0",
+   "video_month": "2026-11",
+   "source": "its own website",
+   "checked": "2026-12-25",
+   "ld": "Restaurant"
+  },
+  {
+   "name": "Carve Bistro",
+   "cat": "food",
+   "town": "Lakewood",
+   "address": "1094 River Ave, Lakewood, NJ 08701",
+   "phone": "(732) 746-0551",
+   "website": "https://carvebistro.com/",
+   "kind": "Steakhouse, KCL hechsher (per its site)",
+   "hours": [
+    [
+     "Sun to Thu",
+     "5:00 pm to 11:00 pm"
+    ],
+    [
+     "Fri and Sat",
+     "Closed"
+    ]
+   ],
+   "video": "https://www.youtube.com/watch?v=w0GAeY2Pk9o",
+   "video_month": "2026-06",
+   "source": "its own website",
+   "checked": "2026-12-25",
+   "ld": "Restaurant"
+  },
+  {
+   "name": "Joseph's Dream Burger",
+   "cat": "food",
+   "town": "Lakewood",
+   "address": "1700 Madison Ave, Lakewood, NJ 08701",
+   "phone": "(732) 523-9006",
+   "website": "https://www.josephsdreamburgers.com/",
+   "kind": "Burger restaurant",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=prgfy7S7dzE",
+   "video_month": "2026-08",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "Restaurant"
+  },
+  {
+   "name": "Smash House Burgers",
+   "cat": "food",
+   "town": "Toms River",
+   "address": "2066 Lakewood Rd, Toms River, NJ 08755",
+   "phone": "(732) 426-3600",
+   "website": "https://www.smashhouseburgers.com/",
+   "kind": "Burger restaurant",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=eVLyPehWjI4",
+   "video_month": "2026-04",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "Restaurant"
+  },
+  {
+   "name": "Kosher Square Pizza",
+   "cat": "food",
+   "town": "Toms River",
+   "address": "2172 Lakewood Rd, Toms River, NJ 08755",
+   "phone": "(732) 217-2533",
+   "website": "https://koshersquarepizzatomsriver.com/",
+   "kind": "Pizza",
+   "hours": [
+    [
+     "Sun to Thu",
+     "11:00 am to 8:00 pm"
+    ],
+    [
+     "Fri",
+     "11:00 am to 2:00 pm"
+    ],
+    [
+     "Motzei Shabbos",
+     "1 hour after Shabbos to 12:00 am"
+    ]
+   ],
+   "video": "https://www.youtube.com/watch?v=4qPS1vRbWo4",
+   "video_month": "2026-11",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "Restaurant"
+  },
+  {
+   "name": "Mendelsohn's Pizza",
+   "cat": "food",
+   "town": "Toms River",
+   "address": "2360 Lakewood Rd, Toms River, NJ 08755",
+   "phone": "(732) 884-0600",
+   "website": null,
+   "kind": "Pizza",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=qHbzEQrK1F8",
+   "video_month": "2026-05",
+   "source": "its own online-ordering page",
+   "checked": "2026-12-25",
+   "ld": "Restaurant"
+  },
+  {
+   "name": "Tapas",
+   "cat": "food",
+   "town": "Toms River",
+   "address": "1580 Lakewood Rd, Toms River, NJ 08755",
+   "phone": "(732) 660-1700",
+   "website": null,
+   "kind": "Tapas restaurant",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=k0jWagluTPQ",
+   "video_month": "2026-05",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "Restaurant"
+  },
+  {
+   "name": "Pescada",
+   "cat": "food",
+   "town": "Jackson",
+   "address": "109 N County Line Rd, Jackson, NJ 08527",
+   "phone": "(732) 730-4655",
+   "website": null,
+   "kind": "Dairy restaurant",
+   "hours": [
+    [
+     "Sun to Thu",
+     "11:30 am to 10:00 pm"
+    ]
+   ],
+   "video": "https://jewishtidbits.com/the-pescada-jackson-opens-its-doors-get-a-first-look-at-some-of-their-signature-dishes/",
+   "video_month": "2026-02",
+   "source": "a Jewish Link article (July 2026)",
+   "checked": "2026-12-25",
+   "ld": "Restaurant"
+  },
+  {
+   "name": "Sushi Tari",
+   "cat": "food",
+   "town": "Jackson",
+   "address": "255 S New Prospect Rd, Jackson, NJ 08527",
+   "phone": "(732) 965-8888",
+   "website": "https://www.sushitari.com/",
+   "kind": "Sushi",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=ikNJiFBzchg",
+   "video_month": "2026-12",
+   "source": "its own website",
+   "checked": "2026-12-25",
+   "ld": "Restaurant"
+  },
+  {
+   "name": "TeyAvon",
+   "cat": "food",
+   "town": "Jackson",
+   "address": "255 S New Prospect Rd, Jackson, NJ 08527",
+   "phone": "(732) 884-0000",
+   "website": "https://www.teyavon.com/",
+   "kind": "Chinese food",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=ikNJiFBzchg",
+   "video_month": "2026-12",
+   "source": "its own website",
+   "checked": "2026-12-25",
+   "ld": "Restaurant"
+  },
+  {
+   "name": "Rosemary Artisanal Bagelry",
+   "cat": "cafe",
+   "town": "Lakewood",
+   "address": "500 Boulevard of the Americas, Lakewood, NJ 08701",
+   "phone": "(732) 835-3000",
+   "website": "https://www.rosemarybagelry.com/",
+   "kind": "Bagels and cafe",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=Q3qCbpdeOc0",
+   "video_month": "2026-12",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "Bakery"
+  },
+  {
+   "name": "Oh Délices Pâtisserie",
+   "cat": "cafe",
+   "town": "Lakewood",
+   "address": "1091 River Ave, Lakewood, NJ 08701 (Todd Plaza)",
+   "phone": "(732) 719-5662",
+   "website": null,
+   "kind": "French bakery and cafe",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=Lf7ZPPMduts",
+   "video_month": "2026-09",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "Bakery"
+  },
+  {
+   "name": "Lutali Café",
+   "cat": "cafe",
+   "town": "Toms River",
+   "address": "2066 Lakewood Rd, Unit 5, Toms River, NJ 08755",
+   "phone": "(732) 820-6925",
+   "website": "http://www.lutali.com/",
+   "kind": "Italian-style dairy cafe",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=WDKJ7sD5QF0",
+   "video_month": "2026-03",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "Restaurant"
+  },
+  {
+   "name": "Angels",
+   "cat": "shop",
+   "town": "Lakewood",
+   "address": "1200 River Ave, Lakewood, NJ 08701",
+   "phone": "(732) 456-6188",
+   "website": null,
+   "kind": "Boys' and girls' clothing",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=_HFREEQIYss",
+   "video_month": "2026-08",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "ClothingStore"
+  },
+  {
+   "name": "Perfect Pleats",
+   "cat": "shop",
+   "town": "Lakewood",
+   "address": "1106 River Ave, Lakewood, NJ 08701",
+   "phone": "(732) 994-3694",
+   "website": "https://perfectpleats.com/",
+   "kind": "School uniforms",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=yIEQDp8QR_0",
+   "video_month": "2026-08",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "ClothingStore"
+  },
+  {
+   "name": "Prachim Floral Design",
+   "cat": "shop",
+   "town": "Lakewood",
+   "address": "1091 River Ave, Unit 5, Lakewood, NJ 08701 (Todd Plaza)",
+   "phone": "(732) 772-2446",
+   "website": "https://prachim.com/",
+   "kind": "Florist",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=r7TThlWPgSM",
+   "video_month": "2026-05",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "Florist"
+  },
+  {
+   "name": "Fig",
+   "cat": "shop",
+   "town": "Lakewood",
+   "address": "361 Cedar Bridge Ave, Lakewood, NJ 08701",
+   "phone": "(347) 240-2482",
+   "website": "https://figkosher.com/",
+   "kind": "Kosher phone store",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=UD3p_mkXZ6U",
+   "video_month": "2026-01",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "Store"
+  },
+  {
+   "name": "Shtreimel Renew",
+   "cat": "shop",
+   "town": "Lakewood",
+   "address": "525 E County Line Rd #11, Lakewood, NJ 08701",
+   "phone": "(732) 523-1559",
+   "website": null,
+   "kind": "Shtreimel cleaning and repair",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=7ebM8yOb7zo",
+   "video_month": "2026-03",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "LocalBusiness"
+  },
+  {
+   "name": "Lana K Fine Jewelry",
+   "cat": "shop",
+   "town": "Toms River",
+   "address": "2170 Lakewood Rd, Suite 201A, Toms River, NJ 08755",
+   "phone": "(732) 898-6090",
+   "website": null,
+   "kind": "Jewelry store",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=Mk37JZsQ_6Y",
+   "video_month": "2026-03",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "JewelryStore"
+  },
+  {
+   "name": "The Alo Venue",
+   "cat": "fun",
+   "town": "Lakewood",
+   "address": "500 Boulevard of the Americas, Lakewood, NJ 08701",
+   "phone": "(732) 231-4400",
+   "website": null,
+   "kind": "Event hall for simchas",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=uo7MYkW40n8",
+   "video_month": "2026-10",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "EventVenue"
+  },
+  {
+   "name": "Wiggle Room",
+   "cat": "fun",
+   "town": "Toms River",
+   "address": "2066 Lakewood Rd, Toms River, NJ 08755",
+   "phone": "(732) 732-3568",
+   "website": "https://www.wiggleroomusa.com/",
+   "kind": "Kids' indoor play, party rooms",
+   "hours": [
+    [
+     "Sun, Mon, Wed",
+     "10:00 am to 6:30 pm"
+    ],
+    [
+     "Tue, Thu",
+     "3:00 pm to 6:30 pm"
+    ],
+    [
+     "Fri",
+     "10:00 am to 2:00 pm"
+    ],
+    [
+     "Sat night",
+     "6:30 pm to 9:30 pm"
+    ]
+   ],
+   "video": "https://www.youtube.com/watch?v=dZcf_MnY4os",
+   "video_month": "2026-02",
+   "source": "its own website",
+   "checked": "2026-12-25",
+   "ld": "EntertainmentBusiness"
+  },
+  {
+   "name": "Hoopla",
+   "cat": "fun",
+   "town": "Toms River",
+   "address": "1 S Main St, Suite A-4, Toms River, NJ 08757",
+   "phone": "(718) 480-0444",
+   "website": "https://hooplavip.com/",
+   "kind": "Laser tag, soft play, party rooms",
+   "hours": [],
+   "video": "https://www.youtube.com/watch?v=pMVygTSULMU",
+   "video_month": "2026-01",
+   "source": "its Google Maps listing",
+   "checked": "2026-12-25",
+   "ld": "EntertainmentBusiness"
+  }
+ ]
+}
