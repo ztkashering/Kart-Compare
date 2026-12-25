@@ -1449,6 +1449,8 @@ def footer_html(stores, current_slug=None, about_current=False):
       <a href="lakewood-kosher-directory/">Lakewood kosher directory</a>
       <a href="best-kosher-grocery-deals-lakewood/">Best kosher deals this week</a>
       <a href="lakewood-kosher-grocery-stats/">Lakewood grocery stats</a>
+      <a href="lakewood-grocery-sales-report/">Weekly sales report</a>
+      <a href="lakewood-kosher-grocery-data/">Data for press</a>
       <a href="jackson-howell-nj-kosher-grocery-specials/">Jackson &amp; Howell kosher specials</a>
       {"".join(f'<a href="lakewood-kosher-{re.sub(r"[^a-z0-9]+", "-", c.lower().replace("&", "and")).strip("-")}-specials/">{c} specials</a>' for c in ICONS)}
     </div>
@@ -3247,6 +3249,7 @@ def build_stats_pages(all_deals, stores):
 # off (only where the store shows a regular price) and head-to-head: the
 # same product (same words and same size) on special at 2+ stores.
 PRICE_CHECK_PATH = "lakewood-kosher-price-comparison/"
+PRESS_PATH = "lakewood-kosher-grocery-data/"
 ARCHIVE_DIR = Path(__file__).parent / "docs" / "data"
 STAT_GROUPS = [
     ("meat", "Meat", "meat", ["Beef & Meat", "Deli & Franks"]),
@@ -3499,9 +3502,329 @@ def build_stats_v2(all_deals, stores):
     return pages, matchups
 
 
+# ---------------------------------------------------------------- stats v3
+REPORT_HUB_PATH = "lakewood-grocery-sales-report/"
+LEADERBOARD_PATH = "lakewood-grocery-store-leaderboard/"
+
+
+def report_href(day):
+    return f"lakewood-grocery-sales-report-{day}/"
+
+
+def report_card_href(slug):
+    return f"{slug}-sales-report-card/"
+
+
+def svg_bars(rows, unit=""):
+    """Simple horizontal bar chart: rows = [(label, value)]. Inline SVG, no JS."""
+    if not rows:
+        return ""
+    mx = max(v for _, v in rows) or 1
+    h = 24 * len(rows) + 8
+    out = [f'<svg viewBox="0 0 600 {h}" width="100%" role="img" aria-label="bar chart" style="max-width:640px;font-family:inherit">']
+    for i, (lab, v) in enumerate(rows):
+        y = 6 + 24 * i
+        w = max(2, int(360 * v / mx))
+        out.append(f'<text x="0" y="{y + 14}" font-size="12" fill="#334155">{_esc(lab)[:28]}</text>'
+                   f'<rect x="190" y="{y + 2}" width="{w}" height="16" rx="4" fill="#1D3FEB" opacity=".85"></rect>'
+                   f'<text x="{196 + w}" y="{y + 14}" font-size="12" fill="#0F172A">{v:g}{unit}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def _week_summary(deals):
+    """Everything the weekly report needs, from one week's deals."""
+    grouped = collections.defaultdict(list)
+    for d in deals:
+        grouped[d["store_slug"]].append(d)
+    by_store = {k: _store_stats(v) for k, v in grouped.items()}
+    matchups = price_matchups(deals)
+    played, won = _h2h_tally(matchups)
+    rated = {k: won.get(k, 0) / played[k] for k in played if played[k] >= 5}
+    ranked = {k: v for k, v in by_store.items() if v["n_reg"] >= STATS_MIN_N}
+    groups = {g[0]: _group_stats(deals, matchups, g[3]) for g in STAT_GROUPS}
+    pcts = [p for p in (_pct_off(d) for d in deals) if p is not None]
+    return {"by_store": by_store, "matchups": matchups, "played": played, "won": won,
+            "h2h_best": max(rated, key=lambda k: (rated[k], played[k])) if rated else None,
+            "most": max(by_store, key=lambda k: by_store[k]["n"]) if by_store else None,
+            "deep": max(ranked, key=lambda k: ranked[k]["avg"]) if ranked else None,
+            "groups": groups, "avg_all": (100 * sum(pcts) / len(pcts)) if pcts else None,
+            "under1": sum(1 for d in deals if d["sale_price"] <= 1.0), "n": len(deals)}
+
+
+def _stat_lines(S, names, week):
+    """Plain, quotable one-line findings, each true to the data."""
+    L = []
+    if S["most"]:
+        L.append(f'{names[S["most"]]} had the most kosher grocery specials in the {TOWN} area for {week}, with {S["by_store"][S["most"]]["n"]}.')
+    if S["h2h_best"]:
+        k = S["h2h_best"]
+        L.append(f'On products sold on special at more than one store, {names[k]} had the lowest price on {S["won"].get(k, 0)} of {S["played"][k]} ({round(100 * S["won"].get(k, 0) / S["played"][k])}%).')
+    if S["deep"]:
+        L.append(f'{names[S["deep"]]} gave the biggest average discount, {round(100 * S["by_store"][S["deep"]]["avg"], 1)}% off across items with a regular price shown.')
+    for key, lab in (("meat", "meat"), ("chicken", "chicken"), ("candy", "candy and chocolate"), ("nosh", "nosh")):
+        w = S["groups"][key][3].get("most")
+        if w and len(w) == 1:
+            L.append(f'Most {lab} specials: {names[w[0]]} ({S["groups"][key][2][w[0]]["n"]}).')
+    if S["avg_all"] is not None:
+        L.append(f'Across {S["n"]} specials, the average discount was {round(S["avg_all"], 1)}% where stores showed a regular price; {S["under1"]} items were $1 or less.')
+    return L
+
+
+def build_report_page(day, deals, stores, is_latest):
+    names = {s["slug"]: s["name"] for s in stores}
+    S = _week_summary(deals)
+    week = date_span_text(deals)
+    nice = friendly_date(date.fromisoformat(day))
+    lines = _stat_lines(S, names, week)
+    sec = []
+    for g in STAT_GROUPS:
+        ds, ms, rows, win = S["groups"][g[0]]
+        f = lambda m: _names_join(win[m], names) if m in win else "&ndash;"
+        sec.append([f'<a href="{group_href(g[0])}">{_esc(g[1].split(" (")[0])}</a>', len(ds), f("most"), f("h2h"), f("deep")])
+    chart = svg_bars([(names[k], S["by_store"][k]["n"]) for k in sorted(S["by_store"], key=lambda k: -S["by_store"][k]["n"])])
+    pct = lambda d: _pct_off(d) or 0
+    top = sorted([d for d in deals if pct(d) >= 0.4], key=lambda d: (-pct(d), d["sale_price"]))[:10]
+    cards = " &middot; ".join(f'<a href="{report_card_href(k)}">{_esc(names[k])}</a>' for k in sorted(S["by_store"], key=lambda k: names[k]))
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": f"{TOWN} Kosher Grocery Sales Report: {week}",
+          "datePublished": day, "dateModified": UPDATED_ON.isoformat(), "author": {"@type": "Organization", "name": BRAND_NAME},
+          "publisher": {"@type": "Organization", "name": BRAND_NAME}, "mainEntityOfPage": f"{SITE_URL}/{report_href(day)}"}
+    body = (STATS_CSS + DIR_CSS
+            + f'<p class="sec-intro">The weekly sales report for kosher grocery stores in and around {TOWN}, NJ: prices from {nice} '
+              f'(sale week {week}), {S["n"]} specials at {len(S["by_store"])} stores. Every number comes from the specials on this site, '
+              f'read from each store\'s own flyer or site.</p>'
+            + '<div class="dir-card"><h2>Key findings</h2><ul>' + "".join(f"<li>{_esc(l)}</li>" for l in lines) + "</ul></div>"
+            + f'<div class="dir-card"><h2>Specials by store</h2>{chart}</div>'
+            + '<div class="dir-card"><h2>Best sales by section</h2>'
+            + _stats_table(sec, ["Section", "Specials", "Most specials", "Cheapest on same product", "Biggest avg discount"]) + "</div>"
+            + (f'<div class="dir-card"><h2>Biggest discounts of the week</h2>{deal_items_html(top)}</div>' if top else "")
+            + f'<div class="dir-card"><h2>Store report cards</h2><p class="dir-line">{cards}</p></div>'
+            + f'<p class="dir-line"><a href="{REPORT_HUB_PATH}">All weekly reports</a> &middot; <a href="{LEADERBOARD_PATH}">Leaderboard over time</a> &middot; '
+              f'<a href="{PRESS_PATH}">Data for press</a></p>'
+            + STATS_HOW + GROUP_HOW + f'<script type="application/ld+json">{json.dumps(ld)}</script>' + store_links_box(stores))
+    return simple_page(
+        stores, f"{TOWN} Kosher Grocery Sales Report, {nice}",
+        f"Kosher grocery sales in {TOWN}, NJ, {week}: who had the most specials, the lowest prices and the biggest discounts.",
+        report_href(day), f"{TOWN} kosher grocery sales report: {nice}", f"Sale week {week}", body)
+
+
+def _load_archives():
+    out = []
+    for f in sorted(ARCHIVE_DIR.glob("deals-*.json")):
+        try:
+            j = json.loads(f.read_text())
+            out.append((j["prices_from"], j["deals"]))
+        except Exception:
+            pass
+    return out
+
+
+def build_leaderboard_page(stores, hist):
+    names = {s["slug"]: s["name"] for s in stores}
+    weeks = [h for h in hist if h.get("winners")]
+    wins = collections.Counter()
+    by_sec = collections.defaultdict(collections.Counter)
+    for h in weeks:
+        for key, w in h["winners"].items():
+            for m in ("most", "h2h", "deep"):
+                for sl in w.get(m, []):
+                    wins[sl] += 1
+                    by_sec[key][sl] += 1
+    h2h_tot = collections.defaultdict(lambda: [0, 0])
+    for h in weeks:
+        for sl, (w, p) in (h.get("h2h") or {}).items():
+            h2h_tot[sl][0] += w
+            h2h_tot[sl][1] += p
+    # streaks: consecutive most-recent weeks a store won a section (any measure)
+    streak = {}
+    for g in STAT_GROUPS:
+        cur = None
+        n = 0
+        for h in reversed(weeks):
+            w = set(sum((h["winners"].get(g[0], {}).get(m, []) for m in ("most", "h2h", "deep")), []))
+            if cur is None:
+                if not w:
+                    break
+                cur, n = w, 1
+            else:
+                cur = cur & w
+                if not cur:
+                    break
+                n += 1
+        if cur:
+            streak[g[0]] = (sorted(cur), n)
+    rows = [[f'<a href="{report_card_href(k)}">{_esc(names.get(k, k))}</a>', wins[k],
+             (f'{h2h_tot[k][0]} of {h2h_tot[k][1]}' if h2h_tot[k][1] else "&ndash;")] for k in sorted(wins, key=lambda k: -wins[k])]
+    srows = []
+    for g in STAT_GROUPS:
+        c = by_sec[g[0]]
+        lead = ", ".join(f"{names.get(k, k)} ({v})" for k, v in c.most_common(3)) or "&ndash;"
+        st = streak.get(g[0])
+        srows.append([f'<a href="{group_href(g[0])}">{_esc(g[1].split(" (")[0])}</a>', _esc(lead),
+                      (f'{_esc(" and ".join(names.get(k, k) for k in st[0]))}: {st[1]} week{"s" if st[1] > 1 else ""}' if st else "&ndash;")])
+    nweeks = len(weeks)
+    started = friendly_date(date.fromisoformat(weeks[0]["date"])) if weeks else friendly_date(UPDATED_ON)
+    chart = svg_bars([(names.get(k, k), v) for k, v in wins.most_common(10)])
+    body = (STATS_CSS + DIR_CSS
+            + f'<p class="sec-intro">Which {TOWN}-area kosher grocery store wins the most, week after week. Each week every section '
+              f'(meat, chicken, fish, dairy, produce, candy, nosh and more) has up to three titles: most specials, cheapest on the same '
+              f'product, and biggest average discount. This board adds them up. <b>Tracking began {started}; {nhweeks_text(nweeks)} so far</b>, '
+              f'so early standings will move as weeks are added.</p>'
+            + f'<div class="dir-card"><h2>Section titles won</h2>{chart}'
+            + _stats_table(rows, ["Store", "Section titles won", "Cheapest on same product (all weeks)"]) + "</div>"
+            + '<div class="dir-card"><h2>By section</h2>' + _stats_table(srows, ["Section", "Most titles", "Current streak"]) + "</div>"
+            + f'<p class="dir-line"><a href="{REPORT_HUB_PATH}">Weekly reports</a> &middot; <a href="{STATS_PATH}">This week\'s stats</a> &middot; <a href="{PRESS_PATH}">Data for press</a></p>'
+            + f'<p class="dir-src">How we count: one title per measure per section per week, using the same rules as the weekly section pages '
+              f'(minimum counts before a winner is named; ties give each tied store the title). A streak is the number of most recent weeks in '
+              f'a row the same store won at least one title in that section.</p>' + store_links_box(stores))
+    return simple_page(
+        stores, f"{TOWN} Kosher Grocery Store Leaderboard: Who Wins Most",
+        f"Running leaderboard of {TOWN} kosher grocery stores: section titles won each week for most specials, lowest prices and "
+        f"biggest discounts, with streaks.",
+        LEADERBOARD_PATH, f"{TOWN} kosher grocery store leaderboard", f"{nhweeks_text(nweeks)} tracked &middot; updated {friendly_date(UPDATED_ON)}", body)
+
+
+def nhweeks_text(n):
+    return f"{n} week" + ("" if n == 1 else "s")
+
+
+def build_report_card(slug, deals, stores, hist):
+    names = {s["slug"]: s["name"] for s in stores}
+    S = _week_summary(deals)
+    me = S["by_store"][slug]
+    week = date_span_text(deals)
+    order = sorted(S["by_store"], key=lambda k: -S["by_store"][k]["n"])
+    rank = order.index(slug) + 1
+    rows = []
+    titles = []
+    for g in STAT_GROUPS:
+        ds, ms, grow, win = S["groups"][g[0]]
+        r = grow.get(slug)
+        if not r:
+            continue
+        srt = sorted(grow, key=lambda k: -grow[k]["n"])
+        mine = [lab for m, lab in (("most", "most specials"), ("h2h", "cheapest on same product"), ("deep", "biggest avg discount")) if slug in win.get(m, [])]
+        titles += [f'{g[1].split(" (")[0]}: {t}' for t in mine]
+        rows.append([f'<a href="{group_href(g[0])}">{_esc(g[1].split(" (")[0])}</a>', r["n"], f"#{srt.index(slug) + 1} of {len(srt)}",
+                     (f'{r["won"]} of {r["played"]}' if r["played"] else "&ndash;"), ", ".join(mine) or "&ndash;"])
+    past = [h for h in hist if h.get("winners")]
+    tw = sum(1 for h in past for w in h["winners"].values() for m in ("most", "h2h", "deep") if slug in w.get(m, []))
+    p = S["played"].get(slug, 0)
+    w = S["won"].get(slug, 0)
+    facts = [f'{me["n"]} specials this week, #{rank} of {len(order)} stores.',
+             f'{me["under1"]} items at $1 or less.']
+    if p:
+        facts.append(f'Lowest price on {w} of the {p} products it had on special that another store also had on special.')
+    if me["n_reg"] >= STATS_MIN_N:
+        facts.append(f'Average {round(100 * me["avg"], 1)}% off across {me["n_reg"]} items where it shows a regular price.')
+    else:
+        facts.append("Posts sale prices only (no regular price shown), so it is compared by specials and same-product prices.")
+    nm = names[slug]
+    body = (STATS_CSS + DIR_CSS
+            + f'<p class="sec-intro">How {nm}\'s weekly specials compare with the other kosher grocery stores in and around {TOWN} '
+              f'(sale week {week}). Every number comes from the specials on this site, read from {nm}\'s own flyer or site.</p>'
+            + '<div class="dir-card"><h2>This week at a glance</h2><ul>' + "".join(f"<li>{_esc(x)}</li>" for x in facts) + "</ul>"
+            + (f'<p class="dir-line"><b>Titles this week:</b> {_esc("; ".join(titles))}</p>' if titles else "")
+            + f'<p class="dir-line"><b>Section titles since tracking began:</b> {tw} (<a href="{LEADERBOARD_PATH}">leaderboard</a>)</p></div>'
+            + '<div class="dir-card"><h2>By section</h2>' + _stats_table(rows, ["Section", "Specials", "Rank by specials", "Cheapest on same product", "Titles"]) + "</div>"
+            + f'<p class="dir-line"><a href="{store_href(slug)}">See all {me["n"]} {nm} specials &rarr;</a> &middot; <a href="{REPORT_HUB_PATH}">Weekly reports</a></p>'
+            + STATS_HOW + store_links_box(stores))
+    short = nm.split(" (")[0]
+    return simple_page(
+        stores, f"{short} Sales Report Card: How Its Specials Compare",
+        f"How {short}'s weekly kosher specials compare with other {TOWN}-area stores: specials by section, rank, same-product prices "
+        f"and titles won.",
+        report_card_href(slug), f"{nm} sales report card", f"Sale week {week} &middot; updated {friendly_date(UPDATED_ON)}", body)
+
+
+def build_press_page(all_deals, stores):
+    """Data page for journalists: headline numbers, quotable lines, method,
+    sources and how to cite. Everything from this week's deals."""
+    names = {s["slug"]: s["name"] for s in stores}
+    S = _week_summary(all_deals)
+    week = date_span_text(all_deals)
+    lines = _stat_lines(S, names, week)
+    arch = sorted(p.name for p in ARCHIVE_DIR.glob("deals-*.json"))
+    started = arch[0][6:16] if arch else UPDATED_ON.isoformat()
+    big = (f'<div class="st-big"><div><b>{S["n"]}</b>kosher specials tracked this week</div>'
+           f'<div><b>{len(S["by_store"])}</b>stores</div>'
+           + (f'<div><b>{round(S["avg_all"], 1)}%</b>average discount (where a regular price is shown)</div>' if S["avg_all"] is not None else "")
+           + f'<div><b>{len(S["matchups"])}</b>same-product price matchups</div></div>')
+    src = "".join(f"<li>{_esc(s['name'])}: {_esc(SOURCE_NOTE.get(s['slug'], 'its own weekly flyer or website'))}</li>"
+                  for s in stores if s["slug"] in S["by_store"])
+    cite = f"{BRAND_NAME}, \u201c{TOWN} Kosher Grocery Sales Report,\u201d prices from {friendly_date(UPDATED_ON)}, {SITE_URL}/{report_href(UPDATED_ON.isoformat())}"
+    files = "".join(f'<li><a href="data/{a}">{a}</a></li>' for a in reversed(arch))
+    ld = {"@context": "https://schema.org", "@type": "Dataset", "name": f"{TOWN} kosher grocery weekly specials",
+          "description": f"Weekly sale prices of kosher groceries at {TOWN}, NJ area supermarkets, read from each store's own flyer or website.",
+          "url": f"{SITE_URL}/{PRESS_PATH}", "temporalCoverage": f"{started}/..", "spatialCoverage": f"{TOWN}, New Jersey",
+          "creator": {"@type": "Organization", "name": BRAND_NAME},
+          "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_URL}/data/{a}"} for a in arch]}
+    body = (STATS_CSS + DIR_CSS
+            + f'<p class="sec-intro">Numbers on kosher grocery prices in {TOWN}, NJ that you can quote, with how they were made. '
+              f'This week: sale week {week}, prices read {friendly_date(UPDATED_ON)}.</p>' + big
+            + '<div class="dir-card"><h2>Quotable findings this week</h2><ul>' + "".join(f"<li>{_esc(l)}</li>" for l in lines) + "</ul>"
+            + f'<p class="dir-line muted">Each line is true for the sale week above only. Please give the week when you quote it.</p></div>'
+            + f'<div class="dir-card"><h2>How to cite</h2><p class="dir-line">{_esc(cite)}</p></div>'
+            + f'<div class="dir-card"><h2>What we measure</h2><ul>'
+              f'<li><b>Specials:</b> every item a store lists as on sale for the week, on its own flyer or website. Kosher items only.</li>'
+              f'<li><b>Average % off:</b> only items where the store itself shows a regular price. Stores that post sale prices only are not given a % off; they are compared by the measures below.</li>'
+              f'<li><b>Same-product price (head-to-head):</b> the same product, matched by identical name words and size, on special at two or more stores in the same week. Lowest sale price wins; ties are shared. Win rates are given only for stores with at least 5 matchups.</li>'
+              f'<li><b>Section winners:</b> named only with at least {GROUP_MIN_SPECIALS} specials (most specials), {GROUP_MIN_REG} regular-price items (discount) or {GROUP_MIN_MATCHUPS} matchups (same product) in the section.</li>'
+              f'<li><b>History:</b> tracking began {friendly_date(date.fromisoformat(started))}. Each week\'s full list is saved below.</li></ul></div>'
+            + f'<div class="dir-card"><h2>Limits</h2><ul><li>These are sale prices, not every shelf price, so they show who had the best specials, not who is cheapest overall.</li>'
+              f'<li>NPGS\'s online prices are from its Jackson store and may differ in Lakewood. Moisha\'s is in Howell.</li>'
+              f'<li>A store with no online sale that week is not counted.</li><li>Prices can change; stores have the final word at checkout.</li></ul></div>'
+            + f'<div class="dir-card"><h2>Sources</h2><ul>{src}</ul></div>'
+            + f'<div class="dir-card"><h2>Download the data</h2><p class="dir-line">One file per week (JSON): item, sale price, regular price where shown, unit, section, store and sale dates.</p><ul>{files}</ul></div>'
+            + f'<p class="dir-line"><a href="{REPORT_HUB_PATH}">Weekly reports</a> &middot; <a href="{LEADERBOARD_PATH}">Leaderboard</a> &middot; '
+              f'<a href="{STATS_PATH}">This week\'s stats</a> &middot; Questions: <a href="mailto:{CONTACT_EMAIL}?subject=Press%20question">email us</a></p>'
+            + f'<script type="application/ld+json">{json.dumps(ld)}</script>' + store_links_box(stores))
+    return (PRESS_PATH, simple_page(
+        stores, f"{TOWN} Kosher Grocery Price Data for Press",
+        f"Quotable weekly numbers on kosher grocery sales in {TOWN}, NJ: headline stats, how they're made, sources, downloads and how to cite.",
+        PRESS_PATH, f"{TOWN} kosher grocery price data", f"For press and researchers &middot; updated {friendly_date(UPDATED_ON)}", body))
+
+
+SOURCE_NOTE = {
+    "npgs": "its own online specials page (NPGS says these are its Jackson store's prices)",
+    "moishas": "its own weekly flyer (Howell store)",
+}
+
+
+def build_stats_v3(all_deals, stores):
+    pages = []
+    arch = _load_archives()
+    days = [d for d, _ in arch]
+    for day, deals in arch:
+        pages.append((report_href(day), build_report_page(day, deals, stores, day == days[-1])))
+    names = {s["slug"]: s["name"] for s in stores}
+    latest = days[-1] if days else UPDATED_ON.isoformat()
+    S = _week_summary(all_deals)
+    items = "".join(f'<li><a href="{report_href(d)}">Sales report: prices from {friendly_date(date.fromisoformat(d))}</a></li>' for d in reversed(days))
+    lines = _stat_lines(S, names, date_span_text(all_deals))
+    hub = (STATS_CSS + DIR_CSS + f'<p class="sec-intro">A weekly report on kosher grocery sales in {TOWN}, NJ: who had the most specials, '
+           f'the lowest prices on the same products and the biggest discounts, by section. A new report comes out each time the prices '
+           f'are updated, and each one keeps its own link.</p>'
+           + f'<div class="dir-card"><h2>This week</h2><ul>' + "".join(f"<li>{_esc(l)}</li>" for l in lines) + "</ul>"
+           + f'<p class="dir-line"><a href="{report_href(latest)}">Read this week\'s full report &rarr;</a></p></div>'
+           + f'<div class="dir-card"><h2>All reports</h2><ul>{items}</ul></div>'
+           + f'<p class="dir-line"><a href="{LEADERBOARD_PATH}">Leaderboard over time</a> &middot; <a href="{PRESS_PATH}">Data for press</a></p>' + store_links_box(stores))
+    pages.append((REPORT_HUB_PATH, simple_page(
+        stores, f"{TOWN} Kosher Grocery Sales Report (Weekly)",
+        f"The weekly report on kosher grocery sales in {TOWN}, NJ: most specials, lowest prices and biggest discounts by store and "
+        f"section, with every past week.",
+        REPORT_HUB_PATH, f"{TOWN} kosher grocery sales report", f"Weekly &middot; latest: prices from {friendly_date(date.fromisoformat(latest))}", hub)))
+    hist = json.loads(STATS_HISTORY.read_text()) if STATS_HISTORY.exists() else []
+    pages.append((LEADERBOARD_PATH, build_leaderboard_page(stores, hist)))
+    for sl in sorted({d["store_slug"] for d in all_deals}):
+        pages.append((report_card_href(sl), build_report_card(sl, all_deals, stores, hist)))
+    pages.append(build_press_page(all_deals, stores))
+    return pages
+
+
 def extra_seo_pages(all_deals, stores):
     """(path, html) for every section page and the store list page."""
-    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores)), (BEST_PATH, build_best_page(all_deals, stores))] + directory_pages(stores) + build_stats_pages(all_deals, stores) + build_stats_v2(all_deals, stores)[0]
+    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores)), (BEST_PATH, build_best_page(all_deals, stores))] + directory_pages(stores) + build_stats_pages(all_deals, stores) + build_stats_v2(all_deals, stores)[0] + build_stats_v3(all_deals, stores)
     pages += [(category_href(c), build_category_page(c, all_deals, stores)) for c in CATEGORY_LIST]
     pages += [(store_section_href(sl, c), build_store_section_page(sl, c, all_deals, stores)) for sl, c in STORE_SECTION_PAGES]
     return pages
