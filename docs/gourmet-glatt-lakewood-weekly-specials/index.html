@@ -163,6 +163,32 @@ a { color: inherit; }
 .signup-result { margin-top: 10px; font-size: 13px; font-weight: 600; }
 .signup-result.ok { color: var(--success); }
 .signup-result.err { color: var(--error); }
+.show-more-btn { display: block; margin: 18px auto 8px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+.show-more-btn[hidden] { display: none; }
+/* ---------- Menu + grouped footer (Dec 25 audit) ---------- */
+.site-menu { flex: 0 0 auto; }
+.site-menu > summary { list-style: none; cursor: pointer; display: inline-block; background: rgba(255,255,255,0.95); color: var(--brand); font-weight: 800; border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+.site-menu > summary::-webkit-details-marker { display: none; }
+.site-menu .sm-panel { position: fixed; inset: 0; z-index: 1000; background: #fff; color: #0F172A; overflow-y: auto; padding: 16px 20px 40px; }
+.sm-top { display: flex; justify-content: space-between; align-items: center; font-size: 18px; margin-bottom: 8px; }
+.sm-close { border: 0; background: #F1F5F9; border-radius: 999px; width: 40px; height: 40px; font-size: 24px; cursor: pointer; }
+.sm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px; max-width: 1000px; margin: 0 auto; }
+.sm-col a { display: block; padding: 9px 0; border-bottom: 1px solid #EEF2F7; color: #0F172A !important; text-decoration: none; font-size: 15px; opacity: 1 !important; background: none !important; }
+.sm-h { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #64748B; font-weight: 800; margin: 6px 0 2px; }
+.sm-note { max-width: 1000px; margin: 14px auto 0; font-size: 13px; color: #475569; }
+.sm-note a { color: #1D3FEB !important; background: none !important; padding: 0 !important; display: inline !important; }
+.footer-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 22px; text-align: left; margin: 14px 0 6px; }
+.fg-h { font-weight: 800; font-size: 13px; margin-bottom: 4px; }
+.fg a { display: block; font-size: 13px; text-decoration: none; opacity: .85; padding: 3px 0; }
+.fg a:hover { opacity: 1; }
+.fg-wide { text-align: left; margin: 8px 0; }
+.fg-row { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.fg-row a { display: inline; }
+.idle-stores { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
+.idle-stores a { color: var(--brand); }
+
+.guide-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 22px; }
+.guide-row a { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 14px; text-decoration: none; color: var(--brand-dark, #1D3FEB); }
 
 /* ---------- Community request card ---------- */
 .serving-badge {
@@ -570,10 +596,10 @@ a { color: inherit; }
     </a>
     <div class="header-search">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" id="search" placeholder="Search all items (typos OK)...">
+      <input type="text" id="search" aria-label="Search all items" placeholder="Search all items (typos OK)...">
     </div>
     <div class="nav-links">
-      <a href="index.html">Home</a><a href="about.html">About</a><a href="aisle-9-lakewood-weekly-specials/">Aisle 9</a><a href="aldi.html">Aldi</a><a href="bingo.html">Bingo</a><a href="evergreen-lakewood-weekly-specials/">Evergreen</a><a href="foodex-lakewood-weekly-specials/">Foodex</a><a href="gourmet-glatt-lakewood-weekly-specials/" class="current">Gourmet Glatt</a><a href="kosher-village-lakewood-weekly-specials/">Kosher Village</a><a href="kosher-west-lakewood-weekly-specials/">Kosher West</a><a href="moishas-howell-weekly-specials/">Moisha's (Howell)</a><a href="npgs-jackson-weekly-specials/">NPGS (Jackson prices)</a><a href="nutmeg-lakewood-weekly-specials/">Nutmeg</a><a href="seasons-lakewood-weekly-specials/">Seasons</a><a href="shoprite.html">ShopRite</a>
+      <details class="site-menu"><summary aria-label="Open menu">&#9776; Menu</summary><div class="sm-panel"><div class="sm-top"><b>Menu</b><button type="button" class="sm-close" onclick="this.closest('details').open=false" aria-label="Close menu">&times;</button></div><div class="sm-grid"><div class="sm-col"><div class="sm-h">Deals</div><a href="index.html#deals">All specials this week</a><a href="best-kosher-grocery-deals-lakewood/">Best deals this week</a><a href="lakewood-kosher-price-comparison/">Same product, different price</a><a href="jackson-howell-nj-kosher-grocery-specials/">Jackson &amp; Howell specials</a></div><div class="sm-col"><div class="sm-h">Stores</div><a href="aisle-9-lakewood-weekly-specials/">Aisle 9</a><a href="evergreen-lakewood-weekly-specials/">Evergreen</a><a href="foodex-lakewood-weekly-specials/">Foodex</a><a href="gourmet-glatt-lakewood-weekly-specials/">Gourmet Glatt</a><a href="kosher-village-lakewood-weekly-specials/">Kosher Village</a><a href="kosher-west-lakewood-weekly-specials/">Kosher West</a><a href="moishas-howell-weekly-specials/">Moisha's (Howell)</a><a href="npgs-jackson-weekly-specials/">NPGS (Jackson prices)</a><a href="nutmeg-lakewood-weekly-specials/">Nutmeg</a><a href="seasons-lakewood-weekly-specials/">Seasons</a><a href="lakewood-kosher-supermarkets/">Hours &amp; phone numbers</a></div><div class="sm-col"><div class="sm-h">Stats &amp; reports</div><a href="lakewood-kosher-grocery-stats/">This week's stats</a><a href="lakewood-kosher-sales-by-section/">Sales by section</a><a href="lakewood-grocery-sales-report/">Weekly sales report</a><a href="lakewood-grocery-store-leaderboard/">Leaderboard</a><a href="lakewood-kosher-grocery-data/">Data for press</a></div><div class="sm-col"><div class="sm-h">Directory</div><a href="lakewood-kosher-directory/">Kosher directory</a><a href="lakewood-kosher-pizza/">Pizza</a><a href="lakewood-kosher-takeout/">Takeout</a><a href="lakewood-kosher-bakeries/">Bakeries &amp; bagels</a><a href="lakewood-kosher-wine-stores/">Wine &amp; liquor</a><a href="add-your-business-lakewood/">Add your business</a><a href="about.html">About this site</a></div></div><p class="sm-note">No online sale this week: <a href="aldi.html">Aldi</a>, <a href="bingo.html">Bingo</a>, <a href="shoprite.html">ShopRite</a></p></div></details><a href="index.html">Home</a><a href="best-kosher-grocery-deals-lakewood/">Best deals</a><a href="lakewood-kosher-grocery-stats/">Stats</a><a href="lakewood-kosher-directory/">Directory</a><a href="aisle-9-lakewood-weekly-specials/">Aisle 9</a><a href="evergreen-lakewood-weekly-specials/">Evergreen</a><a href="foodex-lakewood-weekly-specials/">Foodex</a><a href="gourmet-glatt-lakewood-weekly-specials/" class="current">Gourmet Glatt</a><a href="kosher-village-lakewood-weekly-specials/">Kosher Village</a><a href="kosher-west-lakewood-weekly-specials/">Kosher West</a><a href="moishas-howell-weekly-specials/">Moisha's (Howell)</a><a href="npgs-jackson-weekly-specials/">NPGS (Jackson prices)</a><a href="nutmeg-lakewood-weekly-specials/">Nutmeg</a><a href="seasons-lakewood-weekly-specials/">Seasons</a>
     </div>
   </div>
   <div class="header-bottom">
@@ -670,22 +696,7 @@ a { color: inherit; }
   <div class="wrap">
     <div class="fb">The Weekly Specials</div>
     <div>This week's grocery specials in Lakewood, all in one place.</div>
-    <div class="footer-links">
-      <a href="index.html">Home</a><a href="about.html">About</a><a href="aisle-9-lakewood-weekly-specials/">Aisle 9</a><a href="aldi.html">Aldi</a><a href="bingo.html">Bingo</a><a href="evergreen-lakewood-weekly-specials/">Evergreen</a><a href="foodex-lakewood-weekly-specials/">Foodex</a><a href="gourmet-glatt-lakewood-weekly-specials/" class="current">Gourmet Glatt</a><a href="kosher-village-lakewood-weekly-specials/">Kosher Village</a><a href="kosher-west-lakewood-weekly-specials/">Kosher West</a><a href="moishas-howell-weekly-specials/">Moisha's (Howell)</a><a href="npgs-jackson-weekly-specials/">NPGS (Jackson prices)</a><a href="nutmeg-lakewood-weekly-specials/">Nutmeg</a><a href="seasons-lakewood-weekly-specials/">Seasons</a><a href="shoprite.html">ShopRite</a>
-      <a href="privacy.html">Privacy policy</a>
-      <a href="terms.html">SMS terms</a>
-      <a href="mailto:practicer247@gmail.com?subject=Wrong%20price%20on%20The%20Weekly%20Specials">Report a wrong price</a>
-    </div>
-    <div class="footer-links footer-seo">
-      <a href="lakewood-kosher-supermarkets/">Lakewood kosher supermarkets: hours and phone</a>
-      <a href="lakewood-kosher-directory/">Lakewood kosher directory</a>
-      <a href="best-kosher-grocery-deals-lakewood/">Best kosher deals this week</a>
-      <a href="lakewood-kosher-grocery-stats/">Lakewood grocery stats</a>
-      <a href="lakewood-grocery-sales-report/">Weekly sales report</a>
-      <a href="lakewood-kosher-grocery-data/">Data for press</a>
-      <a href="jackson-howell-nj-kosher-grocery-specials/">Jackson &amp; Howell kosher specials</a>
-      <a href="lakewood-kosher-produce-specials/">Produce specials</a><a href="lakewood-kosher-beef-and-meat-specials/">Beef & Meat specials</a><a href="lakewood-kosher-chicken-specials/">Chicken specials</a><a href="lakewood-kosher-deli-and-franks-specials/">Deli & Franks specials</a><a href="lakewood-kosher-fish-specials/">Fish specials</a><a href="lakewood-kosher-prepared-foods-specials/">Prepared Foods specials</a><a href="lakewood-kosher-dips-salads-and-sides-specials/">Dips, Salads & Sides specials</a><a href="lakewood-kosher-dairy-specials/">Dairy specials</a><a href="lakewood-kosher-cheese-specials/">Cheese specials</a><a href="lakewood-kosher-bakery-specials/">Bakery specials</a><a href="lakewood-kosher-frozen-specials/">Frozen specials</a><a href="lakewood-kosher-ice-cream-and-frozen-treats-specials/">Ice Cream & Frozen Treats specials</a><a href="lakewood-kosher-beverages-specials/">Beverages specials</a><a href="lakewood-kosher-breakfast-and-cereal-specials/">Breakfast & Cereal specials</a><a href="lakewood-kosher-baking-specials/">Baking specials</a><a href="lakewood-kosher-pasta-rice-and-grains-specials/">Pasta, Rice & Grains specials</a><a href="lakewood-kosher-sauces-and-condiments-specials/">Sauces & Condiments specials</a><a href="lakewood-kosher-canned-and-jarred-specials/">Canned & Jarred specials</a><a href="lakewood-kosher-pantry-specials/">Pantry specials</a><a href="lakewood-kosher-candy-and-chocolate-specials/">Candy & Chocolate specials</a><a href="lakewood-kosher-chips-and-snacks-specials/">Chips & Snacks specials</a><a href="lakewood-kosher-cookies-and-crackers-specials/">Cookies & Crackers specials</a><a href="lakewood-kosher-paper-and-plastic-specials/">Paper & Plastic specials</a><a href="lakewood-kosher-household-specials/">Household specials</a><a href="lakewood-kosher-health-and-beauty-specials/">Health & Beauty specials</a>
-    </div>
+    <div class="footer-groups"><div class="fg"><div class="fg-h">Deals</div><a href="index.html">This week's specials</a><a href="best-kosher-grocery-deals-lakewood/">Best deals</a><a href="lakewood-kosher-price-comparison/">Price check</a><a href="jackson-howell-nj-kosher-grocery-specials/">Jackson &amp; Howell</a></div><div class="fg"><div class="fg-h">Stores</div><a href="aisle-9-lakewood-weekly-specials/">Aisle 9</a><a href="evergreen-lakewood-weekly-specials/">Evergreen</a><a href="foodex-lakewood-weekly-specials/">Foodex</a><a href="gourmet-glatt-lakewood-weekly-specials/">Gourmet Glatt</a><a href="kosher-village-lakewood-weekly-specials/">Kosher Village</a><a href="kosher-west-lakewood-weekly-specials/">Kosher West</a><a href="moishas-howell-weekly-specials/">Moisha's (Howell)</a><a href="npgs-jackson-weekly-specials/">NPGS (Jackson prices)</a><a href="nutmeg-lakewood-weekly-specials/">Nutmeg</a><a href="seasons-lakewood-weekly-specials/">Seasons</a><a href="lakewood-kosher-supermarkets/">Hours &amp; phone</a><a href="aldi.html">Aldi (no online sale)</a><a href="bingo.html">Bingo (no online sale)</a><a href="shoprite.html">ShopRite (no online sale)</a></div><div class="fg"><div class="fg-h">Stats &amp; reports</div><a href="lakewood-kosher-grocery-stats/">Grocery stats</a><a href="lakewood-kosher-sales-by-section/">Sales by section</a><a href="lakewood-grocery-sales-report/">Weekly report</a><a href="lakewood-grocery-store-leaderboard/">Leaderboard</a><a href="lakewood-kosher-grocery-data/">Data for press</a></div><div class="fg"><div class="fg-h">Directory</div><a href="lakewood-kosher-directory/">Kosher directory</a><a href="add-your-business-lakewood/">Add your business</a></div><div class="fg"><div class="fg-h">About</div><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="terms.html">SMS terms</a><a href="mailto:practicer247@gmail.com?subject=Wrong%20price%20on%20The%20Weekly%20Specials">Report a wrong price</a></div></div><div class="fg fg-wide"><div class="fg-h">Specials by section</div><div class="fg-row"><a href="lakewood-kosher-produce-specials/">Produce</a><a href="lakewood-kosher-beef-and-meat-specials/">Beef & Meat</a><a href="lakewood-kosher-chicken-specials/">Chicken</a><a href="lakewood-kosher-deli-and-franks-specials/">Deli & Franks</a><a href="lakewood-kosher-fish-specials/">Fish</a><a href="lakewood-kosher-prepared-foods-specials/">Prepared Foods</a><a href="lakewood-kosher-dips-salads-and-sides-specials/">Dips, Salads & Sides</a><a href="lakewood-kosher-dairy-specials/">Dairy</a><a href="lakewood-kosher-cheese-specials/">Cheese</a><a href="lakewood-kosher-bakery-specials/">Bakery</a><a href="lakewood-kosher-frozen-specials/">Frozen</a><a href="lakewood-kosher-ice-cream-and-frozen-treats-specials/">Ice Cream & Frozen Treats</a><a href="lakewood-kosher-beverages-specials/">Beverages</a><a href="lakewood-kosher-breakfast-and-cereal-specials/">Breakfast & Cereal</a><a href="lakewood-kosher-baking-specials/">Baking</a><a href="lakewood-kosher-pasta-rice-and-grains-specials/">Pasta, Rice & Grains</a><a href="lakewood-kosher-sauces-and-condiments-specials/">Sauces & Condiments</a><a href="lakewood-kosher-canned-and-jarred-specials/">Canned & Jarred</a><a href="lakewood-kosher-pantry-specials/">Pantry</a><a href="lakewood-kosher-candy-and-chocolate-specials/">Candy & Chocolate</a><a href="lakewood-kosher-chips-and-snacks-specials/">Chips & Snacks</a><a href="lakewood-kosher-cookies-and-crackers-specials/">Cookies & Crackers</a><a href="lakewood-kosher-paper-and-plastic-specials/">Paper & Plastic</a><a href="lakewood-kosher-household-specials/">Household</a><a href="lakewood-kosher-health-and-beauty-specials/">Health & Beauty</a></div></div>
     <div class="fine-print">Prices and sale dates are pulled from each store's own site and updated regularly; they may change without notice. Always confirm at checkout. The Weekly Specials is an independent, unofficial project and is not affiliated with the stores listed.</div>
   </div>
 </div>
@@ -1231,7 +1242,39 @@ function render() {
   grid.innerHTML = "";
   countEl.textContent = filtered.length + " of " + DEALS.length + " deals";
   emptyEl.style.display = filtered.length ? "none" : "block";
-  filtered.forEach(d => {
+  // Dec 25 audit: drawing all 2,600+ cards at once made phones slow, so
+  // cards are drawn 60 at a time; "Show more" (and scrolling near the end)
+  // draws the next 60.
+  RENDER_STATE.list = filtered;
+  RENDER_STATE.shown = 0;
+  drawMore();
+}
+
+const RENDER_STATE = { list: [], shown: 0 };
+const PAGE_SIZE = 60;
+function drawMore() {
+  const next = RENDER_STATE.list.slice(RENDER_STATE.shown, RENDER_STATE.shown + PAGE_SIZE);
+  RENDER_STATE.shown += next.length;
+  next.forEach(drawCard);
+  let more = document.getElementById("showMore");
+  if (!more) {
+    more = document.createElement("button");
+    more.id = "showMore";
+    more.type = "button";
+    more.className = "show-more-btn";
+    more.addEventListener("click", drawMore);
+    grid.insertAdjacentElement("afterend", more);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(es => { if (es[0].isIntersecting && !more.hidden) drawMore(); }, { rootMargin: "600px" }).observe(more);
+    }
+  }
+  const left = RENDER_STATE.list.length - RENDER_STATE.shown;
+  more.hidden = left <= 0;
+  more.textContent = "Show more (" + left + " left)";
+}
+
+function drawCard(d) {
+  {
     const card = document.createElement("div");
     card.className = "card";
     const style = CATEGORY_STYLES[d.category] || { bg: "#F1EFE8", text: "#444441" };
@@ -1282,7 +1325,7 @@ function render() {
       reportProblem(d, this, "category");
     });
     grid.appendChild(card);
-  });
+  }
 }
 
 function todayISOString() {
