@@ -1448,6 +1448,7 @@ def footer_html(stores, current_slug=None, about_current=False):
       <a href="lakewood-kosher-supermarkets/">Lakewood kosher supermarkets: hours and phone</a>
       <a href="lakewood-kosher-directory/">Lakewood kosher directory</a>
       <a href="best-kosher-grocery-deals-lakewood/">Best kosher deals this week</a>
+      <a href="lakewood-kosher-grocery-stats/">Lakewood grocery stats</a>
       <a href="jackson-howell-nj-kosher-grocery-specials/">Jackson &amp; Howell kosher specials</a>
       {"".join(f'<a href="lakewood-kosher-{re.sub(r"[^a-z0-9]+", "-", c.lower().replace("&", "and")).strip("-")}-specials/">{c} specials</a>' for c in ICONS)}
     </div>
@@ -3086,9 +3087,147 @@ q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),k=0;cs.
     return pages
 
 
+STATS_PATH = "lakewood-kosher-grocery-stats/"
+SECTION_STATS_PATH = "lakewood-kosher-sales-by-section/"
+STATS_HISTORY = Path(__file__).parent / "docs" / "stats-history.json"
+STATS_MIN_N = 10  # a store needs this many items with a regular price to be ranked on % off
+
+
+def _pct_off(d):
+    o = d.get("original_price") or 0
+    return (1 - d["sale_price"] / o) if o > d["sale_price"] else None
+
+
+def _store_stats(deals):
+    pcts = [p for p in (_pct_off(d) for d in deals) if p is not None]
+    best = max(deals, key=lambda d: _pct_off(d) or 0) if pcts else None
+    return {"n": len(deals), "n_reg": len(pcts), "avg": (sum(pcts) / len(pcts)) if pcts else None,
+            "best": best, "under1": sum(1 for d in deals if d["sale_price"] <= 1.0)}
+
+
+STATS_HOW = ("<p class=\"dir-src\">How we count: every number on this page comes straight from the specials shown on this site "
+             "(the same list as each store's page), for the sale week shown at the top. A special counts once per item. "
+             "Average % off uses only the items where the store itself shows a regular price, and a store is ranked on it only "
+             f"when it shows a regular price for at least {STATS_MIN_N} items. Multi-buy deals (like 3 for $5) count at the price of one. "
+             "Stores without an online sale this week aren't counted.</p>")
+
+
+def _stats_table(rows, headers):
+    th = "".join(f"<th>{h}</th>" for h in headers)
+    tr = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div style="overflow-x:auto"><table class="st-tbl"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+
+
+STATS_CSS = """<style>
+.st-tbl{border-collapse:collapse;width:100%;font-size:.9rem;margin:6px 0}
+.st-tbl th,.st-tbl td{border-bottom:1px solid #E2E8F0;padding:6px 8px;text-align:left;vertical-align:top}
+.st-tbl th{background:#F1F5F9;font-weight:700}
+.st-big{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.st-big div{background:#EEF2FF;border-radius:12px;padding:10px 14px;min-width:140px}
+.st-big b{display:block;font-size:1.4rem}
+</style>"""
+
+
+def _update_stats_history(all_deals, by_store, names):
+    """Keep one row per sale-data date (DEALS_UPDATED) so the weekly tracker
+    grows with each refresh. A rebuild on the same date replaces its row."""
+    try:
+        hist = json.loads(STATS_HISTORY.read_text())
+    except Exception:
+        hist = []
+    pcts = [p for p in (_pct_off(d) for d in all_deals) if p is not None]
+    ranked = {k: v for k, v in by_store.items() if v["n_reg"] >= STATS_MIN_N}
+    row = {"date": UPDATED_ON.isoformat(), "specials": len(all_deals), "stores": len(by_store),
+           "avg_off": round(100 * sum(pcts) / len(pcts), 1) if pcts else None,
+           "most": names[max(by_store, key=lambda k: by_store[k]["n"])] if by_store else None,
+           "deepest": names[max(ranked, key=lambda k: ranked[k]["avg"])] if ranked else None}
+    hist = [h for h in hist if h.get("date") != row["date"]] + [row]
+    hist.sort(key=lambda h: h["date"])
+    STATS_HISTORY.write_text(json.dumps(hist, indent=1) + "\n")
+    return hist
+
+
+def build_stats_pages(all_deals, stores):
+    names = {s["slug"]: s["name"] for s in stores}
+    grouped = collections.defaultdict(list)
+    for d in all_deals:
+        grouped[d["store_slug"]].append(d)
+    by_store = {k: _store_stats(v) for k, v in grouped.items()}
+    week = date_span_text(all_deals)
+    hist = _update_stats_history(all_deals, by_store, names)
+    pcts = [p for p in (_pct_off(d) for d in all_deals) if p is not None]
+    avg_all = round(100 * sum(pcts) / len(pcts), 1) if pcts else None
+    most = max(by_store, key=lambda k: by_store[k]["n"])
+    ranked = {k: v for k, v in by_store.items() if v["n_reg"] >= STATS_MIN_N}
+    deepest = max(ranked, key=lambda k: ranked[k]["avg"]) if ranked else None
+    link = lambda k: f'<a href="{store_href(k)}">{_esc(names[k])}</a>'
+    big = (f'<div class="st-big"><div><b>{len(all_deals)}</b>specials this week</div><div><b>{len(by_store)}</b>stores with a sale</div>'
+           + (f'<div><b>{avg_all}%</b>average off (where a regular price is shown)</div>' if avg_all is not None else "")
+           + f'<div><b>{sum(v["under1"] for v in by_store.values())}</b>items for $1 or less</div></div>')
+    rows = []
+    for k in sorted(by_store, key=lambda k: -by_store[k]["n"]):
+        v = by_store[k]
+        avg = f'{round(100 * v["avg"], 1)}%' if v["avg"] is not None and v["n_reg"] >= STATS_MIN_N else "not shown by store"
+        b = v["best"]
+        best = (f'{_esc(b["item_name"])}: ${b["sale_price"]:.2f}, was ${b["original_price"]:.2f} ({round(100 * _pct_off(b))}% off)'
+                if b is not None and v["n_reg"] >= STATS_MIN_N else "&ndash;")
+        rows.append([link(k), v["n"], avg, v["under1"], best])
+    leaders = (f'<p class="dir-line"><strong>Most specials this week:</strong> {link(most)}, with {by_store[most]["n"]}.</p>'
+               + (f'<p class="dir-line"><strong>Biggest average discount:</strong> {link(deepest)}, {round(100 * ranked[deepest]["avg"], 1)}% off on average '
+                  f'across {ranked[deepest]["n_reg"]} items with a regular price.</p>' if deepest else ""))
+    hrows = [[friendly_date(date.fromisoformat(h["date"])), h["specials"], h["stores"],
+              f'{h["avg_off"]}%' if h.get("avg_off") is not None else "&ndash;", _esc(h.get("most") or "&ndash;"), _esc(h.get("deepest") or "&ndash;")]
+             for h in reversed(hist)]
+    tracker = (f'<div class="dir-card"><h2>Weekly tracker</h2><p class="dir-line muted">One row each time the prices are refreshed. '
+               f'Tracking began {friendly_date(date.fromisoformat(hist[0]["date"]))}.</p>'
+               + _stats_table(hrows, ["Prices from", "Specials", "Stores", "Avg % off", "Most specials", "Biggest avg discount"]) + "</div>")
+    body = (STATS_CSS + DIR_CSS + f'<p class="sec-intro">This week\'s kosher grocery sale numbers for {TOWN}-area stores ({week}): '
+            f'which store has the most specials, which gives the biggest discounts, and how it changes week to week.</p>'
+            + big + f'<div class="dir-card"><h2>This week\'s leaders</h2>{leaders}</div>'
+            + f'<div class="dir-card"><h2>Store by store</h2>'
+            + _stats_table(rows, ["Store", "Specials", "Avg % off", "$1 or less", "Deepest discount"]) + "</div>"
+            + tracker
+            + f'<p class="dir-line"><a href="{SECTION_STATS_PATH}">Which store has the most sales in each section &rarr;</a> &middot; '
+              f'<a href="{BEST_PATH}">Best deals this week &rarr;</a></p>'
+            + STATS_HOW + store_links_box(stores) + all_category_links_box())
+    p1 = simple_page(
+        stores, f"{TOWN} Kosher Grocery Stats: Most Specials & Biggest Discounts",
+        f"Which {TOWN} kosher grocery store has the most specials and the biggest discounts this week: {len(all_deals)} specials "
+        f"from {len(by_store)} stores, with a weekly tracker.",
+        STATS_PATH, f"{TOWN} kosher grocery stats this week", f"{week} &middot; updated {friendly_date(UPDATED_ON)}", body)
+    # section leaders
+    srows = []
+    for cat in CATEGORY_LIST:
+        cd = [d for d in all_deals if d["category"] == cat]
+        if not cd:
+            continue
+        cnt = collections.Counter(d["store_slug"] for d in cd)
+        top = max(cnt, key=lambda k: (cnt[k], k))
+        cp = collections.defaultdict(list)
+        for d in cd:
+            pp = _pct_off(d)
+            if pp is not None:
+                cp[d["store_slug"]].append(pp)
+        elig = {k: sum(v) / len(v) for k, v in cp.items() if len(v) >= 5}
+        dk = max(elig, key=lambda k: elig[k]) if elig else None
+        srows.append([f'<a href="{category_href(cat)}">{_esc(cat)}</a>', len(cd), f'{link(top)} ({cnt[top]})',
+                      f'{link(dk)} ({round(100 * elig[dk])}% avg)' if dk else "&ndash;"])
+    body2 = (STATS_CSS + DIR_CSS + f'<p class="sec-intro">For each section of the store, which {TOWN}-area kosher supermarket has the most '
+             f'specials this week ({week}), and which gives the biggest average discount. Tap a section to see every special in it.</p>'
+             + f'<div class="dir-card">' + _stats_table(srows, ["Section", "Specials", "Most specials", "Biggest avg discount"]) + "</div>"
+             + STATS_HOW.replace(f"at least {STATS_MIN_N} items", "at least 5 items in that section")
+             + f'<p class="dir-line"><a href="{STATS_PATH}">&larr; All {TOWN} grocery stats</a></p>' + store_links_box(stores))
+    p2 = simple_page(
+        stores, f"Which {TOWN} Kosher Store Has the Most Sales by Section",
+        f"For chicken, meat, produce, dairy and every other section: which {TOWN} kosher supermarket has the most specials and the "
+        f"biggest discounts this week.",
+        SECTION_STATS_PATH, f"{TOWN} kosher sales by section", f"{week} &middot; updated {friendly_date(UPDATED_ON)}", body2)
+    return [(STATS_PATH, p1), (SECTION_STATS_PATH, p2)]
+
+
 def extra_seo_pages(all_deals, stores):
     """(path, html) for every section page and the store list page."""
-    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores)), (BEST_PATH, build_best_page(all_deals, stores))] + directory_pages(stores)
+    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores)), (BEST_PATH, build_best_page(all_deals, stores))] + directory_pages(stores) + build_stats_pages(all_deals, stores)
     pages += [(category_href(c), build_category_page(c, all_deals, stores)) for c in CATEGORY_LIST]
     pages += [(store_section_href(sl, c), build_store_section_page(sl, c, all_deals, stores)) for sl, c in STORE_SECTION_PAGES]
     return pages
