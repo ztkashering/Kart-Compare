@@ -5,6 +5,175 @@
   "stores": 10,
   "avg_off": 23.3,
   "most": "NPGS (Jackson prices)",
-  "deepest": "Kosher Village"
+  "deepest": "Kosher Village",
+  "winners": {
+   "meat": {
+    "most": [
+     "moishas"
+    ],
+    "deep": [
+     "seasons"
+    ]
+   },
+   "chicken": {
+    "most": [
+     "moishas"
+    ],
+    "deep": [
+     "seasons"
+    ]
+   },
+   "fish": {
+    "most": [
+     "kosher-west"
+    ],
+    "deep": [
+     "kosher-west"
+    ]
+   },
+   "dairy": {
+    "most": [
+     "npgs"
+    ],
+    "under2": [
+     "npgs"
+    ],
+    "deep": [
+     "nutmeg"
+    ],
+    "h2h": [
+     "nutmeg",
+     "gourmet-glatt"
+    ]
+   },
+   "produce": {
+    "most": [
+     "kosher-west"
+    ],
+    "under2": [
+     "kosher-west"
+    ]
+   },
+   "candy": {
+    "most": [
+     "foodex"
+    ],
+    "under2": [
+     "npgs"
+    ],
+    "deep": [
+     "npgs"
+    ],
+    "h2h": [
+     "kosher-west"
+    ]
+   },
+   "nosh": {
+    "most": [
+     "npgs"
+    ],
+    "under2": [
+     "kosher-west"
+    ],
+    "deep": [
+     "kosher-village"
+    ],
+    "h2h": [
+     "npgs"
+    ]
+   },
+   "frozen": {
+    "most": [
+     "kosher-west"
+    ],
+    "deep": [
+     "kosher-west"
+    ],
+    "h2h": [
+     "aisle-9",
+     "kosher-village",
+     "moishas"
+    ]
+   },
+   "beverages": {
+    "most": [
+     "kosher-west"
+    ],
+    "under2": [
+     "kosher-west"
+    ],
+    "deep": [
+     "aisle-9"
+    ]
+   },
+   "pantry": {
+    "most": [
+     "foodex"
+    ],
+    "under2": [
+     "foodex",
+     "npgs",
+     "nutmeg"
+    ],
+    "deep": [
+     "kosher-village"
+    ],
+    "h2h": [
+     "nutmeg",
+     "aisle-9"
+    ]
+   },
+   "paper": {
+    "most": [
+     "evergreen",
+     "npgs"
+    ],
+    "under2": [
+     "npgs"
+    ],
+    "deep": [
+     "kosher-village"
+    ]
+   }
+  },
+  "h2h": {
+   "moishas": [
+    4,
+    4
+   ],
+   "seasons": [
+    1,
+    8
+   ],
+   "kosher-west": [
+    9,
+    33
+   ],
+   "nutmeg": [
+    16,
+    36
+   ],
+   "aisle-9": [
+    9,
+    18
+   ],
+   "kosher-village": [
+    2,
+    7
+   ],
+   "npgs": [
+    7,
+    15
+   ],
+   "gourmet-glatt": [
+    2,
+    2
+   ],
+   "evergreen": [
+    2,
+    5
+   ]
+  },
+  "matchups": 60
  }
 ]

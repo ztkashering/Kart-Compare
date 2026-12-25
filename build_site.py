@@ -3108,7 +3108,9 @@ def _store_stats(deals):
 STATS_HOW = ("<p class=\"dir-src\">How we count: every number on this page comes straight from the specials shown on this site "
              "(the same list as each store's page), for the sale week shown at the top. A special counts once per item. "
              "Average % off uses only the items where the store itself shows a regular price, and a store is ranked on it only "
-             f"when it shows a regular price for at least {STATS_MIN_N} items. Multi-buy deals (like 3 for $5) count at the price of one. "
+             f"when it shows a regular price for at least {STATS_MIN_N} items; stores that post sale prices only are compared by specials "
+             "and head-to-head prices instead. Head-to-head means the same product (same name words and size) on special at two or more "
+             "stores, where the lowest sale price wins. Multi-buy deals (like 3 for $5) count at the price of one. "
              "Stores without an online sale this week aren't counted.</p>")
 
 
@@ -3164,6 +3166,8 @@ def build_stats_pages(all_deals, stores):
     big = (f'<div class="st-big"><div><b>{len(all_deals)}</b>specials this week</div><div><b>{len(by_store)}</b>stores with a sale</div>'
            + (f'<div><b>{avg_all}%</b>average off (where a regular price is shown)</div>' if avg_all is not None else "")
            + f'<div><b>{sum(v["under1"] for v in by_store.values())}</b>items for $1 or less</div></div>')
+    matchups = price_matchups(all_deals)
+    played, won = _h2h_tally(matchups)
     rows = []
     for k in sorted(by_store, key=lambda k: -by_store[k]["n"]):
         v = by_store[k]
@@ -3171,8 +3175,17 @@ def build_stats_pages(all_deals, stores):
         b = v["best"]
         best = (f'{_esc(b["item_name"])}: ${b["sale_price"]:.2f}, was ${b["original_price"]:.2f} ({round(100 * _pct_off(b))}% off)'
                 if b is not None and v["n_reg"] >= STATS_MIN_N else "&ndash;")
-        rows.append([link(k), v["n"], avg, v["under1"], best])
-    leaders = (f'<p class="dir-line"><strong>Most specials this week:</strong> {link(most)}, with {by_store[most]["n"]}.</p>'
+        h2h = f'{won.get(k, 0)} of {played[k]}' if played.get(k) else "&ndash;"
+        rows.append([link(k), v["n"], v["under1"], h2h, avg, best])
+    winners_box = '<div class="dir-card"><h2>Best sales by section this week</h2>' + _stats_table(
+        [[f'<a href="{group_href(g[0])}">{_esc(g[1].split(" (")[0])}</a>'] +
+         [(lambda w: _names_join(w, names) if w else "&ndash;")(_group_stats(all_deals, matchups, g[3])[3].get(m)) for m in ("most", "h2h", "deep")]
+         for g in STAT_GROUPS], ["Section", "Most specials", "Cheapest on same product", "Biggest avg discount"]) + "</div>"
+    h2h_rated = {k: won.get(k, 0) / played[k] for k in played if played[k] >= 5}
+    h2h_best = max(h2h_rated, key=lambda k: (h2h_rated[k], played[k])) if h2h_rated else None
+    leaders = ((f'<p class="dir-line"><strong>Cheapest most often on the same product:</strong> {link(h2h_best)}, lowest price on '
+                f'{won.get(h2h_best, 0)} of the {played[h2h_best]} products it shared with another store '
+                f'(<a href="{PRICE_CHECK_PATH}">price check</a>).</p>') if h2h_best else "") + (f'<p class="dir-line"><strong>Most specials this week:</strong> {link(most)}, with {by_store[most]["n"]}.</p>'
                + (f'<p class="dir-line"><strong>Biggest average discount:</strong> {link(deepest)}, {round(100 * ranked[deepest]["avg"], 1)}% off on average '
                   f'across {ranked[deepest]["n_reg"]} items with a regular price.</p>' if deepest else ""))
     hrows = [[friendly_date(date.fromisoformat(h["date"])), h["specials"], h["stores"],
@@ -3185,7 +3198,9 @@ def build_stats_pages(all_deals, stores):
             f'which store has the most specials, which gives the biggest discounts, and how it changes week to week.</p>'
             + big + f'<div class="dir-card"><h2>This week\'s leaders</h2>{leaders}</div>'
             + f'<div class="dir-card"><h2>Store by store</h2>'
-            + _stats_table(rows, ["Store", "Specials", "Avg % off", "$1 or less", "Deepest discount"]) + "</div>"
+            + _stats_table(rows, ["Store", "Specials", "$1 or less", "Cheapest on same product", "Avg % off", "Deepest discount"])
+            + f'<p class="dir-line muted">"Cheapest on same product": of the products this store has on special that another store also has on special, how many it had at the lowest price. <a href="{PRICE_CHECK_PATH}">See every matchup</a>.</p></div>'
+            + winners_box
             + tracker
             + f'<p class="dir-line"><a href="{SECTION_STATS_PATH}">Which store has the most sales in each section &rarr;</a> &middot; '
               f'<a href="{BEST_PATH}">Best deals this week &rarr;</a></p>'
@@ -3225,9 +3240,268 @@ def build_stats_pages(all_deals, stores):
     return [(STATS_PATH, p1), (SECTION_STATS_PATH, p2)]
 
 
+# ---------------------------------------------------------------- stats v2
+# Dec 25: owner wants press-quotable stats that rank EVERY store, not only
+# the ones that show regular prices. Measures used, all straight from the
+# deals on the site: specials per section, items at $2 or less, average %
+# off (only where the store shows a regular price) and head-to-head: the
+# same product (same words and same size) on special at 2+ stores.
+PRICE_CHECK_PATH = "lakewood-kosher-price-comparison/"
+ARCHIVE_DIR = Path(__file__).parent / "docs" / "data"
+STAT_GROUPS = [
+    ("meat", "Meat", "meat", ["Beef & Meat", "Deli & Franks"]),
+    ("chicken", "Chicken", "chicken", ["Chicken"]),
+    ("fish", "Fish", "fish", ["Fish"]),
+    ("dairy", "Dairy & Cheese", "dairy", ["Dairy", "Cheese"]),
+    ("produce", "Produce", "produce", ["Produce"]),
+    ("candy", "Candy & Chocolate", "candy", ["Candy & Chocolate"]),
+    ("nosh", "Nosh (Chips, Snacks & Cookies)", "nosh", ["Chips & Snacks", "Cookies & Crackers"]),
+    ("frozen", "Frozen & Ice Cream", "frozen-food", ["Frozen", "Ice Cream & Frozen Treats"]),
+    ("beverages", "Beverages", "beverage", ["Beverages"]),
+    ("pantry", "Pantry", "pantry", ["Pantry", "Canned & Jarred", "Pasta, Rice & Grains", "Sauces & Condiments", "Breakfast & Cereal", "Baking"]),
+    ("paper", "Paper & Household", "paper-goods", ["Paper & Plastic", "Household"]),
+]
+GROUP_MIN_SPECIALS = 10   # a "most specials" winner needs at least this many in the section
+GROUP_MIN_REG = 8         # ranked on avg % off only with this many items showing a regular price
+GROUP_MIN_MATCHUPS = 3    # head-to-head winner only with this many same-product matchups
+_SIZE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*-?\s*(oz|ounce|ounces|lb|lbs|ct|count|pk|pack|ml|l|liter|g|kg)\b")
+_MATCH_STOP = set("the a and or with of in for all varieties variety assorted kosher fresh each w".split())
+
+
+def group_href(key):
+    g = next(x for x in STAT_GROUPS if x[0] == key)
+    return f"best-kosher-{g[2]}-sales-lakewood/"
+
+
+def _match_key(name, unit):
+    n = name.lower().replace("\u2019", "'").replace("'s", "s")
+    sizes = []
+    for m in _SIZE_RE.finditer(n):
+        u = {"ounce": "oz", "ounces": "oz", "lbs": "lb", "count": "ct", "pack": "pk", "liter": "l"}.get(m.group(2), m.group(2))
+        sizes.append(f"{float(m.group(1)):g}{u}")
+    if not sizes:
+        return None
+    words = frozenset(w for w in re.findall(r"[a-z]+", _SIZE_RE.sub(" ", n)) if w not in _MATCH_STOP and len(w) > 1)
+    if len(words) < 3:
+        return None
+    per_lb = "lb" in (unit or "").lower() and "for" not in (unit or "").lower()
+    return (words, frozenset(sizes), per_lb)
+
+
+def price_matchups(all_deals):
+    """Same product (same words, same size, same per-lb or per-item pricing)
+    on special at 2+ stores this week. Each store's lowest price for it."""
+    g = collections.defaultdict(list)
+    for d in all_deals:
+        k = _match_key(d["item_name"], d.get("unit"))
+        if k:
+            g[k].append(d)
+    out = []
+    for k, ds in g.items():
+        per = {}
+        for d in ds:
+            if d["store_slug"] not in per or d["sale_price"] < per[d["store_slug"]]["sale_price"]:
+                per[d["store_slug"]] = d
+        if len(per) < 2:
+            continue
+        lo = min(x["sale_price"] for x in per.values())
+        hi = max(x["sale_price"] for x in per.values())
+        winners = sorted(sl for sl, x in per.items() if x["sale_price"] == lo) if hi > lo else []
+        name = max((x["item_name"] for x in per.values()), key=lambda n: (sum(c.islower() for c in n), -len(n)))
+        cat = collections.Counter(x["category"] for x in per.values()).most_common(1)[0][0]
+        out.append({"name": name, "cat": cat, "per": per, "lo": lo, "hi": hi, "winners": winners})
+    out.sort(key=lambda m: (-(m["hi"] - m["lo"]), m["name"].lower()))
+    return out
+
+
+def _h2h_tally(matchups):
+    played, won = collections.Counter(), collections.Counter()
+    for m in matchups:
+        for sl in m["per"]:
+            played[sl] += 1
+        for sl in m["winners"]:
+            won[sl] += 1
+    return played, won
+
+
+def _group_stats(all_deals, matchups, cats):
+    ds = [d for d in all_deals if d["category"] in cats]
+    ms = [m for m in matchups if m["cat"] in cats]
+    by = collections.defaultdict(list)
+    for d in ds:
+        by[d["store_slug"]].append(d)
+    played, won = _h2h_tally(ms)
+    rows = {}
+    for sl, xs in by.items():
+        pcts = [p for p in (_pct_off(x) for x in xs) if p is not None]
+        rows[sl] = {"n": len(xs), "under2": sum(1 for x in xs if x["sale_price"] <= 2.0),
+                    "n_reg": len(pcts), "avg": (sum(pcts) / len(pcts)) if pcts else None,
+                    "played": played.get(sl, 0), "won": won.get(sl, 0)}
+    win = {}
+    if rows:
+        top = max(r["n"] for r in rows.values())
+        lead = [sl for sl, r in rows.items() if r["n"] == top]
+        if top >= GROUP_MIN_SPECIALS:
+            win["most"] = lead
+        u = max(r["under2"] for r in rows.values())
+        if u >= 5:
+            win["under2"] = [sl for sl, r in rows.items() if r["under2"] == u]
+        elig = {sl: r["avg"] for sl, r in rows.items() if r["n_reg"] >= GROUP_MIN_REG}
+        if len(elig) >= 2:
+            best = max(elig.values())
+            win["deep"] = [sl for sl, v in elig.items() if v == best]
+        if len(ms) >= GROUP_MIN_MATCHUPS and won:
+            w = max(won.values())
+            win["h2h"] = [sl for sl, v in won.items() if v == w]
+    return ds, ms, rows, win
+
+
+def _names_join(slugs, names, link=True):
+    parts = [f'<a href="{store_href(s)}">{_esc(names[s])}</a>' if link else names[s] for s in slugs]
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1] + " (tie)"
+
+
+def save_weekly_archive(all_deals):
+    """Dated copy of this refresh's deals (docs/data/deals-YYYY-MM-DD.json),
+    so stats can be tracked over time. A rebuild on the same date replaces it."""
+    ARCHIVE_DIR.mkdir(exist_ok=True)
+    keep = ("item_name", "sale_price", "original_price", "unit", "category", "store_slug", "date_valid_from", "date_valid_to")
+    rows = [{k: d.get(k) for k in keep} for d in all_deals]
+    (ARCHIVE_DIR / f"deals-{UPDATED_ON.isoformat()}.json").write_text(json.dumps({"prices_from": UPDATED_ON.isoformat(), "deals": rows}, separators=(",", ":")))
+    return sorted(p.name for p in ARCHIVE_DIR.glob("deals-*.json"))
+
+
+GROUP_HOW = ("<p class=\"dir-src\">How we count, for the sale week shown at the top. <b>Most specials</b>: how many items each store has "
+             "on special in this section (a winner needs at least " + str(GROUP_MIN_SPECIALS) + "). <b>$2 or less</b>: specials priced at $2 or "
+             "under (multi-buys count at the price of one). <b>Average % off</b>: only items where the store itself shows a regular price; "
+             "a store is ranked on it only with at least " + str(GROUP_MIN_REG) + " such items, so stores that post sale prices only "
+             "(like Foodex, Gourmet Glatt and Moisha's) are ranked by the other measures instead. <b>Head-to-head</b>: the same product "
+             "(same name words and same size) on special at two or more stores this week; the store with the lowest sale price wins it, "
+             "ties share it, and a winner needs at least " + str(GROUP_MIN_MATCHUPS) + " matchups in the section. All numbers come straight "
+             "from the specials on this site, read from each store's own flyer or site.</p>")
+
+
+def build_group_page(key, all_deals, stores, matchups):
+    g = next(x for x in STAT_GROUPS if x[0] == key)
+    _, label, _, cats = g
+    names = {s["slug"]: s["name"] for s in stores}
+    ds, ms, rows, win = _group_stats(all_deals, matchups, cats)
+    week = date_span_text(all_deals)
+    lw = label.split(" (")[0].lower()
+    lines = []
+    if "most" in win:
+        lines.append(f'<li><b>Most {lw} specials:</b> {_names_join(win["most"], names)} with {rows[win["most"][0]]["n"]}.</li>')
+    if "h2h" in win:
+        w0 = win["h2h"][0]
+        lines.append(f'<li><b>Cheapest on the same product:</b> {_names_join(win["h2h"], names)}, lowest price on '
+                     f'{rows[w0]["won"]} of the {len(ms)} {lw} products on special at two or more stores.</li>')
+    if "deep" in win:
+        lines.append(f'<li><b>Biggest average discount:</b> {_names_join(win["deep"], names)}, {round(100 * rows[win["deep"][0]]["avg"])}% off on average.</li>')
+    if "under2" in win:
+        lines.append(f'<li><b>Most {lw} specials at $2 or less:</b> {_names_join(win["under2"], names)} with {rows[win["under2"][0]]["under2"]}.</li>')
+    if not lines:
+        lines.append(f"<li>Too few {lw} specials this week to name a winner fairly.</li>")
+    tbl = []
+    for sl in sorted(rows, key=lambda k: -rows[k]["n"]):
+        r = rows[sl]
+        avg = f'{round(100 * r["avg"])}%' if r["avg"] is not None and r["n_reg"] >= GROUP_MIN_REG else "&ndash;"
+        h2h = f'{r["won"]} of {r["played"]}' if r["played"] else "&ndash;"
+        tbl.append([f'<a href="{store_href(sl)}">{_esc(names[sl])}</a>', r["n"], r["under2"], avg, h2h])
+    mrows = []
+    for m in ms[:25]:
+        cells = " &middot; ".join(f'{"<b>" if sl in m["winners"] else ""}{_esc(names[sl])} ${x["sale_price"]:.2f}{"</b>" if sl in m["winners"] else ""}'
+                                  for sl, x in sorted(m["per"].items(), key=lambda kv: kv[1]["sale_price"]))
+        mrows.append(f'<li>{_esc(m["name"])}: {cells}{"" if m["winners"] else " (same price)"}</li>')
+    pct = lambda d: _pct_off(d) or 0
+    top = sorted([d for d in ds if pct(d) >= 0.25], key=lambda d: (-pct(d), d["sale_price"]))[:15]
+    body = (STATS_CSS + DIR_CSS
+            + f'<p class="sec-intro">Who had the best kosher {lw} sales in {TOWN} this week ({week})? We compared every {lw} special '
+              f'at {len(rows)} {TOWN}-area kosher supermarkets four ways: how many specials, how many at $2 or less, the average discount, '
+              f'and head-to-head prices on the same product. {len(ds)} {lw} specials this week.</p>'
+            + f'<div class="dir-card"><h2>This week\'s {lw} winners</h2><ul>{"".join(lines)}</ul></div>'
+            + f'<div class="dir-card"><h2>Every store, {lw}</h2>'
+            + _stats_table(tbl, ["Store", "Specials", "$2 or less", "Avg % off", "Cheapest on same product"]) + "</div>"
+            + (f'<div class="dir-card"><h2>Same product, different price</h2><p class="dir-line muted">Lowest price in bold.</p><ul class="deal-list">{"".join(mrows)}</ul>'
+               f'<p class="dir-line"><a href="{PRICE_CHECK_PATH}">Every same-product price check this week &rarr;</a></p></div>' if mrows else "")
+            + (f'<div class="dir-card"><h2>Biggest {lw} savings this week</h2>{deal_items_html(top)}</div>' if top else "")
+            + '<div class="dir-cats">' + "".join(f'<a href="{group_href(x[0])}">{_esc(x[1])}</a>' for x in STAT_GROUPS if x[0] != key) + "</div>"
+            + f'<p class="dir-line"><a href="{STATS_PATH}">&larr; All {TOWN} grocery stats</a> &middot; '
+              + " &middot; ".join(f'<a href="{category_href(c)}">All {_esc(c.lower())} specials</a>' for c in cats) + "</p>"
+            + GROUP_HOW + store_links_box(stores))
+    short = label.split(" (")[0]
+    title = f"Best Kosher {short} Sales in {TOWN} This Week"
+    desc = (f"The best kosher {short.lower()} sales in {TOWN}, NJ this week: {len(ds)} specials at {len(rows)} stores, ranked by "
+            f"specials, discounts and same-product prices.")
+    return (group_href(key), simple_page(stores, title, desc, group_href(key), f"Best kosher {lw} sales in {TOWN} this week",
+                                         f"{week} &middot; updated {friendly_date(UPDATED_ON)}", body, noindex=not ds)), win
+
+
+def build_price_check_page(all_deals, stores, matchups):
+    names = {s["slug"]: s["name"] for s in stores}
+    played, won = _h2h_tally(matchups)
+    week = date_span_text(all_deals)
+    decided = [m for m in matchups if m["winners"]]
+    tally = [[f'<a href="{store_href(sl)}">{_esc(names[sl])}</a>', played[sl], won[sl],
+              f'{round(100 * won[sl] / played[sl])}%' if played[sl] >= 5 else "too few to rate"]
+             for sl in sorted(played, key=lambda k: (-(won[k] / played[k] if played[k] >= 5 else -1), -played[k]))]
+    items = []
+    for m in matchups:
+        cells = " &middot; ".join(f'{"<b>" if sl in m["winners"] else ""}{_esc(names[sl])} ${x["sale_price"]:.2f}{"</b>" if sl in m["winners"] else ""}'
+                                  for sl, x in sorted(m["per"].items(), key=lambda kv: kv[1]["sale_price"]))
+        gap = f' <span class="pct">save ${m["hi"] - m["lo"]:.2f}</span>' if m["winners"] else " (same price)"
+        items.append(f'<li>{_esc(m["name"])} <span class="u">{_esc(m["cat"])}</span>: {cells}{gap}</li>')
+    best = max(played, key=lambda k: (won[k] / played[k], played[k])) if [k for k in played if played[k] >= 5] else None
+    if best and played[best] < 5:
+        best = None
+    body = (STATS_CSS + DIR_CSS
+            + f'<p class="sec-intro">The same kosher product, on special at more than one {TOWN}-area store this week ({week}), side by side. '
+              f'{len(matchups)} products matched; {len(decided)} have a cheapest store and {len(matchups) - len(decided)} are the same price everywhere. '
+              f'Sorted by how much you save by shopping at the cheapest store.</p>'
+            + f'<div class="dir-card"><h2>Which store was cheapest most often</h2>'
+            + _stats_table(tally, ["Store", "Products matched", "Cheapest on", "Win rate"])
+            + '<p class="dir-line muted">Win rate shown only for stores in at least 5 matchups.</p></div>'
+            + f'<div class="dir-card"><h2>Every matchup this week</h2><p class="dir-line muted">Lowest price in bold.</p><ul class="deal-list">{"".join(items)}</ul></div>'
+            + '<div class="dir-cats">' + "".join(f'<a href="{group_href(x[0])}">{_esc(x[1])}</a>' for x in STAT_GROUPS) + "</div>"
+            + f'<p class="dir-src">How we match: two specials are the same product when their names have the same words (brand, product, flavor) '
+              f'and the same size, and both are priced the same way (per item or per pound). Names that differ in any word are not matched, so some '
+              f'real matches are missed rather than risk a wrong one. Prices are sale prices from each store\'s own flyer or site; multi-buys count '
+              f'at the price of one. Only items on special at two or more stores are compared, not each store\'s regular shelf prices.</p>'
+            + f'<p class="dir-line"><a href="{STATS_PATH}">&larr; All {TOWN} grocery stats</a></p>' + store_links_box(stores))
+    return (PRICE_CHECK_PATH, simple_page(
+        stores, f"Same Product, Different Price: {TOWN} Kosher Price Check",
+        f"{len(matchups)} kosher products on special at two or more {TOWN} stores this week, side by side, with the cheapest store "
+        f"for each and which store won the most.",
+        PRICE_CHECK_PATH, f"{TOWN} kosher price check: same product, different price",
+        f"{week} &middot; {len(matchups)} products matched &middot; updated {friendly_date(UPDATED_ON)}", body, noindex=not matchups))
+
+
+def build_stats_v2(all_deals, stores):
+    matchups = price_matchups(all_deals)
+    save_weekly_archive(all_deals)
+    pages, winners = [], {}
+    for g in STAT_GROUPS:
+        pg, win = build_group_page(g[0], all_deals, stores, matchups)
+        pages.append(pg)
+        winners[g[0]] = win
+    pages.append(build_price_check_page(all_deals, stores, matchups))
+    # record this week's winners in the tracker row
+    try:
+        hist = json.loads(STATS_HISTORY.read_text())
+        played, won = _h2h_tally(matchups)
+        for h in hist:
+            if h.get("date") == UPDATED_ON.isoformat():
+                h["winners"] = winners
+                h["h2h"] = {sl: [won.get(sl, 0), played[sl]] for sl in played}
+                h["matchups"] = len(matchups)
+        STATS_HISTORY.write_text(json.dumps(hist, indent=1) + "\n")
+    except Exception:
+        pass
+    return pages, matchups
+
+
 def extra_seo_pages(all_deals, stores):
     """(path, html) for every section page and the store list page."""
-    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores)), (BEST_PATH, build_best_page(all_deals, stores))] + directory_pages(stores) + build_stats_pages(all_deals, stores)
+    pages = [(HUB_PATH, build_hub_page(all_deals, stores)), (NEARBY_PATH, build_nearby_page(all_deals, stores)), (BEST_PATH, build_best_page(all_deals, stores))] + directory_pages(stores) + build_stats_pages(all_deals, stores) + build_stats_v2(all_deals, stores)[0]
     pages += [(category_href(c), build_category_page(c, all_deals, stores)) for c in CATEGORY_LIST]
     pages += [(store_section_href(sl, c), build_store_section_page(sl, c, all_deals, stores)) for sl, c in STORE_SECTION_PAGES]
     return pages
