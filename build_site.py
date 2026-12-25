@@ -3439,6 +3439,171 @@ def _update_stats_history(all_deals, by_store, names):
     return hist
 
 
+
+QSTATS_CSS = """<style>
+.qs-hero{background:linear-gradient(160deg,#1D3FEB,#1530B0);color:#fff;border-radius:18px;padding:22px 20px;margin:10px 0 6px}
+.qs-hero .qs-num{font-size:3rem;font-weight:800;line-height:1;letter-spacing:-.02em}
+.qs-hero .qs-txt{font-size:1.05rem;margin:8px 0 12px;line-height:1.4}
+.qs-hero .qs-copy{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.4)}
+.qs-week{font-size:.85rem;color:#64748B;margin:6px 0 14px}
+.qs-h{font-size:1.15rem;margin:26px 0 10px;padding-top:4px}
+.qs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.qs-card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px 14px 10px;display:flex;flex-direction:column;gap:6px}
+.qs-card .qs-num{font-size:1.9rem;font-weight:800;color:#1D3FEB;line-height:1.05;letter-spacing:-.01em}
+.qs-card .qs-txt{font-size:.98rem;line-height:1.4;color:#111827;flex:1}
+.qs-copy{align-self:flex-start;border:1.5px solid #CBD5E1;background:#fff;color:#1D3FEB;border-radius:999px;padding:6px 14px;
+  font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;min-height:34px}
+.qs-copy.done{background:#ECFDF5;color:#059669;border-color:#A7F3D0}
+.qs-more{margin-top:28px}
+.qs-fold{margin:18px 0;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:0 14px}
+.qs-fold>summary{cursor:pointer;font-weight:700;padding:14px 0}
+@media (max-width:720px){.qs-hero .qs-num{font-size:2.6rem}.qs-card .qs-num{font-size:1.7rem}}
+</style>"""
+
+QSTATS_JS = """<script>(function(){document.querySelectorAll('.qs-copy').forEach(function(b){b.addEventListener('click',function(){
+var t=b.getAttribute('data-q');var done=function(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done');},2000);};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){window.prompt('Copy this:',t);});}
+else{window.prompt('Copy this:',t);}});});})();</script>"""
+
+
+def _money(x):
+    return f"${x:,.2f}" if x >= 1 else f"{round(x * 100)}\u00a2"
+
+
+def _plain_join(items):
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def _quotable_stats(all_deals, stores, by_store, matchups, hist):
+    """Short stand-alone stats for the stats page, every one computed from
+    this refresh's deals. Returns (headline, [(heading, [(num, text)])])."""
+    names = {s["slug"]: s["name"] for s in stores}
+    nm = lambda k: names[k]
+    N, S = len(all_deals), len(by_store)
+    groups = []
+    pcts = [(d, _pct_off(d)) for d in all_deals if _pct_off(d) is not None]
+    head = (f"{N:,}", f"kosher grocery specials at {S} {TOWN}-area stores this week, read from each store's own flyer or site.")
+
+    wk = []
+    if pcts:
+        avg = 100 * sum(p for _, p in pcts) / len(pcts)
+        wk.append((f"{avg:.1f}%", f"average discount on the {len(pcts):,} specials where the store shows a regular price."))
+        saved = sum(d["original_price"] - d["sale_price"] for d, _ in pcts)
+        wk.append((f"${saved:,.0f}", f"in total savings if you bought one of each of those {len(pcts):,} specials at the sale price."))
+        half = sum(1 for _, p in pcts if p >= 0.5)
+        wk.append((f"{half:,}", "specials are half off or more this week (counting only items that show a regular price)."))
+        bd, bp = max(pcts, key=lambda x: (x[1], -x[0]["sale_price"]))
+        wk.append((f"{round(100 * bp)}% off", f"the biggest single discount: {bd['item_name']} at {nm(bd['store_slug'])}, "
+                   f"{_money(bd['sale_price'])} instead of {_money(bd['original_price'])}."))
+    prices = sorted(d["sale_price"] for d in all_deals)
+    med = prices[len(prices) // 2]
+    wk.append((_money(med), "is the middle sale price: half of this week's specials cost this much or less."))
+    multi = sum(1 for d in all_deals if re.search(r"\d+\s*(?:for|/)\s*\$", d.get("unit") or "", re.I))
+    if multi:
+        wk.append((f"{multi:,}", "specials are multi-buy deals, like 3 for $5."))
+    cc = collections.Counter(d["category"] for d in all_deals)
+    topcat, topn = cc.most_common(1)[0]
+    wk.append((f"{topn:,}", f"specials in {topcat}, the biggest section this week, out of {len(cc)} sections."))
+    groups.append(("This week", wk))
+
+    st = []
+    most_n = max(v["n"] for v in by_store.values())
+    most = sorted(k for k, v in by_store.items() if v["n"] == most_n)
+    st.append((f"{most_n:,}", f"specials at {_plain_join(map(nm, most))}, the most of any {TOWN}-area store this week "
+               f"({round(100 * most_n / N)}% of all specials)."))
+    ranked = {k: v for k, v in by_store.items() if v["n_reg"] >= STATS_MIN_N}
+    if ranked:
+        dk = max(ranked, key=lambda k: ranked[k]["avg"])
+        st.append((f"{100 * ranked[dk]['avg']:.1f}%", f"average discount at {nm(dk)}, the deepest of any store "
+                   f"(across {ranked[dk]['n_reg']} items with a regular price)."))
+    u1 = max(by_store, key=lambda k: (by_store[k]["under1"], k))
+    if by_store[u1]["under1"]:
+        st.append((f"{by_store[u1]['under1']:,}", f"specials at $1 or less at {nm(u1)}, more than any other store."))
+    halfs = collections.Counter(d["store_slug"] for d, p in pcts if p >= 0.5)
+    if halfs:
+        hk, hn = halfs.most_common(1)[0]
+        st.append((f"{hn:,}", f"half-off-or-better specials at {nm(hk)}, the most of any store."))
+    played, won = _h2h_tally(matchups)
+    rated = {k: won.get(k, 0) / played[k] for k in played if played[k] >= 5}
+    if rated:
+        hb = max(rated, key=lambda k: (rated[k], played[k]))
+        st.append((f"{won.get(hb, 0)} of {played[hb]}", f"products on special at both {nm(hb)} and another store were cheapest at {nm(hb)}, "
+                   f"the best record of any store this week."))
+    groups.append(("Stores", st))
+
+    sec = []
+    for key, label, _slug, cats in STAT_GROUPS:
+        if key in ("pantry", "paper"):
+            continue
+        ds, ms, rows, win = _group_stats(all_deals, matchups, cats)
+        if not ds:
+            continue
+        lw = {"beverages": "beverage"}.get(key, label.split(" (")[0].lower())
+        line = f"{lw} specials this week"
+        if "most" in win:
+            line += f". Most at {_plain_join(map(nm, win['most']))}, with {rows[win['most'][0]]['n']}"
+        if "deep" in win:
+            line += f". Deepest average discount at {_plain_join(map(nm, win['deep']))}, {round(100 * rows[win['deep'][0]]['avg'])}% off"
+        sec.append((f"{len(ds):,}", line + "."))
+    lb_re = re.compile(r"\bbones?\b|\bnecks?\b|\bfeet\b|\bliver", re.I)
+    for cat, word in (("Chicken", "chicken"), ("Beef & Meat", "beef or meat")):
+        xs = [d for d in all_deals if d["category"] == cat and (d.get("unit") or "").strip().lower() == "lb" and not lb_re.search(d["item_name"])]
+        if xs:
+            c = min(xs, key=lambda d: d["sale_price"])
+            sec.append((f"{_money(c['sale_price'])}/lb", f"the lowest {word} price by the pound: {c['item_name']} at {nm(c['store_slug'])}."))
+    groups.append(("By section", sec))
+
+    cheap = []
+    u1n = sum(1 for d in all_deals if d["sale_price"] <= 1.0)
+    cheap.append((f"{u1n:,}", f"specials cost $1 or less ({round(100 * u1n / N)}% of all specials)."))
+    u50 = sum(1 for d in all_deals if d["sale_price"] <= 0.5)
+    if u50:
+        cheap.append((f"{u50:,}", "specials cost 50\u00a2 or less."))
+    c0 = min(all_deals, key=lambda d: (d["sale_price"], d["item_name"]))
+    unit = f" ({c0['unit']})" if c0.get("unit") and re.search(r"for", c0["unit"], re.I) else ""
+    cheap.append((_money(c0["sale_price"]), f"the cheapest special this week: {c0['item_name']} at {nm(c0['store_slug'])}{unit}."))
+    uc = collections.Counter(d["category"] for d in all_deals if d["sale_price"] <= 1.0)
+    if uc:
+        ucat, ucn = uc.most_common(1)[0]
+        cheap.append((f"{ucn:,}", f"of the $1-or-less specials are in {ucat}, more than any other section."))
+    groups.append(("Under a dollar", cheap))
+
+    gap = []
+    if matchups:
+        gap.append((f"{len(matchups):,}", "products were on special at two or more stores at once this week."))
+        priced = [m for m in matchups if m["hi"] > m["lo"]]
+        if priced:
+            m = priced[0]
+            lo_s = _plain_join(nm(k) for k in m["winners"])
+            hi_s = _plain_join(sorted(nm(k) for k, x in m["per"].items() if x["sale_price"] == m["hi"]))
+            gap.append((f"${m['hi'] - m['lo']:.2f}", f"the biggest price gap on the same product: {m['name']} was {_money(m['lo'])} at {lo_s} "
+                        f"and {_money(m['hi'])} at {hi_s}."))
+            avg_gap = 100 * sum((x["hi"] - x["lo"]) / x["hi"] for x in priced) / len(priced)
+            gap.append((f"{avg_gap:.0f}%", f"average price gap between the cheapest and priciest store on those {len(priced)} products."))
+        same = sum(1 for m in matchups if m["hi"] == m["lo"])
+        if same:
+            gap.append((f"{same:,}", "of those products had the exact same sale price at every store that had them."))
+    if gap:
+        groups.append(("Same product, different price", gap))
+
+    if len(hist) >= 2:
+        a, b = hist[-2], hist[-1]
+        ot = [(f"{b['specials'] - a['specials']:+,}", f"specials compared with the refresh on {friendly_date(date.fromisoformat(a['date']))} "
+               f"({a['specials']:,} then, {b['specials']:,} now).")]
+        if a.get("avg_off") is not None and b.get("avg_off") is not None:
+            ot.append((f"{b['avg_off'] - a['avg_off']:+.1f} pts", f"change in the average discount since {friendly_date(date.fromisoformat(a['date']))} "
+                       f"({a['avg_off']}% then, {b['avg_off']}% now)."))
+        groups.append(("Over time", ot))
+    return head, groups
+
+
+def _qs_card(num, text, week, cls="qs-card"):
+    quote = f"{num} {text} (The Weekly Specials, {TOWN} kosher grocery stats, {week}: {SITE_URL}/{STATS_PATH})"
+    return (f'<div class="{cls}"><div class="qs-num">{_esc(num)}</div><div class="qs-txt">{_esc(text)}</div>'
+            f'<button type="button" class="qs-copy" data-q="{_esc(quote)}" aria-label="Copy this stat">Copy</button></div>')
+
+
 def build_stats_pages(all_deals, stores):
     names = {s["slug"]: s["name"] for s in stores}
     grouped = collections.defaultdict(list)
@@ -3484,22 +3649,33 @@ def build_stats_pages(all_deals, stores):
     tracker = (f'<div class="dir-card"><h2>Weekly tracker</h2><p class="dir-line muted">One row each time the prices are refreshed. '
                f'Tracking began {friendly_date(date.fromisoformat(hist[0]["date"]))}.</p>'
                + _stats_table(hrows, ["Prices from", "Specials", "Stores", "Avg % off", "Most specials", "Biggest avg discount"]) + "</div>")
-    body = (STATS_CSS + DIR_CSS + f'<p class="sec-intro">This week\'s kosher grocery sale numbers for {TOWN}-area stores ({week}): '
-            f'which store has the most specials, which gives the biggest discounts, and how it changes week to week.</p>'
-            + big + f'<div class="dir-card"><h2>This week\'s leaders</h2>{leaders}</div>'
+    head, qgroups = _quotable_stats(all_deals, stores, by_store, matchups, hist)
+    n_q = 1 + sum(len(g[1]) for g in qgroups)
+    hero = _qs_card(head[0], head[1], week, "qs-hero")
+    sections = "".join(f'<h2 class="qs-h">{_esc(h)}</h2><div class="qs-grid">' + "".join(_qs_card(n, t, week) for n, t in items) + "</div>"
+                       for h, items in qgroups if items)
+    body = (STATS_CSS + DIR_CSS + QSTATS_CSS
+            + f'<p class="qs-week">Sale week {week} &middot; {n_q} stats, every one counted from the specials on this site '
+              f'(read from each store\'s own flyer or site) and updated with every refresh. Tap <b>Copy</b> to quote one.'
+              + (' Week-to-week changes show here after the next refresh.' if len(hist) < 2 else '') + '</p>'
+            + hero + sections
+            + f'<div class="qs-more"><h2 class="qs-h">Go deeper</h2><div class="guide-row">'
+              f'<a href="{SECTION_STATS_PATH}">Sales by section</a><a href="{PRICE_CHECK_PATH}">Same product, different price</a>'
+              f'<a href="{LEADERBOARD_PATH}">Store leaderboard</a><a href="{REPORT_HUB_PATH}">Weekly sales report</a>'
+              f'<a href="{PRESS_PATH}">Data for press</a><a href="{BEST_PATH}">Best deals this week</a></div></div>'
+            + f'<details class="qs-fold"><summary>Full tables: store by store, best by section, weekly tracker</summary>'
+            + f'<div class="dir-card"><h2>This week\'s leaders</h2>{leaders}</div>'
             + f'<div class="dir-card"><h2>Store by store</h2>'
             + _stats_table(rows, ["Store", "Specials", "$1 or less", "Cheapest on same product", "Avg % off", "Deepest discount"])
             + f'<p class="dir-line muted">"Cheapest on same product": of the products this store has on special that another store also has on special, how many it had at the lowest price. <a href="{PRICE_CHECK_PATH}">See every matchup</a>.</p></div>'
-            + winners_box
-            + tracker
-            + f'<p class="dir-line"><a href="{SECTION_STATS_PATH}">Which store has the most sales in each section &rarr;</a> &middot; '
-              f'<a href="{BEST_PATH}">Best deals this week &rarr;</a></p>'
-            + STATS_HOW + store_links_box(stores) + all_category_links_box())
+            + winners_box + tracker + "</details>"
+            + f'<details class="qs-fold"><summary>How we count</summary>{STATS_HOW}</details>'
+            + QSTATS_JS + store_links_box(stores) + all_category_links_box())
     p1 = simple_page(
-        stores, f"{TOWN} Kosher Grocery Stats: Most Specials & Biggest Discounts",
-        f"Which {TOWN} kosher grocery store has the most specials and the biggest discounts this week: {len(all_deals)} specials "
-        f"from {len(by_store)} stores, with a weekly tracker.",
-        STATS_PATH, f"{TOWN} kosher grocery stats this week", f"{week} &middot; updated {friendly_date(UPDATED_ON)}", body)
+        stores, f"{TOWN} Kosher Grocery Stats: This Week by the Numbers",
+        f"{TOWN} kosher grocery stats you can quote: {len(all_deals)} specials from {len(by_store)} stores this week, who has the most, "
+        f"the deepest discounts, prices under $1 and price gaps.",
+        STATS_PATH, f"{TOWN} kosher grocery stats: this week by the numbers", f"{week} &middot; updated {friendly_date(UPDATED_ON)}", body)
     # section leaders
     srows = []
     for cat in CATEGORY_LIST:
