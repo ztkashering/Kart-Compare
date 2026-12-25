@@ -16,6 +16,22 @@
    "path": "lakewood-kosher-bakeries/",
    "icon": "🥯",
    "title": "Kosher Bakeries & Bagel Stores in Lakewood NJ: Hours & Phone"
+  },
+  {
+   "key": "takeout",
+   "name": "Takeout & Restaurants",
+   "plural": "Kosher takeout and restaurants",
+   "path": "lakewood-kosher-takeout/",
+   "icon": "🥡",
+   "title": "Kosher Takeout & Restaurants in Lakewood NJ: Hours & Phone"
+  },
+  {
+   "key": "fish",
+   "name": "Sushi & Fish",
+   "plural": "Kosher sushi and fish",
+   "path": "lakewood-kosher-sushi-and-fish/",
+   "icon": "🍣",
+   "title": "Kosher Sushi & Fish in Lakewood NJ: Hours & Phone"
   }
  ],
  "listings": [
@@ -252,6 +268,191 @@
      "address": "101 Stonewall Ct, Unit 1, Lakewood, NJ 08701",
      "phone": "(848) 245-0533",
      "hours": []
+    }
+   ]
+  },
+  {
+   "slug": "glatt-gourmet-lakewood",
+   "name": "Glatt Gourmet",
+   "cat": "takeout",
+   "ld": "Restaurant",
+   "checked": "2026-12-25",
+   "source": "Glatt Gourmet's online ordering page",
+   "source_kind": "its own online ordering page",
+   "locations": [
+    {
+     "address": "1094 River Ave, Lakewood, NJ 08701",
+     "phone": "(732) 364-5564",
+     "hours": [
+      [
+       "Sun to Wed",
+       "12 PM to 10 PM"
+      ],
+      [
+       "Thursday",
+       "12 PM to 11 PM"
+      ],
+      [
+       "Fri and Shabbos",
+       "Closed"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "kepshuto-lakewood",
+   "name": "Kepshuto",
+   "cat": "takeout",
+   "ld": "Restaurant",
+   "checked": "2026-12-25",
+   "source": "kepshuto.com",
+   "source_kind": "its own website",
+   "locations": [
+    {
+     "address": "37 S Clifton Ave, Lakewood, NJ 08701",
+     "phone": "(732) 731-9498",
+     "hours": [
+      [
+       "Sun to Wed",
+       "12 PM to 1:30 AM"
+      ],
+      [
+       "Thursday",
+       "12 PM to 2 AM"
+      ],
+      [
+       "Fri and Shabbos",
+       "Closed"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "pita-hut-lakewood",
+   "name": "Pita Hut",
+   "cat": "takeout",
+   "ld": "Restaurant",
+   "checked": "2026-12-25",
+   "source": "Pita Hut's online ordering page",
+   "source_kind": "its own online ordering page",
+   "locations": [
+    {
+     "address": "681 River Ave, Lakewood, NJ 08701",
+     "phone": "(732) 987-6160",
+     "hours": [
+      [
+       "Sun to Thu",
+       "12 PM to 11:45 PM"
+      ],
+      [
+       "Fri and Shabbos",
+       "Closed"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "avocado-cafe-lakewood",
+   "name": "Avocado Cafe",
+   "cat": "takeout",
+   "ld": "Restaurant",
+   "checked": "2026-12-25",
+   "source": "Avocado Cafe's online ordering page",
+   "source_kind": "its own online ordering page",
+   "locations": [
+    {
+     "address": "1328 River Ave, Lakewood, NJ 08701",
+     "phone": "(732) 375-0800",
+     "hours": [
+      [
+       "Sunday",
+       "9 AM to 5 PM"
+      ],
+      [
+       "Mon to Thu",
+       "7:30 AM to 4 PM"
+      ],
+      [
+       "Fri and Shabbos",
+       "Closed"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "that-sushi-spot-lakewood",
+   "name": "That Sushi Spot",
+   "cat": "fish",
+   "ld": "Restaurant",
+   "checked": "2026-12-25",
+   "source": "That Sushi Spot's online ordering page and thatsushispot.com",
+   "source_kind": "its own website and ordering page",
+   "locations": [
+    {
+     "address": "214 Clifton Ave, Lakewood, NJ 08701",
+     "phone": "(732) 802-7220",
+     "hours": [
+      [
+       "Sunday",
+       "10:30 AM to 9 PM"
+      ],
+      [
+       "Mon to Thu",
+       "10:15 AM to 8:30 PM"
+      ],
+      [
+       "Friday",
+       "10:15 AM to 2:15 PM"
+      ],
+      [
+       "Motzei Shabbos",
+       "7:45 PM to 11:30 PM"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ossies-fish-market-lakewood",
+   "name": "Ossie's Fish Market",
+   "cat": "fish",
+   "ld": "Store",
+   "checked": "2026-12-25",
+   "source": "Ossie's online ordering page",
+   "source_kind": "its own online ordering page",
+   "locations": [
+    {
+     "address": "1328 River Ave (fish counter inside Gourmet Glatt), Lakewood, NJ 08701",
+     "hours": [
+      [
+       "Sun and Mon",
+       "9 AM to 2 PM"
+      ],
+      [
+       "Tuesday",
+       "9 AM to 5 PM"
+      ],
+      [
+       "Wednesday",
+       "9 AM to 6 PM"
+      ],
+      [
+       "Thursday",
+       "9 AM to 9 PM"
+      ],
+      [
+       "Friday",
+       "9 AM to 12 PM"
+      ],
+      [
+       "Shabbos",
+       "Closed"
+      ]
+     ]
     }
    ]
   }
