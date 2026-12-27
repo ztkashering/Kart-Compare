@@ -1,6 +1,6 @@
 {
   "about": "When each store's sale runs and when its new flyer has shown up. Kept by hand on every refresh. Times are when the site was checked and the new sale was SEEN (it may have gone up earlier). All times UTC; New York is UTC-5 in December. seen_time_is_rough means only the day is sure.",
-  "updated_at": "2026-12-25T01:45:00Z",
+  "updated_at": "2026-12-27T14:45:00Z",
   "rule": "The day after a store's sale ends (or its last day if the next sale usually starts then), check the store. If the new sale is up, load all of it. If not, check again a few hours later.",
   "stores": {
     "aisle-9": {
@@ -40,12 +40,12 @@
     "gourmet-glatt": {
       "name": "Gourmet Glatt",
       "current_sale": {
-        "start": "2026-12-20",
-        "end": "2026-12-25"
+        "start": "2026-12-27",
+        "end": "2027-01-01"
       },
-      "deal_count": 133,
-      "last_checked": "2026-12-20T14:15:00Z",
-      "usual_pattern": "Flyer runs Sunday to Friday (Dec 13-18, Dec 20-25). Its page shows slightly different dates than the flyer (page said Dec 19-25). Dec 6-13 flyer was up by Dec 5 morning; Dec 13-18 seen Dec 14; Dec 20-25 seen Sun Dec 20 morning (first check after the old sale ended; the page is dated Dec 19, so it was likely up Saturday night). 2 pages, about 130 items.",
+      "deal_count": 134,
+      "last_checked": "2026-12-27T14:15:00Z",
+      "usual_pattern": "Flyer runs Sunday to Friday (Dec 13-18, Dec 20-25, Dec 27 - Jan 1). Its page shows dates a day earlier than the flyer (page said Dec 26 - Jan 1, flyer Dec 27 - Jan 1). New flyer has been up by the first Sunday-morning check each week (Dec 14, Dec 20, Dec 27; the page is dated Saturday, so it is likely up Saturday night). 2 pages, about 130 items.",
       "history": [
         {
           "sale_start": "2026-11-28",
@@ -73,6 +73,13 @@
           "seen_new_at": "2026-12-20T14:15:00Z",
           "seen_time_is_rough": true,
           "note": "133 items from both flyer pages. Not checked on Dec 19 (Shabbos), so it may have been up earlier."
+        },
+        {
+          "sale_start": "2026-12-27",
+          "sale_end": "2027-01-01",
+          "seen_new_at": "2026-12-27T14:15:00Z",
+          "seen_time_is_rough": true,
+          "note": "134 items from both flyer pages (Dec 27 - Jan 1, 2027). Page says Valid Dec 26 - Jan 1. Not checked Dec 26 (Shabbos), so it may have been up earlier. All 15 highlighted specials on the store page match the flyer."
         }
       ]
     },
@@ -260,7 +267,7 @@
         "end": "2026-12-25"
       },
       "deal_count": 206,
-      "last_checked": "2026-12-21T14:15:00Z",
+      "last_checked": "2026-12-27T14:15:00Z",
       "usual_pattern": "New flyer runs Sunday to Friday (Dec 13-18, Dec 20-25). The flyer comes by email Saturday night, but the online Specials list (which has about 70 items the flyer lacks) changed to the new week only by Monday morning Dec 21 (still last week's through 7:15 PM ET Sunday). Check Sunday evening and Monday morning; load once the online list changes. seasonskosher.com/Lakewood/circular shows the flyer pages.",
       "history": [
         {
@@ -289,6 +296,16 @@
             "2026-12-21T00:15:00Z"
           ],
           "note": "Dec 20-25 flyer (2 pages) came in the store's email Saturday night, but at 14:15 UTC Sunday the online Specials list still showed last week's items (Hod Golan turkey, Sunshine granola, Ner Mitzvah oil at last week's prices). Not loaded yet; check again later Sunday. At 17:15 UTC (12:15 PM ET) the online list still showed last week's items (same first six at the same prices); a View Circular button now shows on the Specials page. Still not loaded. At 20:15 UTC (3:15 PM ET) still last week's list. Plan: if it has not changed by Monday morning, load the Dec 20-25 flyer pages alone (from the store's View Circular) so Seasons is not left blank all week. At 00:15 UTC Dec 21 (7:15 PM ET Sunday) still last week's list. At 14:15 UTC Dec 21 (9:15 AM ET Monday) the online list had changed to the new week: 2 pages, 190 items after merging 3 double listings, plus 16 flyer-only items (Grab n' Go, Thursday-Friday Shabbos specials, bakery, clementines, volcano roll). Loaded: 206 items."
+        },
+        {
+          "sale_start": "2026-12-27",
+          "sale_end": "2027-01-01",
+          "seen_new_at": null,
+          "circular_seen_at": "2026-12-27T14:15:00Z",
+          "not_up_at": [
+            "2026-12-27T14:15:00Z"
+          ],
+          "note": "At 14:15 UTC Sun Dec 27 (9:15 AM ET) the circular page already showed the new flyer (PRICES VALID 12/27/26 - 1/1/27, 2 pages), but the Weekly Specials list on the home page still showed last week's items (Twizzlers, Wesson canola, Heinz ketchup, Tnuva oat milk, all in the Dec 20-25 list). Not loaded yet; last week the list changed by Monday morning."
         }
       ]
     },
