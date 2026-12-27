@@ -175,5 +175,169 @@
    ]
   },
   "matchups": 60
+ },
+ {
+  "date": "2026-12-27",
+  "specials": 2347,
+  "stores": 9,
+  "avg_off": 23.7,
+  "most": "Kosher West",
+  "deepest": "Kosher Village",
+  "winners": {
+   "meat": {
+    "most": [
+     "moishas"
+    ],
+    "deep": [
+     "kosher-west"
+    ]
+   },
+   "chicken": {
+    "most": [
+     "moishas"
+    ]
+   },
+   "fish": {
+    "most": [
+     "kosher-west"
+    ],
+    "deep": [
+     "kosher-west"
+    ]
+   },
+   "dairy": {
+    "most": [
+     "evergreen",
+     "npgs"
+    ],
+    "under2": [
+     "npgs"
+    ],
+    "deep": [
+     "nutmeg"
+    ]
+   },
+   "produce": {
+    "most": [
+     "kosher-west"
+    ],
+    "under2": [
+     "kosher-west"
+    ]
+   },
+   "candy": {
+    "most": [
+     "foodex"
+    ],
+    "under2": [
+     "npgs"
+    ],
+    "deep": [
+     "npgs"
+    ],
+    "h2h": [
+     "kosher-west"
+    ]
+   },
+   "nosh": {
+    "most": [
+     "kosher-west"
+    ],
+    "under2": [
+     "kosher-west"
+    ],
+    "deep": [
+     "kosher-village"
+    ],
+    "h2h": [
+     "nutmeg"
+    ]
+   },
+   "frozen": {
+    "most": [
+     "kosher-west"
+    ],
+    "deep": [
+     "kosher-west"
+    ],
+    "h2h": [
+     "aisle-9",
+     "kosher-village",
+     "moishas"
+    ]
+   },
+   "beverages": {
+    "most": [
+     "kosher-west"
+    ],
+    "under2": [
+     "kosher-west"
+    ],
+    "deep": [
+     "aisle-9"
+    ]
+   },
+   "pantry": {
+    "most": [
+     "foodex"
+    ],
+    "under2": [
+     "foodex",
+     "nutmeg"
+    ],
+    "deep": [
+     "kosher-village"
+    ],
+    "h2h": [
+     "aisle-9"
+    ]
+   },
+   "paper": {
+    "most": [
+     "evergreen"
+    ],
+    "under2": [
+     "npgs"
+    ],
+    "deep": [
+     "kosher-village"
+    ]
+   }
+  },
+  "h2h": {
+   "kosher-west": [
+    8,
+    27
+   ],
+   "nutmeg": [
+    14,
+    35
+   ],
+   "aisle-9": [
+    9,
+    18
+   ],
+   "gourmet-glatt": [
+    2,
+    3
+   ],
+   "kosher-village": [
+    2,
+    8
+   ],
+   "moishas": [
+    3,
+    3
+   ],
+   "npgs": [
+    3,
+    9
+   ],
+   "evergreen": [
+    2,
+    5
+   ]
+  },
+  "matchups": 52
  }
 ]

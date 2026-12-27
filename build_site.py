@@ -4493,8 +4493,27 @@ def build_stats_v3(all_deals, stores):
         REPORT_HUB_PATH, f"{TOWN} kosher grocery sales report", f"Weekly &middot; latest: prices from {friendly_date(date.fromisoformat(latest))}", hub)))
     hist = json.loads(STATS_HISTORY.read_text()) if STATS_HISTORY.exists() else []
     pages.append((LEADERBOARD_PATH, build_leaderboard_page(stores, hist)))
-    for sl in sorted({d["store_slug"] for d in all_deals}):
+    with_deals = {d["store_slug"] for d in all_deals}
+    for sl in sorted(with_deals):
         pages.append((report_card_href(sl), build_report_card(sl, all_deals, stores, hist)))
+    # A store between sales (old sale ended, new one not loaded yet) keeps its
+    # report card link working, with no stale numbers and hidden from Google
+    # until its new sale is loaded.
+    for s in stores:
+        sl = s["slug"]
+        if sl in with_deals or not (SITE_DIR / report_card_href(sl) / "index.html").exists():
+            continue
+        short = s["name"].split(" (")[0]
+        body = (STATS_CSS + DIR_CSS
+                + f'<p class="sec-intro">{_esc(s["name"])}\'s last sale has ended and its new one is not on this site yet. '
+                  f'Its report card comes back as soon as the new specials are added.</p>'
+                + f'<p class="dir-line"><a href="{store_href(sl)}">{_esc(short)} page &rarr;</a> &middot; '
+                  f'<a href="{REPORT_HUB_PATH}">Weekly reports</a></p>' + store_links_box(stores))
+        pages.append((report_card_href(sl), simple_page(
+            stores, f"{short} Sales Report Card: How Its Specials Compare",
+            f"How {short}'s weekly kosher specials compare with other {TOWN}-area stores. Its new sale is not loaded yet.",
+            report_card_href(sl), f"{s['name']} sales report card", f"Between sales &middot; updated {friendly_date(UPDATED_ON)}",
+            body, noindex=True)))
     pages.append(build_press_page(all_deals, stores))
     return pages
 
