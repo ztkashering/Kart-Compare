@@ -134,6 +134,16 @@ changed to the new week by Monday morning Dec 21. Both grid pages read
 (Grab n' Go, Shabbos Specials Thu-Fri 12/24-12/25, bakery, clementines,
 volcano roll). Regular prices for flyer-only items come from the "save"
 badges. 206 items in sample_data/seasons_2026-12-20_specials.txt.
+
+UPDATE (2026-12-28): Dec 27 - Jan 1 flyer ("PRICES VALID 12/27/26 -
+1/1/27", two pages) was up Sunday; the online Specials grid filled in
+through Sunday and was complete Monday morning Dec 28 (157 cards, 154
+after merging 3 double listings). Read both grid pages plus 24
+flyer-only items (Grab n' Go and deli, Shabbos Specials Thu-Fri
+12/31-1/1, fish, sushi, bakery, breaded chicken legs, family-pack wings,
+eggplant cutlets, blintzes, Heinz squeeze). Where the flyer and the grid
+disagreed (J&J cream cheese, cubed pineapple, and five regular prices),
+the printed flyer won. 178 items in sample_data/seasons_2026-12-27_specials.txt.
 """
 
 import sys
@@ -151,7 +161,7 @@ STORE_SLUG = "seasons"
 # default for any sample-file line without its own per-item date
 # override (the one day-specific sub-box overrides it individually).
 # Set to None to go back to the estimated Wednesday-to-Tuesday window.
-CONFIRMED_DATES = ("2026-12-20", "2026-12-25")
+CONFIRMED_DATES = ("2026-12-27", "2027-01-01")
 
 if __name__ == "__main__":
     run(DOMAIN, LOCATION_SLUG, STORE_SLUG, confirmed_dates=CONFIRMED_DATES)
