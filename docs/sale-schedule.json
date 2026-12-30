@@ -1,17 +1,17 @@
 {
   "about": "When each store's sale runs and when its new flyer has shown up. Kept by hand on every refresh. Times are when the site was checked and the new sale was SEEN (it may have gone up earlier). All times UTC; New York is UTC-5 in December. seen_time_is_rough means only the day is sure.",
-  "updated_at": "2026-12-28T14:25:00Z",
+  "updated_at": "2026-12-30T14:30:00Z",
   "rule": "The day after a store's sale ends (or its last day if the next sale usually starts then), check the store. If the new sale is up, load all of it. If not, check again a few hours later.",
   "stores": {
     "aisle-9": {
       "name": "Aisle 9",
       "current_sale": {
-        "start": "2026-12-23",
-        "end": "2026-12-29"
+        "start": "2026-12-30",
+        "end": "2027-01-05"
       },
-      "deal_count": 253,
-      "last_checked": "2026-12-24T14:45:00Z",
-      "usual_pattern": "Wednesday to Tuesday. New week was up by Wednesday morning (Dec 9 and Dec 16). Dec 23: the list kept growing into Thursday (117 Wed morning, 255 Thu morning); recheck Thursday.",
+      "deal_count": 110,
+      "last_checked": "2026-12-30T14:30:00Z",
+      "usual_pattern": "Wednesday to Tuesday. New week was up by Wednesday morning (Dec 9 and Dec 16). Dec 23: the list kept growing into Thursday (117 Wed morning, 255 Thu morning); recheck Thursday. Dec 30: new week up Wednesday morning but only 113 listed so far; recheck later today and Thursday.",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -34,6 +34,11 @@
           "sale_end": "2026-12-29",
           "seen_new_at": "2026-12-23T14:50:00Z",
           "note": "Only 50 at 14:30 UTC; 117 by 14:50 UTC. 114 loaded (3 had no product name). Dec 24 recheck: list grew to 255 overnight; 253 loaded (2 had no product name)."
+        },
+        {
+          "sale_start": "2026-12-30",
+          "sale_end": "2027-01-05",
+          "seen_new_at": "2026-12-30T14:20:00Z"
         }
       ]
     },
@@ -90,8 +95,8 @@
         "end": "2026-12-29"
       },
       "deal_count": 169,
-      "last_checked": "2026-12-24T15:15:00Z",
-      "usual_pattern": "Wednesday to Tuesday. Dec 16: the new list went up slowly over two days (12 items late morning Dec 16, 48 by 9:15 AM ET Dec 17, 112 by 3:15 PM ET Dec 17, about 116 at 7:20 PM ET Dec 17, 121 at 9:15 AM ET Dec 18, when it stopped growing). Start checking Wednesday, expect it to fill in by Thursday night or Friday morning; load it once the count stops growing.",
+      "last_checked": "2026-12-30T14:30:00Z",
+      "usual_pattern": "Wednesday to Tuesday. Dec 16: the new list went up slowly over two days (12 items late morning Dec 16, 48 by 9:15 AM ET Dec 17, 112 by 3:15 PM ET Dec 17, about 116 at 7:20 PM ET Dec 17, 121 at 9:15 AM ET Dec 18, when it stopped growing). Start checking Wednesday, expect it to fill in by Thursday night or Friday morning; load it once the count stops growing. Dec 30 ~14:25Z: still showing last week's list (one price changed); not loaded, recheck later today.",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -130,12 +135,12 @@
     "kosher-west": {
       "name": "Kosher West",
       "current_sale": {
-        "start": "2026-12-23",
-        "end": "2026-12-29"
+        "start": "2026-12-30",
+        "end": "2027-01-05"
       },
-      "deal_count": 374,
-      "last_checked": "2026-12-24T15:05:00Z",
-      "usual_pattern": "Wednesday to Tuesday. New week was up by Wednesday morning (Dec 9 and Dec 16). Dec 23: more items were added by Thursday morning; recheck Thursday.",
+      "deal_count": 481,
+      "last_checked": "2026-12-30T14:30:00Z",
+      "usual_pattern": "Wednesday to Tuesday. New week was up by Wednesday morning (Dec 9 and Dec 16). Dec 23: more items were added by Thursday morning; recheck Thursday. Dec 30: new week up Wednesday morning (482 listed).",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -159,18 +164,23 @@
           "sale_end": "2026-12-29",
           "seen_new_at": "2026-12-23T14:20:00Z",
           "note": "351 on the list (348 different items). Up Wednesday morning. Dec 24 recheck: list grew to 377 (374 different items); all loaded."
+        },
+        {
+          "sale_start": "2026-12-30",
+          "sale_end": "2027-01-05",
+          "seen_new_at": "2026-12-30T14:15:00Z"
         }
       ]
     },
     "moishas": {
       "name": "Moisha's (Howell)",
       "current_sale": {
-        "start": "2026-12-23",
-        "end": "2026-12-29"
+        "start": "2026-12-30",
+        "end": "2027-01-05"
       },
-      "deal_count": 138,
-      "last_checked": "2026-12-23T14:15:00Z",
-      "usual_pattern": "Changed this week: the Dec 16-22 flyer runs Wednesday to Tuesday (it was Thursday to Wednesday before). It was seen at 9:15 AM ET Thursday Dec 17; the sale itself started Wednesday Dec 16, so it may have been up earlier. Next one expected Wednesday Dec 23; check Wednesday morning, then again a few hours later if not up.",
+      "deal_count": 143,
+      "last_checked": "2026-12-30T14:30:00Z",
+      "usual_pattern": "Changed this week: the Dec 16-22 flyer runs Wednesday to Tuesday (it was Thursday to Wednesday before). It was seen at 9:15 AM ET Thursday Dec 17; the sale itself started Wednesday Dec 16, so it may have been up earlier. Next one expected Wednesday Dec 23; check Wednesday morning, then again a few hours later if not up. Dec 30: Dec 30 - Jan 5 flyer was up Wednesday morning.",
       "history": [
         {
           "sale_start": "2026-12-03",
@@ -203,6 +213,11 @@
           "sale_end": "2026-12-29",
           "seen_new_at": "2026-12-23T14:15:00Z",
           "note": "2-page flyer, 138 kosher deals loaded (tulips left out). Seen Wednesday morning, on the sale's first day."
+        },
+        {
+          "sale_start": "2026-12-30",
+          "sale_end": "2027-01-05",
+          "seen_new_at": "2026-12-30T14:20:00Z"
         }
       ]
     },
@@ -228,12 +243,12 @@
     "nutmeg": {
       "name": "Nutmeg",
       "current_sale": {
-        "start": "2026-12-23",
-        "end": "2026-12-29"
+        "start": "2026-12-30",
+        "end": "2027-01-05"
       },
-      "deal_count": 296,
-      "last_checked": "2026-12-24T14:55:00Z",
-      "usual_pattern": "Wednesday to Tuesday. New week was up by Wednesday morning (Dec 9 and Dec 16). Dec 23: more items were added by Thursday morning; recheck Thursday.",
+      "deal_count": 250,
+      "last_checked": "2026-12-30T14:30:00Z",
+      "usual_pattern": "Wednesday to Tuesday. New week was up by Wednesday morning (Dec 9 and Dec 16). Dec 23: more items were added by Thursday morning; recheck Thursday. Dec 30: new week up Wednesday morning (250 listed).",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -257,6 +272,11 @@
           "sale_end": "2026-12-29",
           "seen_new_at": "2026-12-23T14:25:00Z",
           "note": "279 on the list; 277 loaded (one nameless \"*Organic*\" item and one duplicate left out). Dec 24 recheck: list grew to 298; 296 loaded (nameless \"*Organic*\" and a duplicate apple left out)."
+        },
+        {
+          "sale_start": "2026-12-30",
+          "sale_end": "2027-01-05",
+          "seen_new_at": "2026-12-30T14:15:00Z"
         }
       ]
     },

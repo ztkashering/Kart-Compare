@@ -507,5 +507,168 @@
    ]
   },
   "matchups": 58
+ },
+ {
+  "date": "2026-12-30",
+  "specials": 2262,
+  "stores": 9,
+  "avg_off": 21.6,
+  "most": "Kosher West",
+  "deepest": "Nutmeg",
+  "winners": {
+   "meat": {
+    "most": [
+     "moishas"
+    ],
+    "deep": [
+     "seasons"
+    ]
+   },
+   "chicken": {
+    "most": [
+     "moishas"
+    ]
+   },
+   "fish": {
+    "most": [
+     "kosher-west"
+    ],
+    "deep": [
+     "kosher-west"
+    ],
+    "h2h": [
+     "nutmeg"
+    ]
+   },
+   "dairy": {
+    "most": [
+     "evergreen",
+     "npgs"
+    ],
+    "under2": [
+     "npgs"
+    ],
+    "deep": [
+     "kosher-west"
+    ]
+   },
+   "produce": {
+    "most": [
+     "kosher-west"
+    ],
+    "under2": [
+     "kosher-west"
+    ]
+   },
+   "candy": {
+    "most": [
+     "foodex"
+    ],
+    "under2": [
+     "npgs"
+    ],
+    "deep": [
+     "npgs"
+    ]
+   },
+   "nosh": {
+    "most": [
+     "kosher-west"
+    ],
+    "under2": [
+     "kosher-west"
+    ],
+    "deep": [
+     "nutmeg"
+    ],
+    "h2h": [
+     "nutmeg"
+    ]
+   },
+   "frozen": {
+    "most": [
+     "kosher-west"
+    ],
+    "deep": [
+     "aisle-9"
+    ],
+    "h2h": [
+     "kosher-west"
+    ]
+   },
+   "beverages": {
+    "most": [
+     "kosher-west"
+    ],
+    "under2": [
+     "kosher-west"
+    ],
+    "deep": [
+     "npgs"
+    ]
+   },
+   "pantry": {
+    "most": [
+     "foodex"
+    ],
+    "under2": [
+     "foodex"
+    ],
+    "deep": [
+     "aisle-9"
+    ],
+    "h2h": [
+     "gourmet-glatt",
+     "moishas",
+     "npgs"
+    ]
+   },
+   "paper": {
+    "most": [
+     "evergreen"
+    ],
+    "under2": [
+     "npgs"
+    ],
+    "deep": [
+     "npgs"
+    ]
+   }
+  },
+  "h2h": {
+   "gourmet-glatt": [
+    5,
+    6
+   ],
+   "seasons": [
+    1,
+    8
+   ],
+   "aisle-9": [
+    2,
+    6
+   ],
+   "moishas": [
+    5,
+    5
+   ],
+   "kosher-west": [
+    9,
+    23
+   ],
+   "npgs": [
+    3,
+    10
+   ],
+   "nutmeg": [
+    11,
+    22
+   ],
+   "evergreen": [
+    2,
+    5
+   ]
+  },
+  "matchups": 42
  }
 ]
