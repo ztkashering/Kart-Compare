@@ -66,7 +66,15 @@ def parse_deals(raw_text: str) -> list[dict]:
     # Real weekly sale cycle (confirmed by the founder, who shops there):
     # Wednesday morning through Tuesday night. See base_scraper.py's
     # current_wed_to_tue_window() docstring for why.
-    date_from, date_to = current_wed_to_tue_window()
+    # Use the week of the snapshot file itself (its name holds the date it
+    # was read), not today's week: when the store has not posted its new
+    # sale yet, last week's items must keep last week's dates instead of
+    # showing up as this week's sale. (Dec 30, 2026)
+    import re as _re
+    from datetime import date as _date
+    _m = _re.search(r"(\d{4})-(\d{2})-(\d{2})", SAMPLE_PATH.name)
+    _snap_day = _date(int(_m[1]), int(_m[2]), int(_m[3])) if _m else None
+    date_from, date_to = current_wed_to_tue_window(_snap_day)
 
     deals = []
     for m in ITEM_RE.finditer(raw_text):
