@@ -510,11 +510,11 @@
  },
  {
   "date": "2026-12-30",
-  "specials": 2262,
-  "stores": 9,
-  "avg_off": 21.6,
+  "specials": 2472,
+  "stores": 10,
+  "avg_off": 22.5,
   "most": "Kosher West",
-  "deepest": "Nutmeg",
+  "deepest": "Kosher Village",
   "winners": {
    "meat": {
     "most": [
@@ -558,6 +558,9 @@
     ],
     "under2": [
      "kosher-west"
+    ],
+    "deep": [
+     "kosher-village"
     ]
    },
    "candy": {
@@ -579,7 +582,7 @@
      "kosher-west"
     ],
     "deep": [
-     "nutmeg"
+     "kosher-village"
     ],
     "h2h": [
      "nutmeg"
@@ -604,7 +607,7 @@
      "kosher-west"
     ],
     "deep": [
-     "npgs"
+     "aisle-9"
     ]
    },
    "pantry": {
@@ -615,12 +618,10 @@
      "foodex"
     ],
     "deep": [
-     "aisle-9"
+     "kosher-village"
     ],
     "h2h": [
-     "gourmet-glatt",
-     "moishas",
-     "npgs"
+     "kosher-west"
     ]
    },
    "paper": {
@@ -631,7 +632,7 @@
      "npgs"
     ],
     "deep": [
-     "npgs"
+     "kosher-village"
     ]
    }
   },
@@ -645,30 +646,34 @@
     8
    ],
    "aisle-9": [
-    2,
-    6
+    4,
+    14
    ],
    "moishas": [
     5,
     5
    ],
    "kosher-west": [
-    9,
-    23
+    11,
+    27
    ],
    "npgs": [
     3,
     10
    ],
    "nutmeg": [
-    11,
-    22
+    12,
+    25
    ],
    "evergreen": [
     2,
     5
+   ],
+   "kosher-village": [
+    0,
+    2
    ]
   },
-  "matchups": 42
+  "matchups": 49
  }
 ]

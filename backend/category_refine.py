@@ -239,6 +239,18 @@ FINAL_RULES = [
     (_rx(r"instant chocolate"), "Beverages", {"Candy & Chocolate"}),
     # Dec 23: cucumbers in brine and applesauce are jarred, not fresh.
     (_rx(r"cucumbers in brine", r"apple ?sauce"), "Canned & Jarred", {"Produce", "Pantry"}),
+    # Dec 30: whole pomegranates are fresh fruit, not pantry.
+    (_rx(r"^pomegranate (?:med|jumbo|lrg|large|small)\b", r"^pomegranates?$"), "Produce", {"Pantry"}),
+    # Dec 30: pistachio nuts are a snack, never meat.
+    (_rx(r"pistachio nuts"), "Chips & Snacks", {"Beef & Meat", "Pantry"}),
+    # Dec 30: face cream and moisturizer are health & beauty.
+    (_rx(r"moisturi[sz]er", r"anti.wrinkle"), "Health & Beauty", {"Pantry", "Dairy", "Household"}),
+    # Dec 30: trash bags go with the other disposables (rule 38).
+    (_rx(r"trash bags?"), "Paper & Plastic", {"Household"}),
+    # Dec 30: jarred hot pepper sandwich slices are jarred, not fresh.
+    (_rx(r"sandwich slices hot pepper", r"hot pepper sandwich slices"), "Canned & Jarred", {"Produce", "Pantry"}),
+    # Dec 30: Unger's Fruity Dino-Bites is a bagged cereal.
+    (_rx(r"dino.bites"), "Breakfast & Cereal", {"Produce", "Candy & Chocolate", "Chips & Snacks"}),
 ]
 
 
