@@ -1,6 +1,6 @@
 {
   "about": "When each store's sale runs and when its new flyer has shown up. Kept by hand on every refresh. Times are when the site was checked and the new sale was SEEN (it may have gone up earlier). All times UTC; New York is UTC-5 in December. seen_time_is_rough means only the day is sure.",
-  "updated_at": "2026-12-30T18:05:00Z",
+  "updated_at": "2026-12-31T09:55:00Z",
   "rule": "The day after a store's sale ends (or its last day if the next sale usually starts then), check the store. If the new sale is up, load all of it. If not, check again a few hours later.",
   "stores": {
     "aisle-9": {
@@ -10,8 +10,8 @@
         "end": "2027-01-05"
       },
       "deal_count": 231,
-      "last_checked": "2026-12-30T18:00:00Z",
-      "usual_pattern": "Wednesday to Tuesday. New week was up by Wednesday morning (Dec 9 and Dec 16). Dec 23: the list kept growing into Thursday (117 Wed morning, 255 Thu morning); recheck Thursday. Dec 30: new week up Wednesday morning with 113 listed; 192 by 17:30Z, 231 by 18:00Z; still growing, recheck Thursday.",
+      "last_checked": "2026-12-31T09:51:00Z",
+      "usual_pattern": "Wednesday to Tuesday. New week was up by Wednesday morning (Dec 9 and Dec 16). Dec 23: the list kept growing into Thursday (117 Wed morning, 255 Thu morning); recheck Thursday. Dec 30: new week up Wednesday morning with 113 listed; 192 by 17:30Z, 231 by 18:00Z. Dec 31 09:50Z: still 231 (2 meat items added, 2 items gone); reloaded.",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -95,9 +95,9 @@
         "start": "2026-12-30",
         "end": "2027-01-05"
       },
-      "deal_count": 128,
-      "last_checked": "2026-12-30T18:05:00Z",
-      "usual_pattern": "Wednesday to Tuesday. Dec 16: the new list went up slowly over two days (12 items late morning Dec 16, 48 by 9:15 AM ET Dec 17, 112 by 3:15 PM ET Dec 17, about 116 at 7:20 PM ET Dec 17, 121 at 9:15 AM ET Dec 18, when it stopped growing). Start checking Wednesday, expect it to fill in by Thursday night or Friday morning; load it once the count stops growing. Dec 30: still last week's list at 14:25Z; new list up by 17:15Z (129 shown, 128 after one double listing), same count at 17:40Z; loaded. Recheck Thursday morning in case it grows like last week.",
+      "deal_count": 127,
+      "last_checked": "2026-12-31T09:52:00Z",
+      "usual_pattern": "Wednesday to Tuesday. Dec 16: the new list went up slowly over two days (12 items late morning Dec 16, 48 by 9:15 AM ET Dec 17, 112 by 3:15 PM ET Dec 17, about 116 at 7:20 PM ET Dec 17, 121 at 9:15 AM ET Dec 18, when it stopped growing). Start checking Wednesday, expect it to fill in by Thursday night or Friday morning; load it once the count stops growing. Dec 30: still last week's list at 14:25Z; new list up by 17:15Z (129 shown, 128 after one double listing), same count at 17:40Z; loaded. Dec 31 morning: list changed a little mid-week (4 bakery and frozen items added, 5 produce items gone, 127 now); reloaded.",
       "history": [
         {
           "sale_start": "2026-12-02",
