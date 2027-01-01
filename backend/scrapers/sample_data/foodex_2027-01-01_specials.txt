@@ -1,0 +1,137 @@
+# Foodex Supermarket (407 Princeton Ave, Lakewood) — read from foodexsupermarket.com/specials on Jan 1, 2027 (about 16:10 UTC), scrolled to the end.
+# name|||sale price|||valid from|||valid to (each item's own dates, as the store prints them)
+# Left out: about 100 one-day (Jan 1) deli and bakery items marked only '50% off' (no price shown) and one 'spend $30' offer.
+Mehadrin Leben Chocolate|||0.99|||2026-12-30|||2027-01-05
+Pereg Thai Sweet Chili Panko|||3.29|||2026-12-31|||2027-01-31
+Cherry Super Nibs|||4.39|||2026-12-30|||2027-01-06
+Cherry Nibs|||4.39|||2026-12-30|||2027-01-06
+Meterna Soy|||29.99|||2026-12-29|||2027-01-05
+Sponge Chiffon Cake|||6.99|||2026-12-30|||2027-01-06
+Classic Potato Chips|||3.99|||2026-12-30|||2027-01-06
+Pearled Barley|||0.89|||2026-12-18|||2027-01-03
+Saladmate Ceasar Dressing|||5.99|||2026-12-31|||2027-02-02
+Chewy Sour Blue Raspberry Flavored Candy|||1.59|||2026-12-13|||2027-01-09
+Chanuka Cookies|||5.99|||2026-12-30|||2027-01-02
+Wooden Chocolate & Nuts Platter|||39.99|||2026-12-20|||2027-01-31
+Half Size Deep Aluminum Pans 9" x 13"|||5.89|||2026-12-20|||2027-01-03
+Powder Free Gloves XL|||4.99|||2026-11-22|||2027-01-31
+Chocolate Chex Breakfast Cereal|||4.49|||2026-12-23|||2027-01-03
+Honey Nut Chex Breakfast Cereal|||4.49|||2026-12-23|||2027-01-03
+Raspberry Flavored Filled Twists Chewy Candy|||2.99|||2026-12-01|||2027-01-31
+Strawberry Splash & Tropical Flavors Fruit Gushers 12 pk|||4.89|||2026-12-01|||2027-01-31
+Lemon Lime & Orange Flavor Candy 8 ct|||2.99|||2026-12-21|||2027-01-31
+Crispy Fried Onions|||4.99|||2026-12-20|||2027-01-03
+Slinky Surprise Egg|||1.19|||2026-12-01|||2027-01-31
+Fun Assorted Treats Party Bag|||6.99|||2026-12-30|||2027-01-31
+Blue Raspberry Flavor Doozy Chew Taffies|||0.39|||2026-12-31|||2027-02-02
+Jolly Rancher Soft & Chewy Ropes Candy w/ Fruit Punch & Mango|||2.99|||2026-12-01|||2027-01-31
+Original Sour Golden Bear Gummy Candies|||3.59|||2026-12-24|||2027-01-31
+Haribo Tagada|||3.59|||2026-12-24|||2027-01-31
+Haribo Worms Zing|||3.59|||2026-12-24|||2027-01-31
+Fruit Roll-Ups Strawberry Sensations 10 ct|||2.99|||2026-12-20|||2027-01-02
+Cocoa Pebbles|||3.49|||2026-12-23|||2027-01-03
+Premium Lightly Salted Rice Cake 2 pack|||2.59|||2026-12-30|||2027-01-10
+Swiss Milk Chocolate woith Whole Roasted Hazelnuts|||4.79|||2026-12-24|||2027-01-31
+Rosemarie Caramel & Sea Salt Milk Chocolate Bar|||4.79|||2026-12-30|||2027-01-31
+Gluten Free Lemon Cake Bites|||2.99|||2026-12-23|||2027-01-03
+White Chocolate Caramel Filled|||4.09|||2026-12-15|||2027-01-31
+Milk Chocolate W/ Hazelnuts|||3.59|||2026-12-15|||2027-01-31
+Rosemarie Milk Chocolate Bar|||1.39|||2026-12-31|||2027-01-31
+Zero Sugar Natural Sparkling Seltzer Water|||0.99|||2026-12-24|||2027-01-09
+Original Flavor Corn Flake Crumbs|||3.29|||2026-12-31|||2027-01-31
+Cherry Bites, 16 Oz|||2.69|||2026-12-01|||2027-01-31
+Canola Oil Cooking Spray|||4.39|||2026-12-30|||2027-01-31
+Dried Cranberries [Kfp]|||3.59|||2026-12-01|||2027-01-31
+Jolly Rancher Ropes|||2.99|||2026-12-01|||2027-01-31
+Real Chocolate Chips|||3.69|||2026-12-24|||2027-01-16
+Jolly Rancher Ropes|||2.99|||2026-10-30|||2027-01-31
+Elbow|||1.49|||2026-12-31|||2027-01-31
+Penne|||1.49|||2026-12-31|||2027-01-31
+Formula Advanced 0-12 Months|||26.99|||2026-12-23|||2027-01-03
+Canola Oil|||8.99|||2026-12-30|||2027-01-17
+Chewy Sour Watermelon Flavored Candy|||1.59|||2026-12-13|||2027-01-09
+Red Rageous Chewy Assorted Fruit Flavored Candy|||1.59|||2026-12-13|||2027-01-09
+Mike & Ike Theater Box Berry Blast 4.25oz|||1.59|||2026-12-13|||2027-01-09
+Crunchy Potato Chips|||3.99|||2026-12-30|||2027-01-06
+Caramel Coated Flavor Peanut Chews|||14.99|||2026-12-15|||2027-01-02
+Pull 'N' Peel Cherry Candy, 14 Oz|||2.99|||2026-12-01|||2027-01-31
+Mini Rice Cakes Very Bery Bites|||2.99|||2026-12-23|||2027-01-03
+Chili Lime Rolled Hot Tortilla Chips|||0.79|||2026-12-30|||2027-01-31
+Baby Formula Stage 2|||29.99|||2026-12-29|||2027-01-05
+Baby Formula Stage 1|||29.99|||2026-12-29|||2027-01-05
+Baby Formula Stage 3|||29.99|||2026-12-29|||2027-01-05
+Latex Gloves X-Large|||5.99|||2026-11-22|||2027-01-31
+Panko Extra Crunchy Seasoned|||3.29|||2026-12-31|||2027-01-31
+Pereg Coarse Panko Bread Crumbs|||3.29|||2026-12-31|||2027-01-31
+Mexican Seasoned Bread Crumbs|||3.29|||2026-12-31|||2027-01-31
+Chulent Mix|||0.99|||2026-12-01|||2027-01-02
+Pearl Barley|||3.99|||2026-12-18|||2027-01-03
+Mixed Beans (Chulent Mix)|||4.99|||2026-12-18|||2027-01-31
+Wedges Chocochews 25 Bites Platter|||14.99|||2026-12-15|||2027-01-02
+Crisp N' Fresh Peanut Chews 25 ct|||6.99|||2026-12-15|||2027-01-02
+Caramel Coated Peanut Chews|||6.99|||2026-12-15|||2027-01-02
+Sour Sticks Forest Berry Mix|||0.89|||2026-12-30|||2027-01-06
+Mega Mix Sour! Chewy Assorted Candy|||1.59|||2026-12-13|||2027-01-09
+Tropical Typhoon Chewy Candy w/ Assorted Fruit Flavor|||1.59|||2026-12-24|||2027-01-09
+Berry Blast Chewy Candy|||1.59|||2026-12-24|||2027-01-09
+Mike N Ike Original Fruits|||1.59|||2026-12-13|||2027-01-09
+House Blend Instant Coffee (Red)|||19.99|||2026-12-24|||2027-01-31
+Cucumbers in Brine Small|||3.29|||2026-12-30|||2027-01-31
+Sweet & Sour Duck Sauce|||4.69|||2026-12-30|||2027-01-31
+Manzanilla Olives with Stuffed Pimento|||2.89|||2026-12-24|||2027-01-03
+Chunk Light Tuna in Water|||1.99|||2026-12-24|||2027-01-05
+Canola Oil|||10.99|||2026-12-24|||2027-01-31
+Veggie Sticks Salad Toppers|||2.69|||2026-12-31|||2027-02-02
+Gluten Free Cookies & Cream Bites|||2.99|||2026-12-23|||2027-01-03
+Salted Caramel Bites Mini Rice Cakes|||2.99|||2026-12-23|||2027-01-03
+Mini Rice Cakes with White Chocolaty Drizzle|||2.99|||2026-12-23|||2027-01-03
+Marshmallow Twists 24 pcs|||6.99|||2026-12-20|||2027-01-03
+Haribo Gummies Happy Chrries|||3.59|||2026-12-24|||2027-01-31
+Grapefruit Pamplemousses|||3.59|||2026-12-24|||2027-01-31
+Gummi Candy Wummis|||3.59|||2026-12-24|||2027-01-31
+Alphabet Letters Gummi Candy|||3.59|||2026-12-24|||2027-01-31
+Haribo Mini Frogs|||3.59|||2026-12-24|||2027-01-31
+Haribo Gummies Happy Cola|||3.59|||2026-12-24|||2027-01-31
+Haribo Gummi Peaches|||3.59|||2026-12-24|||2027-01-31
+Haribo Gummi Bears|||3.59|||2026-12-24|||2027-01-31
+Sour Sticks Cola Flavor|||0.89|||2026-12-30|||2027-01-06
+Canola Oil|||9.99|||2026-12-18|||2027-01-03
+18" Pizza 8 Slices|||9.99|||2026-12-31|||2027-01-05
+Golden Bread Crumbs American|||3.29|||2026-12-31|||2027-01-31
+Pereg Seasoned Bread Crumbs Classic|||3.29|||2026-12-31|||2027-01-31
+Tuna Deluxe|||3.59|||2026-08-20|||2027-01-31
+Tomato Ketchup|||3.99|||2026-12-24|||2027-01-31
+Drizzilicious Cinnamon Swirl|||2.99|||2026-12-23|||2027-01-03
+S'mores Marshmallow Crisps Drizzled with Chocolate|||2.99|||2026-12-23|||2027-01-03
+Chicken Noodle Soup No Msg Yellow|||1.19|||2026-12-24|||2027-01-31
+Chocolate Chips Real|||3.29|||2026-12-24|||2027-01-09
+Ramen Noodles Oriental-style Vegetable|||0.69|||2026-12-24|||2027-01-31
+Sugar 4 lb.|||4.69|||2026-12-24|||2027-01-31
+Deluxe Berry Medley Yogurt|||1.39|||2026-12-30|||2027-01-06
+Deluxe Strawberry Banana Yogurt|||1.39|||2026-12-30|||2027-01-06
+Deluxe Blended Strawberry Yogurt|||1.39|||2026-12-30|||2027-01-06
+J&J Deluxe Yogurt Blueberry|||1.39|||2026-12-30|||2027-01-06
+Bamba Peanut Snack|||1.09|||2026-12-24|||2027-01-02
+Apple Sauce Squeeze Me 4 Pk x 3.17 Oz|||3.79|||2026-12-31|||2027-01-31
+Premium Frozen Tilapia Fillets|||4.99|||2026-12-01|||2027-01-31
+Pickled Cucumbers In Brine 7-9ct.|||2.59|||2026-12-23|||2027-01-03
+Solid White Albacore in Water|||2.29|||2026-12-31|||2027-02-02
+Whole Wheat K'nockers Everything|||2.49|||2026-12-31|||2027-01-16
+Hadar Tirosh Biscuits|||1.59|||2026-12-31|||2027-01-31
+Marinara Style Vodka Sauce|||2.59|||2026-12-31|||2027-02-02
+Oven Ready Lasagna|||2.29|||2026-12-13|||2027-01-09
+Lasagne 100% Durum Semolina|||2.19|||2026-12-13|||2027-01-09
+Paskesz Marshmallow White|||2.99|||2026-12-30|||2027-01-31
+Premium Broccoli Florets|||6.99|||2026-12-18|||2027-01-03
+Klik La-Hit Bar Original|||1.79|||2026-12-24|||2027-01-16
+Milk Chocolate Coated Cornflakes|||1.39|||2026-12-30|||2027-01-31
+Dunkees! Creamy Truffle Dip with Crispy Biscuits|||1.89|||2026-12-24|||2027-01-16
+Sour Sticks Strawberry Flavored|||0.89|||2026-12-30|||2027-01-06
+Sour Sticks Apple Flavor|||0.89|||2026-12-30|||2027-01-06
+Sour Stick Mix|||0.89|||2026-12-30|||2027-01-06
+Klik Small Malt Balls|||1.39|||2026-12-30|||2027-01-31
+Kariot Pillows Chocolate Nougat Candies with Milk Chocolate|||1.39|||2026-12-30|||2027-01-31
+Sour Stick Pink Lemonade|||0.89|||2026-12-30|||2027-01-06
+Sour Sticks Wild Cherry Flavor|||0.89|||2026-12-30|||2027-01-06
+Sour Sticks Blueberry Flavor|||0.89|||2026-12-30|||2027-01-06
+Shilhouette Rolled Wafers Eclair Lined|||1.39|||2026-12-30|||2027-01-31

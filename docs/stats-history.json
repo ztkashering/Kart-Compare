@@ -840,5 +840,171 @@
    ]
   },
   "matchups": 49
+ },
+ {
+  "date": "2027-01-01",
+  "specials": 2234,
+  "stores": 10,
+  "avg_off": 23.0,
+  "most": "Kosher West",
+  "deepest": "Kosher Village",
+  "winners": {
+   "meat": {
+    "most": [
+     "moishas"
+    ],
+    "deep": [
+     "aisle-9"
+    ]
+   },
+   "chicken": {
+    "most": [
+     "moishas"
+    ]
+   },
+   "fish": {
+    "most": [
+     "kosher-west"
+    ],
+    "deep": [
+     "kosher-west"
+    ],
+    "h2h": [
+     "nutmeg"
+    ]
+   },
+   "dairy": {
+    "most": [
+     "evergreen"
+    ],
+    "under2": [
+     "evergreen"
+    ],
+    "deep": [
+     "kosher-west"
+    ]
+   },
+   "produce": {
+    "most": [
+     "kosher-west"
+    ],
+    "under2": [
+     "kosher-west"
+    ]
+   },
+   "candy": {
+    "most": [
+     "foodex"
+    ],
+    "under2": [
+     "npgs"
+    ],
+    "deep": [
+     "npgs"
+    ]
+   },
+   "nosh": {
+    "most": [
+     "kosher-west"
+    ],
+    "under2": [
+     "kosher-west"
+    ],
+    "deep": [
+     "kosher-village"
+    ],
+    "h2h": [
+     "nutmeg"
+    ]
+   },
+   "frozen": {
+    "most": [
+     "kosher-west"
+    ],
+    "deep": [
+     "kosher-west"
+    ],
+    "h2h": [
+     "kosher-west"
+    ]
+   },
+   "beverages": {
+    "most": [
+     "kosher-west"
+    ],
+    "under2": [
+     "kosher-west"
+    ],
+    "deep": [
+     "aisle-9"
+    ]
+   },
+   "pantry": {
+    "most": [
+     "kosher-west"
+    ],
+    "under2": [
+     "npgs",
+     "nutmeg"
+    ],
+    "deep": [
+     "kosher-village"
+    ],
+    "h2h": [
+     "aisle-9",
+     "kosher-west"
+    ]
+   },
+   "paper": {
+    "most": [
+     "evergreen"
+    ],
+    "under2": [
+     "npgs"
+    ],
+    "deep": [
+     "kosher-village"
+    ]
+   }
+  },
+  "h2h": {
+   "aisle-9": [
+    6,
+    18
+   ],
+   "gourmet-glatt": [
+    5,
+    6
+   ],
+   "seasons": [
+    1,
+    8
+   ],
+   "moishas": [
+    5,
+    5
+   ],
+   "kosher-west": [
+    11,
+    28
+   ],
+   "npgs": [
+    3,
+    10
+   ],
+   "nutmeg": [
+    12,
+    25
+   ],
+   "evergreen": [
+    2,
+    5
+   ],
+   "kosher-village": [
+    0,
+    2
+   ]
+  },
+  "matchups": 50
  }
 ]

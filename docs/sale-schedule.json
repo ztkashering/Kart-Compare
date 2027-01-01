@@ -1,6 +1,6 @@
 {
   "about": "When each store's sale runs and when its new flyer has shown up. Kept by hand on every refresh. Times are when the site was checked and the new sale was SEEN (it may have gone up earlier). All times UTC; New York is UTC-5 in December. seen_time_is_rough means only the day is sure.",
-  "updated_at": "2026-12-31T09:55:00Z",
+  "updated_at": "2027-01-01T16:20:00Z",
   "rule": "The day after a store's sale ends (or its last day if the next sale usually starts then), check the store. If the new sale is up, load all of it. If not, check again a few hours later.",
   "stores": {
     "aisle-9": {
@@ -9,9 +9,9 @@
         "start": "2026-12-30",
         "end": "2027-01-05"
       },
-      "deal_count": 231,
-      "last_checked": "2026-12-31T09:51:00Z",
-      "usual_pattern": "Wednesday to Tuesday. New week was up by Wednesday morning (Dec 9 and Dec 16). Dec 23: the list kept growing into Thursday (117 Wed morning, 255 Thu morning); recheck Thursday. Dec 30: new week up Wednesday morning with 113 listed; 192 by 17:30Z, 231 by 18:00Z. Dec 31 09:50Z: still 231 (2 meat items added, 2 items gone); reloaded.",
+      "deal_count": 205,
+      "last_checked": "2027-01-01T16:15:00Z",
+      "usual_pattern": "Wednesday to Tuesday. New week was up by Wednesday morning (Dec 9 and Dec 16). Dec 23: the list kept growing into Thursday (117 Wed morning, 255 Thu morning); recheck Thursday. Dec 30: new week up Wednesday morning with 113 listed; 192 by 17:30Z, 231 by 18:00Z. Dec 31 09:50Z: still 231 (2 meat items added, 2 items gone); reloaded. Jan 1 16:15Z: list shrank to 205 (yogurt deal and about 38 other items gone, 13 added); reloaded.",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -95,9 +95,9 @@
         "start": "2026-12-30",
         "end": "2027-01-05"
       },
-      "deal_count": 127,
-      "last_checked": "2026-12-31T09:52:00Z",
-      "usual_pattern": "Wednesday to Tuesday. Dec 16: the new list went up slowly over two days (12 items late morning Dec 16, 48 by 9:15 AM ET Dec 17, 112 by 3:15 PM ET Dec 17, about 116 at 7:20 PM ET Dec 17, 121 at 9:15 AM ET Dec 18, when it stopped growing). Start checking Wednesday, expect it to fill in by Thursday night or Friday morning; load it once the count stops growing. Dec 30: still last week's list at 14:25Z; new list up by 17:15Z (129 shown, 128 after one double listing), same count at 17:40Z; loaded. Dec 31 morning: list changed a little mid-week (4 bakery and frozen items added, 5 produce items gone, 127 now); reloaded.",
+      "deal_count": 131,
+      "last_checked": "2027-01-01T16:13:00Z",
+      "usual_pattern": "Wednesday to Tuesday. Dec 16: the new list went up slowly over two days (12 items late morning Dec 16, 48 by 9:15 AM ET Dec 17, 112 by 3:15 PM ET Dec 17, about 116 at 7:20 PM ET Dec 17, 121 at 9:15 AM ET Dec 18, when it stopped growing). Start checking Wednesday, expect it to fill in by Thursday night or Friday morning; load it once the count stops growing. Dec 30: still last week's list at 14:25Z; new list up by 17:15Z (129 shown, 128 after one double listing), same count at 17:40Z; loaded. Dec 31 morning: list changed a little mid-week (4 bakery and frozen items added, 5 produce items gone, 127 now); reloaded. Jan 1 16:13Z: 131 (8 added, 4 gone); reloaded.",
       "history": [
         {
           "sale_start": "2026-12-02",
@@ -234,12 +234,12 @@
     "foodex": {
       "name": "Foodex",
       "current_sale": {
-        "start": "2026-12-01",
-        "end": "2026-12-31"
+        "start": "2026-12-30",
+        "end": "2027-01-31"
       },
-      "deal_count": 357,
-      "last_checked": "2026-12-25T01:45:00Z",
-      "usual_pattern": "New store, added Dec 25. Each special on foodexsupermarket.com/specials shows its own dates: most run the whole month (Dec 1-31), some run one week (Wed-Tue, e.g. Dec 23-29), and deli items are sometimes one day only. Recheck weekly on Wednesday and when the month changes.",
+      "deal_count": 134,
+      "last_checked": "2027-01-01T16:10:00Z",
+      "usual_pattern": "New store, added Dec 25. Each special on foodexsupermarket.com/specials shows its own dates: most run the whole month (Dec 1-31), some run one week (Wed-Tue, e.g. Dec 23-29), and deli items are sometimes one day only. Recheck weekly on Wednesday and when the month changes. Jan 1: new list up by 16:10Z with 134 priced items (many new ones dated Dec 30 or 31 to Jan 31).",
       "history": [
         {
           "sale_start": "2026-12-01",
@@ -247,6 +247,13 @@
           "seen_new_at": "2026-12-25T01:45:00Z",
           "seen_time_is_rough": true,
           "note": "357 priced items loaded. Left out about 110 one-day 50%-off deli items with no price, one spend-$30 offer and 3 Hebrew-only names."
+        },
+        {
+          "sale_start": "2027-01-01",
+          "sale_end": "2027-01-31",
+          "seen_new_at": "2027-01-01T16:10:00Z",
+          "seen_time_is_rough": true,
+          "note": "134 priced items loaded, each with its own dates (most end Jan 31, some Jan 2-9). Left out about 100 one-day 50%-off deli and bakery items with no price and one spend-$30 offer. Far fewer than December (357); recheck next Wednesday in case more are added."
         }
       ]
     },
